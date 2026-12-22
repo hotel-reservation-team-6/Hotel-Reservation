@@ -332,10 +332,86 @@ textarea {
   background: radial-gradient(1200px 600px at 15% 0%, rgba(27, 74, 128, .9), transparent 60%), linear-gradient(160deg, #071a33, #0b2140 45%, #12345f)
 }
 
+.hero-slides,
+.hero-slide,
+.hero-slide::after {
+  position: absolute;
+  inset: 0
+}
+
+.hero-slides {
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #071a33, #12345f)
+}
+
+.hero-slide {
+  opacity: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 1.2s ease-in-out;
+  transform: scale(1);
+  will-change: opacity, transform
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  animation: heroKenBurns 5.8s ease-out both
+}
+
+.hero-slide::after {
+  content: "";
+  background: linear-gradient(to right, rgba(7, 25, 48, .85), rgba(7, 25, 48, .45))
+}
+
+.hero-overlay {
+  z-index: 2
+}
+
+.hero-controls {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: 1.35rem;
+  z-index: 4;
+  display: flex;
+  gap: .55rem
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease
+}
+
+.hero-dot.is-active {
+  width: 28px;
+  background: var(--gold-light)
+}
+
+.hero-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px
+}
+
+.hero-content {
+  z-index: 3
+}
+
+@keyframes heroKenBurns {
+  from { transform: scale(1) }
+  to { transform: scale(1.06) }
+}
+
 .hero::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   right: -120px;
   top: 40px;
   width: 520px;
@@ -3293,5 +3369,128 @@ html[data-theme="dark"] .hotel-detail-modal .eyebrow.navy {
   .hotel-detail-stay-info > div {
     flex: 1 1 120px;
     min-width: 0
+  }
+}
+
+/* Front-end polish: receipt, validation, media and 375px layout */
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem
+}
+
+.booking-code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere
+}
+
+.field-error {
+  display: block;
+  margin-top: .35rem;
+  color: #b42318;
+  font-size: .78rem;
+  line-height: 1.35
+}
+
+html[data-theme="dark"] .field-error {
+  color: #ffb4ab
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: #d92d20
+}
+
+.province-card .province-img,
+.hotel-banner img,
+.room-media img,
+.hotel-detail-photo,
+.booking-qr img,
+.booking-card-qr img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover
+}
+
+.hotel-detail-photo {
+  aspect-ratio: 16 / 7
+}
+
+.booking-qr img,
+.booking-card-qr img {
+  aspect-ratio: 1;
+  object-fit: contain
+}
+
+@media (max-width: 375px) {
+  body {
+    overflow-x: hidden
+  }
+
+  .container,
+  .hero-content,
+  .section-pad {
+    width: calc(100% - 1.5rem);
+    min-width: 0
+  }
+
+  .header-inner {
+    padding-inline: .75rem
+  }
+
+  .header-tools {
+    min-width: 0
+  }
+
+  .header-tool {
+    max-width: 96px
+  }
+
+  .search-grid,
+  .filter-bar,
+  .booking-layout,
+  .field-row,
+  .modal-actions,
+  .receipt-actions {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%
+  }
+
+  .filter-bar,
+  .field-row,
+  .modal-actions,
+  .receipt-actions {
+    display: grid
+  }
+
+  .modal-card {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    padding: 1rem
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: calc(100vw - 1.5rem)
+  }
+
+  .table-wrap table {
+    min-width: 620px
+  }
+
+  .success-banner,
+  .summary-card,
+  .form-card,
+  .card {
+    min-width: 0
+  }
+
+  .hero-controls {
+    right: 50%;
+    bottom: .85rem;
+    transform: translateX(50%)
   }
 }

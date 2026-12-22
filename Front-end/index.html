@@ -34,7 +34,11 @@
   </header>
   <main>
     <section id="page-home" class="page is-active">
-      <div class="hero"><div class="hero-overlay"></div><div class="container hero-content">
+      <div class="hero" id="heroSlideshow">
+        <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-controls" id="heroControls" aria-label="Hero slideshow controls"></div>
+        <div class="container hero-content">
         <p class="eyebrow" data-i18n="home.welcome">Welcome to KhmerStay!</p><h1 data-i18n="home.title">Find your stay, anywhere in Cambodia.</h1>
         <p class="hero-sub" data-i18n="home.subtitle">From Phnom Penh to Ratanakiri — compare and book hotels across all 25 provinces.</p>
         <form class="search-card" id="searchForm" novalidate>
@@ -96,7 +100,7 @@
     </div></section>
     <section id="page-my" class="page"><div class="container section-pad">
       <header class="section-head"><div><p class="eyebrow navy" data-i18n="pages.myEyebrow">Guest area</p><h2 data-i18n="pages.myTitle">My bookings</h2></div></header>
-      <div class="success-banner" id="bookingSuccess" hidden></div>
+      <div class="success-banner" id="bookingSuccess" role="status" aria-live="polite" hidden></div>
       <form class="lookup-form" id="myBookingsForm" novalidate><label class="field"><span data-i18n="my.lookupLabel">Email or booking code</span><input type="text" id="myEmail" autocomplete="email" placeholder="you@example.com or KH-2026-1234" data-i18n-placeholder="placeholder.lookup"></label><button class="btn btn-navy" type="submit" data-i18n="form.find">Find my bookings</button></form>
       <div class="booking-list" id="myBookingsList" aria-live="polite"></div><p class="empty-state" id="myEmpty" hidden data-i18n="empty.bookings">No bookings found for this email yet.</p>
     </div></section>
