@@ -1,0 +1,26 @@
+const pool = require('../config/db');
+
+// One call that gives the front-end everything it needs to start.
+exports.getAll = async (req, res) => {
+  const [provinces, hotels, rooms, bookings, reviews] = await Promise.all([
+    pool.query(`SELECT id, name_kh AS "nameKh", name_en AS "nameEn", region, description, emoji
+                FROM provinces ORDER BY seq`),
+    pool.query(`SELECT id, province_id AS "provinceId", name, description, star_rating AS "starRating",
+                       price_from AS "priceFrom", emoji, address, phone, status
+                FROM hotels ORDER BY seq`),
+    pool.query(`SELECT id, hotel_id AS "hotelId", province_id AS "provinceId", name, type, price,
+                       capacity, icon, amenities, total_units AS "totalUnits"
+                FROM rooms ORDER BY seq`),
+    pool.query(`${require('./bookingController').SELECT} ORDER BY created_at`),
+    pool.query(`SELECT id, hotel_id AS "hotelId", name, email, text, rating, breakdown, created_at AS "createdAt"
+                FROM reviews ORDER BY seq`)
+  ]);
+
+  res.json({
+    provinces: provinces.rows,
+    hotels: hotels.rows,
+    rooms: rooms.rows,
+    bookings: bookings.rows,
+    reviews: reviews.rows
+  });
+};

@@ -1,0 +1,192 @@
+const pool = require('../config/db');
+const { HttpError } = require('../utils/errors');
+
+// Column list shared with dataController (camelCase names match the front-end)
+const SELECT = `
+  SELECT id, booking_code AS "bookingCode", room_id AS "roomId", room_name AS "roomName",
+         room_type AS "roomType", hotel_id AS "hotelId", hotel_name AS "hotelName",
+         province_id AS "provinceId", province_name AS "provinceName", icon, rate,
+         guest_name AS "guestName", email, phone,
+         to_char(check_in, 'YYYY-MM-DD') AS "checkIn",
+         to_char(check_out, 'YYYY-MM-DD') AS "checkOut",
+         guests, request, nights, total, status, created_at AS "createdAt"
+  FROM bookings`;
+exports.SELECT = SELECT;
+
+/* ---------- helpers ---------- */
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+const isPhone = v => {
+  const s = String(v || '').trim();
+  const digits = s.replace(/\D/g, '');
+  return /^\+?[\d\s\-()]+$/.test(s) && digits.length >= 7 && digits.length <= 15;
+};
+const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
+const nightsBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+
+// Lenient "not in the past" check: Cambodia is UTC+7, so allow yesterday (UTC) to avoid timezone errors.
+const earliestCheckIn = () => new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+const rand4 = () => String(Math.floor(1000 + Math.random() * 9000));
+
+async function uniqueValue(client, column, candidate, pattern, make) {
+  let value = candidate && pattern.test(candidate) ? candidate : make();
+  for (let i = 0; i < 20; i++) {
+    const { rowCount } = await client.query(`SELECT 1 FROM bookings WHERE ${column} = $1`, [value]);
+    if (!rowCount) return value;
+    value = make();
+  }
+  throw new HttpError(500, 'Could not generate a booking code.');
+}
+
+async function hasConflict(client, roomId, checkIn, checkOut, ignoreId = null) {
+  const { rowCount } = await client.query(
+    `SELECT 1 FROM bookings
+     WHERE room_id = $1 AND status = 'confirmed'
+       AND ($4::text IS NULL OR id <> $4)
+       AND check_in < $3::date AND $2::date < check_out
+     LIMIT 1`,
+    [roomId, checkIn, checkOut, ignoreId]
+  );
+  return rowCount > 0;
+}
+
+async function inTransaction(fn) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await fn(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+/* ---------- handlers ---------- */
+
+// GET /api/bookings            -> all bookings (admin panel)
+// GET /api/bookings?email=a@b  -> one guest's bookings
+exports.list = async (req, res) => {
+  const email = String(req.query.email || '').trim().toLowerCase();
+  const { rows } = email
+    ? await pool.query(`${SELECT} WHERE email = $1 ORDER BY check_in`, [email])
+    : await pool.query(`${SELECT} ORDER BY created_at`);
+  res.json(rows);
+};
+
+// POST /api/bookings
+exports.create = async (req, res) => {
+  const b = req.body || {};
+  const errors = [];
+  const guests = Number(b.guests);
+  const name = String(b.guestName || b.name || '').trim();
+  const email = String(b.email || '').trim().toLowerCase();
+  const phone = String(b.phone || '').trim();
+
+  if (!b.roomId) errors.push('Please choose a room.');
+  if (name.length < 3) errors.push('Full name must be at least 3 characters.');
+  if (!isEmail(email)) errors.push('Email is not valid.');
+  if (!isPhone(phone)) errors.push('Phone number is not valid.');
+  if (!isDate(b.checkIn)) errors.push('Check-in date is not valid.');
+  else if (b.checkIn < earliestCheckIn()) errors.push('Check-in date cannot be in the past.');
+  if (!isDate(b.checkOut)) errors.push('Check-out date is not valid.');
+  else if (isDate(b.checkIn) && b.checkOut <= b.checkIn) errors.push('Check-out must be after check-in.');
+  if (!Number.isInteger(guests) || guests < 1) errors.push('Guests must be at least 1.');
+  if (errors.length) throw new HttpError(400, errors.join(' '));
+
+  const booking = await inTransaction(async client => {
+    // Lock the room row so two people cannot book the same dates at the same time
+    const { rows: [room] } = await client.query(
+      `SELECT r.id, r.name, r.type, r.price, r.capacity,
+              h.id AS hotel_id, h.name AS hotel_name, h.emoji AS hotel_emoji, h.status AS hotel_status,
+              p.id AS province_id, p.name_en AS province_name
+       FROM rooms r
+       JOIN hotels h ON h.id = r.hotel_id
+       JOIN provinces p ON p.id = r.province_id
+       WHERE r.id = $1
+       FOR UPDATE OF r`,
+      [b.roomId]
+    );
+    if (!room) throw new HttpError(404, 'Room not found.');
+    if (room.hotel_status !== 'approved') throw new HttpError(400, 'This hotel is not available for booking.');
+    if (guests > room.capacity) throw new HttpError(400, `${room.name} sleeps up to ${room.capacity} guests.`);
+    if (await hasConflict(client, room.id, b.checkIn, b.checkOut)) {
+      throw new HttpError(409, 'This room is already booked for the selected dates.');
+    }
+
+    const year = new Date().getFullYear();
+    const id = await uniqueValue(client, 'id', b.id, /^BK-\d{4}-\d{4}$/, () => `BK-${year}-${rand4()}`);
+    const code = await uniqueValue(client, 'booking_code', b.bookingCode, /^KH-\d{4}-\d{4}$/, () => `KH-${year}-${rand4()}`);
+
+    // Price, nights and total are always calculated on the server
+    const nights = nightsBetween(b.checkIn, b.checkOut);
+    await client.query(
+      `INSERT INTO bookings
+        (id, booking_code, room_id, hotel_id, province_id, room_name, room_type, hotel_name, province_name,
+         icon, rate, guest_name, email, phone, check_in, check_out, guests, request, nights, total, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,'confirmed')`,
+      [id, code, room.id, room.hotel_id, room.province_id, room.name, room.type, room.hotel_name,
+       room.province_name, room.hotel_emoji, room.price, name, email, phone, b.checkIn, b.checkOut,
+       guests, String(b.request || '').trim().slice(0, 500), nights, nights * room.price]
+    );
+    const { rows: [saved] } = await client.query(`${SELECT} WHERE id = $1`, [id]);
+    return saved;
+  });
+
+  res.status(201).json(booking);
+};
+
+// PATCH /api/bookings/:id
+//   { status: 'cancelled' }                         -> cancel
+//   { checkIn, checkOut, guests, request }          -> edit dates / guests / request
+exports.update = async (req, res) => {
+  const b = req.body || {};
+
+  const booking = await inTransaction(async client => {
+    const { rows: [cur] } = await client.query(
+      `SELECT *, to_char(check_in, 'YYYY-MM-DD') AS ci, to_char(check_out, 'YYYY-MM-DD') AS co
+       FROM bookings WHERE id = $1 FOR UPDATE`,
+      [req.params.id]
+    );
+    if (!cur) throw new HttpError(404, 'Booking not found.');
+
+    if (b.status === 'cancelled') {
+      await client.query(`UPDATE bookings SET status = 'cancelled' WHERE id = $1`, [cur.id]);
+    } else {
+      if (cur.status !== 'confirmed') throw new HttpError(409, 'Cancelled bookings cannot be edited.');
+
+      const checkIn = b.checkIn ?? cur.ci;
+      const checkOut = b.checkOut ?? cur.co;
+      const guests = b.guests === undefined ? cur.guests : Number(b.guests);
+      const request = b.request === undefined ? cur.request : String(b.request).trim().slice(0, 500);
+
+      if (!isDate(checkIn) || !isDate(checkOut)) throw new HttpError(400, 'Dates are not valid.');
+      if (checkOut <= checkIn) throw new HttpError(400, 'Check-out must be after check-in.');
+      if (checkIn !== cur.ci && checkIn < earliestCheckIn()) throw new HttpError(400, 'Check-in date cannot be in the past.');
+      if (!Number.isInteger(guests) || guests < 1) throw new HttpError(400, 'Guests must be at least 1.');
+
+      if (cur.room_id) {
+        const { rows: [room] } = await client.query(`SELECT capacity FROM rooms WHERE id = $1 FOR UPDATE`, [cur.room_id]);
+        if (room && guests > room.capacity) throw new HttpError(400, `This room sleeps up to ${room.capacity} guests.`);
+        if (await hasConflict(client, cur.room_id, checkIn, checkOut, cur.id)) {
+          throw new HttpError(409, 'This room is already booked for the selected dates.');
+        }
+      }
+
+      const nights = nightsBetween(checkIn, checkOut);
+      await client.query(
+        `UPDATE bookings SET check_in = $2, check_out = $3, guests = $4, request = $5, nights = $6, total = $7
+         WHERE id = $1`,
+        [cur.id, checkIn, checkOut, guests, request, nights, nights * cur.rate]
+      );
+    }
+
+    const { rows: [saved] } = await client.query(`${SELECT} WHERE id = $1`, [cur.id]);
+    return saved;
+  });
+
+  res.json(booking);
+};
