@@ -13,7 +13,8 @@ const REGIONS = ['Central', 'Northwest', 'Northeast', 'West', 'South', 'Southeas
 
 const I18N = {
   en: {
-    'nav.home': 'Home',
+    'nav.home': 'Home', 'nav.mainLabel': 'Main navigation', 'nav.toggleLabel': 'Toggle navigation',
+    'nav.switchDark': 'Switch to dark mode', 'nav.switchLight': 'Switch to light mode',
     'nav.provinces': 'Provinces',
     'nav.hotels': 'Hotels', 'nav.favorites': 'Favorites', 'nav.bookings': 'My Bookings', 'nav.partner': 'Partner', 'nav.admin': 'Admin',
     'home.welcome': 'Welcome to KhmerStay', 
@@ -27,10 +28,10 @@ const I18N = {
     'home.subtitle': 'From Phnom Penh to Ratanakiri — compare and book hotels across all 25 provinces.', 
     'home.feature1': '25 provinces, one platform', 
     'home.feature1Text': 'Explore stays across Cambodia from major cities to quiet coastal towns.', 
-    'home.feature2': 'Verified local hotels', 
-    'home.feature2Text': 'Compare approved KhmerStay properties, ratings and room options.', 
-    'home.feature3': 'Free cancellation', 
-    'home.feature3Text': 'Plans change. Edit or cancel confirmed reservations without a fee.',
+    'home.feature2': 'Compare local stays',
+    'home.feature2Text': 'Explore sample KhmerStay listings, ratings, and room options.',
+    'home.feature3': 'Booking details in one place',
+    'home.feature3Text': 'Review your reservation details and manage bookings from your guest area.',
     'pages.provincesEyebrow': 'Explore Cambodia', 
     'pages.provincesTitle': 'All 25 provinces', 
     'pages.provincesSubtitle': 'Discover destinations and available hotels by region.', 
@@ -67,7 +68,9 @@ const I18N = {
     'filters.priceHigh': 'Price high-low', 
     'filters.starsSort': 'Star rating', 
     'filters.reviewSort': 'Most reviewed', 
-    'filters.empty': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.',
+    'filters.empty': 'No stays match these filters. Try another destination or reset your filters.',
+    'filters.suggestions': 'Or start with a popular destination:',
+    'filters.reset': 'Reset filters', 'hotel.resultsCount': '{count} hotels found', 'hotel.resultCount': '{count} hotel found', 'province.resultsCount': '{count} provinces shown',     'province.resultCount': '{count} province shown',
     'favorites.eyebrow': 'Your saved stays', 
     'favorites.title': 'My Favorites', 
     'favorites.empty': "You haven't saved any hotels yet.",
@@ -78,7 +81,8 @@ const I18N = {
     'progress.details': 'Your details', 
     'progress.confirm': 'Confirm', 
     'progress.success': 'Success',
-    'hotel.viewRooms': 'View rooms', 
+    'hotel.viewRooms': 'View Rooms',
+    'hotel.hideRooms': 'Hide Rooms',
     'hotel.bookNow': 'Book Now', 
     'hotel.night': '/ night', 
     'hotel.reviews': 'reviews', 
@@ -93,13 +97,19 @@ const I18N = {
     'hotel.cleanliness': 'Cleanliness', 
     'hotel.location': 'Location', 'hotel.service': 'Service', 
     'hotel.value': 'Value', 'hotel.noRooms': 'No rooms match these details.', 
-    'hotel.close': 'Close',
+    'hotel.close': 'Close', 'hotel.backToHotels': 'Back to Hotels',
+    'hotel.amenities': 'Hotel amenities', 'hotel.checkIn': 'Check-in', 'hotel.checkOut': 'Check-out',
+    'hotel.roomOptions': 'Choose a room', 'hotel.noAmenities': 'Amenity details are not available.',
+    'hotel.roomsAvailable': '{count} rooms available',
+    'empty.siemReap': 'Siem Reap', 'empty.phnomPenh': 'Phnom Penh',
     'booking.noRoom': 'No room selected', 'booking.chooseDates': 'Choose your dates', 'booking.guestsHint': 'Guests cannot exceed the room capacity.', 'booking.addCalendar': 'Add to Calendar', 'booking.print': 'Print booking', 'booking.qr': 'Booking code QR',
     'guestHint': 'Guests cannot exceed the room capacity.', 'guest.one': 'guest', 'guest.many': 'guests', 'edit.title': 'Edit booking', 'roomModal.addTitle': 'Add room', 'roomModal.editTitle': 'Edit room', 'view.title': 'Booking details',
-    'booking.yourStay': 'Your stay', 'my.emailAddress': 'Email address', 'partner.register': 'Register your hotel and list it across Cambodian provinces.', 'partner.manage': 'Manage room types, capacity, prices and availability.', 'partner.reservations': 'View reservations and bookings from KhmerStay guests.', 'partner.comingSoon': 'Register your hotel — coming soon', 'my.enterEmail': 'Enter your email address to see your reservations.', 'common.revenueHint': 'from confirmed stays', 'common.icon': 'Icon', 'common.optional': 'optional', 'common.amenitiesHint': 'comma separated', 'common.bookingDetails': 'Booking details', 'filters.fourUp': '4★ & up',
+    'booking.yourStay': 'Your stay', 'booking.calculationLabel': 'Price calculation', 'booking.calculation': '{rate} × {count} {nights} = {total}', 'booking.oneNight': 'night', 'booking.manyNights': 'nights', 'booking.demoNotice': 'Demo booking · not confirmed with a hotel', 'booking.confirmationNotice': 'Booking request submitted to the service.',
+    'my.emailAddress': 'Email address', 'my.lookupLabel': 'Email or booking code', 'partner.register': 'Register your hotel and list it across Cambodian provinces.', 'partner.manage': 'Manage room types, capacity, prices and availability.', 'partner.reservations': 'View reservations and bookings from KhmerStay guests.', 'partner.comingSoon': 'Register your hotel — coming soon', 'my.enterEmail': 'Enter your email address to see your reservations.', 'common.revenueHint': 'from confirmed stays', 'common.icon': 'Icon', 'common.optional': 'optional', 'common.amenitiesHint': 'comma separated', 'common.bookingDetails': 'Booking details', 'filters.fourUp': '4★ & up',
     'booking.dates': 'Dates', 'booking.rate': 'Rate', 'booking.nights': 'Nights', 'booking.total': 'Total', 'booking.chooseRoom': '— Choose a room —', 'booking.sleeps': 'sleeps', 'common.hotel': 'Hotel', 'common.hotels': 'hotels', 'common.booking': 'Booking', 'common.bookings': 'bookings', 'common.totalBookings': 'Total bookings', 'common.guest': 'Guest', 'common.guests': 'Guests', 'common.province': 'Province', 'common.room': 'Room', 'common.status': 'Status', 'common.confirmed': 'Confirmed', 'common.cancelled': 'Cancelled', 'common.view': 'View', 'common.edit': 'Edit', 'common.cancel': 'Cancel', 'common.delete': 'Delete', 'common.close': 'Close', 'common.save': 'Save changes', 'common.addRoom': 'Add room', 'common.saveRoom': 'Save room', 'common.totalUnits': 'Total units', 'common.roomPrice': 'Price / night (USD)', 'common.capacity': 'Capacity', 'common.type': 'Type', 'common.name': 'Name', 'common.email': 'Email', 'common.total': 'Total', 'common.revenue': 'Total revenue', 'common.inventory': 'Hotel inventory', 'common.roomInventory': 'Room inventory', 'common.breakdown': 'Province breakdown', 'common.allBookings': 'All bookings', 'common.confirmReservations': 'confirmed reservations', 'common.approvedProperties': 'approved properties', 'common.provincesWithHotels': 'with hotels', 'common.records': 'records', 'common.stars': 'Stars', 'common.priceFrom': 'Price from', 'common.roomCount': 'Rooms count', 'common.actions': 'Actions', 'common.id': 'ID', 'common.dates': 'Dates', 'common.statusLabel': 'Status', 'common.areYouSure': 'Are you sure?', 'common.confirm': 'Confirm', 'common.cancelAction': 'Cancel', 'common.amenities': 'Amenities', 'common.comingBackend': 'Coming with back-end', 'common.storageRooms': 'Storage is unavailable — rooms will not persist.', 'common.storageBookings': 'Storage is unavailable — bookings will not persist.',
+    'province.regionFilter': 'Province region filter',
     'regions.All': 'All', 'regions.Central': 'Central', 'regions.Northwest': 'Northwest', 'regions.Northeast': 'Northeast', 'regions.West': 'West', 'regions.South': 'South', 'regions.Southeast': 'Southeast', 'regions.Southwest': 'Southwest', 'regions.North': 'North',
-    'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.phone': '+855 12 345 678', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
+    'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com or KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Free Wi-Fi, Breakfast', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
     'empty.hotels': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.', 'empty.bookings': 'No bookings found for this email yet.', 'empty.admin': 'No bookings yet.',
     'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
     'toast.saved': 'Review saved. Thank you!', 'toast.favoriteAdded': 'Added to favorites.', 'toast.favoriteRemoved': 'Removed from favorites.', 'toast.reviewRequired': 'Please provide a rating and review.', 'toast.reviewDuplicate': 'You have already reviewed this hotel.', 'toast.storage': 'Storage is unavailable — changes may not persist.', 'toast.roomsStorage': 'Storage is unavailable — rooms will not persist.', 'toast.bookingsStorage': 'Storage is unavailable — bookings will not persist.', 'toast.roomDeleted': 'Room deleted.', 'toast.roomSaved': 'Room saved.', 'toast.bookingUpdated': 'Booking updated.', 'toast.bookingCancelled': 'Booking cancelled.', 'toast.comingSoon': 'Coming with back-end', 'toast.roomValidation': 'Complete room name, price, capacity and units.',
@@ -108,7 +118,7 @@ const I18N = {
     'header.login': 'Sign In', 'header.logout': 'Logout',
     'gate.partnerTitle': 'Hotel Partner Login', 'gate.partnerText': 'This page is for hotel partners only.', 'gate.adminTitle': 'Admin Login', 'gate.adminText': 'This page is for platform admins only.', 'gate.backHome': 'Back to Home',
     'favorites.guestHint': 'Sign in as a guest to save your favorite hotels.', 'favorites.guestButton': 'Login',
-    'review.guestHint': 'Please sign in to write a review.', 'review.guestButton': 'Login', 'my.guestHint': 'Enter your email to find your bookings.',
+    'review.guestHint': 'Please sign in to write a review.', 'review.guestButton': 'Login', 'my.guestHint': 'Enter your email or booking code to find your bookings.',
     'nav.partnerBadge': 'Partner', 'nav.adminBadge': 'Admin',
     'nav.listProperty': 'List your property', 'nav.partnerDashboard': 'Partner Dashboard', 'nav.partnerProperties': 'My Properties & Rooms', 'nav.partnerBookings': 'Hotel Bookings',
     'nav.adminOverview': 'Admin Overview', 'nav.adminBookings': 'All Bookings', 'nav.adminHotels': 'Hotels & Partners', 'nav.adminRooms': 'Rooms Inventory', 'nav.adminPartner': 'Partner view',
@@ -118,24 +128,40 @@ const I18N = {
     'partner.bookingsPlaceholder': 'Hotel booking management will appear here once a partner property is registered.',
     'review.verifiedOnly': 'Only guests who have booked this property can leave a review.',
     'admin.shortcut': 'Open admin sign-in',
+    'partner.demoNotice': 'Partner tools are a demonstration; property registration is not yet available.',
+    'demo.badge': 'Demo mode · bookings are stored in this browser',
+    'demo.bookingLabel': 'Demo booking',
+    'demo.bookingTitle': 'Demo booking saved',
+    'demo.bookingText': 'This booking is saved in this browser only. No live hotel reservation was made.',
+    'toast.bookingDemo': 'Demo booking saved in this browser. No live reservation was made.',
+    'toast.bookingSubmitted': 'Booking request submitted.',
+    'toast.bookingFailed': 'Booking could not be submitted. Please try again.',
+    'footer.help': 'Help & Contact', 'footer.cancellation': 'Cancellation Policy', 'footer.privacy': 'Privacy', 'footer.terms': 'Terms', 'footer.linksLabel': 'Information',
+    'info.help.title': 'Help & Contact', 'info.help.body': 'To manage a reservation, open My Bookings and enter the email used at booking or your booking code. For questions about a specific stay, contact the hotel directly using its listed details.',
+    'info.cancellation.title': 'Cancellation Policy', 'info.cancellation.body': 'Cancellation eligibility and fees depend on each hotel. Review the property terms before booking, then use My Bookings to request a cancellation. This demo does not confirm hotel-side cancellation.',
+    'info.privacy.title': 'Privacy', 'info.privacy.body': 'This demonstration stores bookings and preferences in this browser. Do not enter sensitive payment information. A production service should provide clear consent and securely protect personal data.',
+    'info.terms.title': 'Terms', 'info.terms.body': 'KhmerStay is currently a demonstration. Prices, room availability, and booking status are sample data and are not confirmed with a hotel.',
   },
   km: {
-    'nav.home': 'ទំព័រដើម', 'nav.provinces': 'ខេត្ត', 'nav.hotels': 'សណ្ឋាគារ', 'nav.favorites': 'ចំណូលចិត្ត', 'nav.bookings': 'ការកក់របស់ខ្ញុំ', 'nav.partner': 'ដៃគូ', 'nav.admin': 'អ្នកគ្រប់គ្រង',
+    'nav.home': 'ទំព័រដើម', 'nav.mainLabel': 'ម៉ឺនុយចម្បង', 'nav.toggleLabel': 'បើក ឬបិទម៉ឺនុយ',
+    'nav.switchDark': 'ប្តូរទៅរបៀបងងឹត', 'nav.switchLight': 'ប្តូរទៅរបៀបភ្លឺ',
+    'nav.provinces': 'ខេត្ត', 'nav.hotels': 'សណ្ឋាគារ', 'nav.favorites': 'ចំណូលចិត្ត', 'nav.bookings': 'ការកក់របស់ខ្ញុំ', 'nav.partner': 'ដៃគូ', 'nav.admin': 'អ្នកគ្រប់គ្រង',
     'home.welcome': 'សូមស្វាគមន៍មកកាន់ KhmerStay', 'home.title': 'ស្វែងរកកន្លែងស្នាក់នៅគ្រប់ទីកន្លែងក្នុងប្រទេសកម្ពុជា។', 'home.discover': 'ស្វែងយល់ពីកម្ពុជា', 'home.popular': 'ខេត្តពេញនិយម', 'home.trendingEyebrow': 'ជម្រើសពេញនិយម', 'home.trending': 'កំពុងពេញនិយមនៅកម្ពុជា', 'home.newEyebrow': 'ទើបបន្ថែមថ្មី', 'home.new': 'ថ្មីនៅ KhmerStay',
-    'home.subtitle': 'ពីភ្នំពេញដល់រតនគិរី — ប្រៀបធៀប និងកក់សណ្ឋាគារនៅទូទាំងខេត្តទាំង ២៥។', 'home.feature1': '២៥ ខេត្ត ក្នុងវេទិកាតែមួយ', 'home.feature1Text': 'ស្វែងរកកន្លែងស្នាក់នៅទូទាំងកម្ពុជាពីទីក្រុងធំៗដល់តំបន់ឆ្នេរស្ងប់ស្ងាត់។', 'home.feature2': 'សណ្ឋាគារក្នុងស្រុកដែលបានផ្ទៀងផ្ទាត់', 'home.feature2Text': 'ប្រៀបធៀបសណ្ឋាគារ KhmerStay ដែលបានអនុម័ត ការវាយតម្លៃ និងជម្រើសបន្ទប់។', 'home.feature3': 'លុបចោលឥតគិតថ្លៃ', 'home.feature3Text': 'ផែនការអាចផ្លាស់ប្តូរ។ កែប្រែ ឬលុបចោលការកក់ដែលបានបញ្ជាក់ដោយមិនគិតថ្លៃ។',
+    'home.subtitle': 'ពីភ្នំពេញដល់រតនគិរី — ប្រៀបធៀប និងកក់សណ្ឋាគារនៅទូទាំងខេត្តទាំង ២៥។', 'home.feature1': '២៥ ខេត្ត ក្នុងវេទិកាតែមួយ', 'home.feature1Text': 'ស្វែងរកកន្លែងស្នាក់នៅទូទាំងកម្ពុជាពីទីក្រុងធំៗដល់តំបន់ឆ្នេរស្ងប់ស្ងាត់។', 'home.feature2': 'ប្រៀបធៀបកន្លែងស្នាក់នៅក្នុងស្រុក', 'home.feature2Text': 'ស្វែងយល់ពីបញ្ជីសាកល្បង KhmerStay ការវាយតម្លៃ និងជម្រើសបន្ទប់។', 'home.feature3': 'ព័ត៌មានការកក់នៅកន្លែងតែមួយ', 'home.feature3Text': 'ពិនិត្យព័ត៌មានការកក់ និងគ្រប់គ្រងការស្នាក់នៅក្នុងផ្នែកភ្ញៀវរបស់អ្នក។',
     'pages.provincesEyebrow': 'ស្វែងយល់ពីកម្ពុជា', 'pages.provincesTitle': 'ខេត្តទាំង ២៥', 'pages.provincesSubtitle': 'ស្វែងរកគោលដៅ និងសណ្ឋាគារដែលមានតាមតំបន់។', 'pages.hotelsEyebrow': 'ជម្រើសស្នាក់នៅ', 'pages.hotelsTitle': 'ស្វែងរកសណ្ឋាគារ', 'pages.bookingEyebrow': 'ការកក់', 'pages.bookingTitle': 'បំពេញការកក់របស់អ្នក', 'pages.myEyebrow': 'តំបន់ភ្ញៀវ', 'pages.myTitle': 'ការកក់របស់ខ្ញុំ', 'pages.partnerEyebrow': 'ម្ចាស់សណ្ឋាគារ', 'pages.partnerTitle': 'ក្លាយជាដៃគូសណ្ឋាគារ', 'pages.adminEyebrow': 'ផ្ទាំងគ្រប់គ្រង', 'pages.adminTitle': 'ផ្នែកអ្នកគ្រប់គ្រង',
     'form.province': 'ខេត្ត', 'form.checkin': 'ថ្ងៃចូលស្នាក់នៅ', 'form.checkout': 'ថ្ងៃចាកចេញ', 'form.guests': 'ភ្ញៀវ', 'form.search': 'ស្វែងរក', 'form.fullName': 'ឈ្មោះពេញ', 'form.email': 'អ៊ីមែល', 'form.phone': 'ទូរស័ព្ទ', 'form.request': 'សំណើពិសេស', 'form.submit': 'បញ្ជាក់ការកក់', 'form.find': 'ស្វែងរកការកក់របស់ខ្ញុំ', 'form.hotel': 'សណ្ឋាគារ', 'form.room': 'បន្ទប់',
-    'filters.priceRange': 'ជួរតម្លៃ', 'filters.min': 'អប្បបរមា', 'filters.max': 'អតិបរមា', 'filters.sort': 'តម្រៀបតាម', 'filters.clear': 'សម្អាតតម្រង', 'filters.stars': 'ចំនួនផ្កាយ', 'filters.allRatings': 'គ្រប់ការវាយតម្លៃ', 'filters.roomType': 'ប្រភេទបន្ទប់', 'filters.allTypes': 'គ្រប់ប្រភេទ', 'filters.all': 'គ្រប់ខេត្ត', 'filters.priceLow': 'តម្លៃទាបទៅខ្ពស់', 'filters.priceHigh': 'តម្លៃខ្ពស់ទៅទាប', 'filters.starsSort': 'ចំនួនផ្កាយ', 'filters.reviewSort': 'មានការវាយតម្លៃច្រើន', 'filters.empty': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។',
+    'filters.priceRange': 'ជួរតម្លៃ', 'filters.min': 'អប្បបរមា', 'filters.max': 'អតិបរមា', 'filters.sort': 'តម្រៀបតាម', 'filters.clear': 'សម្អាតតម្រង', 'filters.stars': 'ចំនួនផ្កាយ', 'filters.allRatings': 'គ្រប់ការវាយតម្លៃ', 'filters.roomType': 'ប្រភេទបន្ទប់', 'filters.allTypes': 'គ្រប់ប្រភេទ', 'filters.all': 'គ្រប់ខេត្ត', 'filters.priceLow': 'តម្លៃទាបទៅខ្ពស់', 'filters.priceHigh': 'តម្លៃខ្ពស់ទៅទាប', 'filters.starsSort': 'ចំនួនផ្កាយ', 'filters.reviewSort': 'មានការវាយតម្លៃច្រើន',     'filters.empty': 'មិនមានកន្លែងស្នាក់នៅដែលត្រូវនឹងតម្រងទេ។ សាកល្បងជ្រើសគោលដៅផ្សេង ឬកំណត់តម្រងឡើងវិញ។', 'filters.suggestions': 'ឬចាប់ផ្ដើមស្វែងរកពីគោលដៅពេញនិយម៖', 'filters.reset': 'កំណត់តម្រងឡើងវិញ', 'hotel.resultsCount': 'រកឃើញសណ្ឋាគារ {count}', 'hotel.resultCount': 'រកឃើញសណ្ឋាគារ {count}', 'province.resultsCount': 'បង្ហាញខេត្ត {count}', 'province.resultCount': 'បង្ហាញខេត្ត {count}', 'empty.siemReap': 'សៀមរាប', 'empty.phnomPenh': 'ភ្នំពេញ',
     'favorites.eyebrow': 'កន្លែងស្នាក់នៅដែលបានរក្សាទុក', 'favorites.title': 'ចំណូលចិត្តរបស់ខ្ញុំ', 'favorites.empty': 'អ្នកមិនទាន់បានរក្សាទុកសណ្ឋាគារណាមួយទេ។',
     'favorite.add': 'បន្ថែមទៅចំណូលចិត្ត', 'favorite.remove': 'ដកចេញពីចំណូលចិត្ត',
     'progress.label': 'ដំណើរការកក់', 'progress.room': 'ជ្រើសបន្ទប់', 'progress.details': 'ព័ត៌មានរបស់អ្នក', 'progress.confirm': 'បញ្ជាក់', 'progress.success': 'ជោគជ័យ',
-    'hotel.viewRooms': 'មើលបន្ទប់', 'hotel.bookNow': 'កក់ឥឡូវ', 'hotel.night': '/ យប់', 'hotel.reviews': 'ការវាយតម្លៃ', 'hotel.freeCancel': 'លុបចោលឥតគិតថ្លៃ', 'hotel.bestPrice': 'តម្លៃល្អបំផុត', 'hotel.khmerOwned': 'អាជីវកម្មខ្មែរ', 'hotel.bookedToday': 'នាក់បានកក់សណ្ឋាគារនេះថ្ងៃនេះ', 'hotel.writeReview': 'សរសេរការវាយតម្លៃ', 'hotel.reviewName': 'ឈ្មោះរបស់អ្នក', 'hotel.reviewText': 'មតិយោបល់របស់អ្នក', 'hotel.submitReview': 'ផ្ញើការវាយតម្លៃ', 'hotel.cleanliness': 'អនាម័យ', 'hotel.location': 'ទីតាំង', 'hotel.service': 'សេវាកម្ម', 'hotel.value': 'តម្លៃសមរម្យ', 'hotel.noRooms': 'មិនមានបន្ទប់ដែលត្រូវនឹងព័ត៌មាននេះទេ។', 'hotel.close': 'បិទ',
+    'hotel.viewRooms': 'មើលបន្ទប់', 'hotel.hideRooms': 'លាក់បន្ទប់', 'hotel.bookNow': 'កក់ឥឡូវ', 'hotel.night': '/ យប់', 'hotel.reviews': 'ការវាយតម្លៃ', 'hotel.freeCancel': 'លុបចោលឥតគិតថ្លៃ', 'hotel.bestPrice': 'តម្លៃល្អបំផុត', 'hotel.khmerOwned': 'អាជីវកម្មខ្មែរ', 'hotel.bookedToday': 'នាក់បានកក់សណ្ឋាគារនេះថ្ងៃនេះ', 'hotel.writeReview': 'សរសេរការវាយតម្លៃ', 'hotel.reviewName': 'ឈ្មោះរបស់អ្នក', 'hotel.reviewText': 'មតិយោបល់របស់អ្នក', 'hotel.submitReview': 'ផ្ញើការវាយតម្លៃ', 'hotel.cleanliness': 'អនាម័យ', 'hotel.location': 'ទីតាំង', 'hotel.service': 'សេវាកម្ម', 'hotel.value': 'តម្លៃសមរម្យ', 'hotel.noRooms': 'មិនមានបន្ទប់ដែលត្រូវនឹងព័ត៌មាននេះទេ។', 'hotel.close': 'បិទ', 'hotel.backToHotels': 'ត្រឡប់ទៅសណ្ឋាគារ', 'hotel.amenities': 'សេវាកម្មសណ្ឋាគារ', 'hotel.checkIn': 'ចូលស្នាក់នៅ', 'hotel.checkOut': 'ចាកចេញ', 'hotel.roomOptions': 'ជ្រើសរើសបន្ទប់', 'hotel.noAmenities': 'មិនមានព័ត៌មានអំពីសេវាកម្មទេ។', 'hotel.roomsAvailable': 'មានបន្ទប់ {count}',
     'booking.noRoom': 'មិនទាន់ជ្រើសរើសបន្ទប់', 'booking.chooseDates': 'ជ្រើសរើសកាលបរិច្ឆេទ', 'booking.guestsHint': 'ចំនួនភ្ញៀវមិនអាចលើសចំណុះបន្ទប់បានទេ។', 'booking.addCalendar': 'បន្ថែមទៅប្រតិទិន', 'booking.print': 'បោះពុម្ពការកក់', 'booking.qr': 'QR កូដការកក់',
     'guestHint': 'ចំនួនភ្ញៀវមិនអាចលើសចំណុះបន្ទប់បានទេ។', 'guest.one': 'នាក់', 'guest.many': 'នាក់', 'edit.title': 'កែការកក់', 'roomModal.addTitle': 'បន្ថែមបន្ទប់', 'roomModal.editTitle': 'កែបន្ទប់', 'view.title': 'ព័ត៌មានលម្អិតការកក់',
-    'booking.yourStay': 'ការស្នាក់នៅរបស់អ្នក', 'my.emailAddress': 'អាសយដ្ឋានអ៊ីមែល', 'partner.register': 'ចុះឈ្មោះសណ្ឋាគាររបស់អ្នក និងដាក់បង្ហាញនៅទូទាំងខេត្តកម្ពុជា។', 'partner.manage': 'គ្រប់គ្រងប្រភេទបន្ទប់ ចំណុះ តម្លៃ និងភាពទំនេរ។', 'partner.reservations': 'មើលការកក់ពីភ្ញៀវ KhmerStay។', 'partner.comingSoon': 'ចុះឈ្មោះសណ្ឋាគារ — ឆាប់ៗនេះ', 'my.enterEmail': 'បញ្ចូលអាសយដ្ឋានអ៊ីមែលដើម្បីមើលការកក់របស់អ្នក។', 'common.revenueHint': 'ពីការស្នាក់នៅដែលបានបញ្ជាក់', 'common.icon': 'រូបតំណាង', 'common.optional': 'ស្រេចចិត្ត', 'common.amenitiesHint': 'បំបែកដោយក្បៀស', 'common.bookingDetails': 'ព័ត៌មានលម្អិតការកក់', 'filters.fourUp': '4★ ឡើងទៅ',
+    'booking.yourStay': 'ការស្នាក់នៅរបស់អ្នក', 'booking.calculationLabel': 'ការគណនាតម្លៃ', 'booking.calculation': '{rate} × {count} {nights} = {total}', 'booking.oneNight': 'យប់', 'booking.manyNights': 'យប់', 'booking.demoNotice': 'ការកក់សាកល្បង · មិនទាន់បញ្ជាក់ជាមួយសណ្ឋាគារទេ', 'booking.confirmationNotice': 'បានផ្ញើសំណើកក់ទៅសេវាកម្ម។',
+    'my.emailAddress': 'អាសយដ្ឋានអ៊ីមែល', 'my.lookupLabel': 'អ៊ីមែល ឬលេខកូដការកក់', 'partner.register': 'ចុះឈ្មោះសណ្ឋាគាររបស់អ្នក និងដាក់បង្ហាញនៅទូទាំងខេត្តកម្ពុជា។', 'partner.manage': 'គ្រប់គ្រងប្រភេទបន្ទប់ ចំណុះ តម្លៃ និងភាពទំនេរ។', 'partner.reservations': 'មើលការកក់ពីភ្ញៀវ KhmerStay។', 'partner.comingSoon': 'ចុះឈ្មោះសណ្ឋាគារ — ឆាប់ៗនេះ', 'my.enterEmail': 'បញ្ចូលអាសយដ្ឋានអ៊ីមែលដើម្បីមើលការកក់របស់អ្នក។', 'common.revenueHint': 'ពីការស្នាក់នៅដែលបានបញ្ជាក់', 'common.icon': 'រូបតំណាង', 'common.optional': 'ស្រេចចិត្ត', 'common.amenitiesHint': 'បំបែកដោយក្បៀស', 'common.bookingDetails': 'ព័ត៌មានលម្អិតការកក់', 'filters.fourUp': '4★ ឡើងទៅ',
     'booking.dates': 'កាលបរិច្ឆេទ', 'booking.rate': 'តម្លៃ', 'booking.nights': 'ចំនួនយប់', 'booking.total': 'សរុប', 'booking.chooseRoom': '— ជ្រើសរើសបន្ទប់ —', 'booking.sleeps': 'ទទួលភ្ញៀវ', 'common.hotel': 'សណ្ឋាគារ', 'common.hotels': 'សណ្ឋាគារ', 'common.booking': 'ការកក់', 'common.bookings': 'ការកក់', 'common.totalBookings': 'ការកក់សរុប', 'common.guest': 'ភ្ញៀវ', 'common.guests': 'ភ្ញៀវ', 'common.province': 'ខេត្ត', 'common.room': 'បន្ទប់', 'common.status': 'ស្ថានភាព', 'common.confirmed': 'បានបញ្ជាក់', 'common.cancelled': 'បានលុបចោល', 'common.view': 'មើល', 'common.edit': 'កែប្រែ', 'common.cancel': 'បោះបង់', 'common.delete': 'លុប', 'common.close': 'បិទ', 'common.save': 'រក្សាទុកការផ្លាស់ប្តូរ', 'common.addRoom': 'បន្ថែមបន្ទប់', 'common.saveRoom': 'រក្សាទុកបន្ទប់', 'common.totalUnits': 'ចំនួនបន្ទប់សរុប', 'common.roomPrice': 'តម្លៃ / យប់ (USD)', 'common.capacity': 'ចំណុះ', 'common.type': 'ប្រភេទ', 'common.name': 'ឈ្មោះ', 'common.email': 'អ៊ីមែល', 'common.total': 'សរុប', 'common.revenue': 'ចំណូលសរុប', 'common.inventory': 'បញ្ជីសណ្ឋាគារ', 'common.roomInventory': 'បញ្ជីបន្ទប់', 'common.breakdown': 'ស្ថិតិតាមខេត្ត', 'common.allBookings': 'ការកក់ទាំងអស់', 'common.confirmReservations': 'ការកក់ដែលបានបញ្ជាក់', 'common.approvedProperties': 'សណ្ឋាគារដែលបានអនុម័ត', 'common.provincesWithHotels': 'ខេត្តដែលមានសណ្ឋាគារ', 'common.records': 'កំណត់ត្រា', 'common.stars': 'ផ្កាយ', 'common.priceFrom': 'តម្លៃចាប់ពី', 'common.roomCount': 'ចំនួនបន្ទប់', 'common.actions': 'សកម្មភាព', 'common.id': 'លេខសម្គាល់', 'common.dates': 'កាលបរិច្ឆេទ', 'common.statusLabel': 'ស្ថានភាព', 'common.areYouSure': 'តើអ្នកប្រាកដឬទេ?', 'common.confirm': 'បញ្ជាក់', 'common.cancelAction': 'បោះបង់', 'common.amenities': 'សេវាកម្ម', 'common.comingBackend': 'នឹងមានជាមួយផ្នែក Backend', 'common.storageRooms': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'common.storageBookings': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។',
     'regions.All': 'ទាំងអស់', 'regions.Central': 'កណ្តាល', 'regions.Northwest': 'ពាយ័ព្យ', 'regions.Northeast': 'ឦសាន', 'regions.West': 'ខាងលិច', 'regions.South': 'ខាងត្បូង', 'regions.Southeast': 'អាគ្នេយ៍', 'regions.Southwest': 'និរតី', 'regions.North': 'ខាងជើង',
-    'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.phone': '+855 12 345 678', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ Deluxe', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
+    'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com ឬ KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Wi-Fi ឥតគិតថ្លៃ, អាហារពេលព្រឹក', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ប្រណីត', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
     'empty.hotels': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។', 'empty.bookings': 'មិនមានការកក់សម្រាប់អ៊ីមែលនេះទេ។', 'empty.admin': 'មិនទាន់មានការកក់ទេ។',
     'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
     'toast.saved': 'បានរក្សាទុកការវាយតម្លៃ។ សូមអរគុណ!', 'toast.favoriteAdded': 'បានបន្ថែមទៅចំណូលចិត្ត។', 'toast.favoriteRemoved': 'បានលុបចេញពីចំណូលចិត្ត។', 'toast.reviewRequired': 'សូមផ្តល់ពិន្ទុ និងមតិយោបល់។', 'toast.reviewDuplicate': 'អ្នកបានវាយតម្លៃសណ្ឋាគារនេះរួចហើយ។', 'toast.storage': 'មិនអាចប្រើឃ្លាំងទិន្នន័យបានទេ — ការផ្លាស់ប្តូរអាចមិនត្រូវបានរក្សាទុក។', 'toast.roomsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.bookingsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.roomDeleted': 'បានលុបបន្ទប់។', 'toast.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'toast.bookingUpdated': 'បានកែប្រែការកក់។', 'toast.bookingCancelled': 'បានលុបចោលការកក់។', 'toast.comingSoon': 'នឹងមានជាមួយផ្នែក Backend', 'toast.roomValidation': 'សូមបំពេញឈ្មោះបន្ទប់ តម្លៃ ចំណុះ និងចំនួនបន្ទប់។',
@@ -144,7 +170,7 @@ const I18N = {
     'header.login': 'ចូលប្រើ', 'header.logout': 'ចាកចេញ',
     'gate.partnerTitle': 'ចូលសម្រាប់ដៃគូសណ្ឋាគារ', 'gate.partnerText': 'ទំព័រនេះសម្រាប់តែដៃគូសណ្ឋាគារប៉ុណ្ណោះ។', 'gate.adminTitle': 'ចូលសម្រាប់អ្នកគ្រប់គ្រង', 'gate.adminText': 'ទំព័រនេះសម្រាប់តែអ្នកគ្រប់គ្រងប្រព័ន្ធប៉ុណ្ណោះ។', 'gate.backHome': 'ត្រឡប់ទៅទំព័រដើម',
     'favorites.guestHint': 'ចូលជាភ្ញៀវដើម្បីរក្សាទុកសណ្ឋាគារដែលអ្នកចូលចិត្ត។', 'favorites.guestButton': 'ចូលប្រើ',
-    'review.guestHint': 'សូមចូលប្រើដើម្បីសរសេរការវាយតម្លៃ។', 'review.guestButton': 'ចូលប្រើ', 'my.guestHint': 'បញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីស្វែងរកការកក់។',
+    'review.guestHint': 'សូមចូលប្រើដើម្បីសរសេរការវាយតម្លៃ។', 'review.guestButton': 'ចូលប្រើ', 'my.guestHint': 'បញ្ចូលអ៊ីមែល ឬលេខកូដការកក់ដើម្បីស្វែងរកការកក់។',
     'nav.partnerBadge': 'ដៃគូ', 'nav.adminBadge': 'អ្នកគ្រប់គ្រង',
     'nav.listProperty': 'ចុះបញ្ជីអចលនទ្រព្យរបស់អ្នក', 'nav.partnerDashboard': 'ផ្ទាំងគ្រប់គ្រងដៃគូ', 'nav.partnerProperties': 'អចលនទ្រព្យ និងបន្ទប់របស់ខ្ញុំ', 'nav.partnerBookings': 'ការកក់សណ្ឋាគារ',
     'nav.adminOverview': 'ទិដ្ឋភាពទូទៅអ្នកគ្រប់គ្រង', 'nav.adminBookings': 'ការកក់ទាំងអស់', 'nav.adminHotels': 'សណ្ឋាគារ និងដៃគូ', 'nav.adminRooms': 'បញ្ជីបន្ទប់', 'nav.adminPartner': 'ទិដ្ឋភាពដៃគូ',
@@ -153,7 +179,19 @@ const I18N = {
     'partner.propertiesPlaceholder': 'ឧបករណ៍គ្រប់គ្រងអចលនទ្រព្យ និងបន្ទប់នឹងបង្ហាញនៅទីនេះ។ ការសាកល្បងនេះមិនទាន់គាំទ្រការចុះបញ្ជីសណ្ឋាគារទេ។',
     'partner.bookingsPlaceholder': 'ឧបករណ៍គ្រប់គ្រងការកក់សណ្ឋាគារនឹងបង្ហាញនៅពេលបានចុះបញ្ជីអចលនទ្រព្យដៃគូ។',
     'review.verifiedOnly': 'មានតែភ្ញៀវដែលបានកក់អចលនទ្រព្យនេះប៉ុណ្ណោះដែលអាចសរសេរការវាយតម្លៃបាន។',
-    'admin.shortcut': 'បើកការចូលអ្នកគ្រប់គ្រង'
+    'admin.shortcut': 'បើកការចូលអ្នកគ្រប់គ្រង',
+    'partner.demoNotice': 'ឧបករណ៍ដៃគូនេះជាការបង្ហាញសាកល្បង។ មិនទាន់អាចចុះបញ្ជីអចលនទ្រព្យបានទេ។',
+    'demo.badge': 'របៀបសាកល្បង · ការកក់ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ',
+    'demo.bookingLabel': 'ការកក់សាកល្បង', 'demo.bookingTitle': 'បានរក្សាទុកការកក់សាកល្បង',
+    'demo.bookingText': 'ការកក់នេះត្រូវបានរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។ មិនមានការកក់សណ្ឋាគារពិតប្រាកដទេ។',
+    'toast.bookingDemo': 'បានរក្សាទុកការកក់សាកល្បងក្នុងកម្មវិធីរុករកនេះ។ មិនមានការកក់ពិតប្រាកដទេ។',
+    'toast.bookingSubmitted': 'បានផ្ញើសំណើកក់។', 'toast.bookingFailed': 'មិនអាចផ្ញើសំណើកក់បានទេ។ សូមព្យាយាមម្តងទៀត។',
+    'footer.help': 'ជំនួយ និងទំនាក់ទំនង', 'footer.cancellation': 'គោលការណ៍លុបចោល', 'footer.privacy': 'ឯកជនភាព', 'footer.terms': 'លក្ខខណ្ឌ', 'footer.linksLabel': 'ព័ត៌មាន',
+    'province.regionFilter': 'តម្រងតំបន់ខេត្ត',
+    'info.help.title': 'ជំនួយ និងទំនាក់ទំនង', 'info.help.body': 'ដើម្បីគ្រប់គ្រងការកក់ សូមបើកការកក់របស់ខ្ញុំ ហើយបញ្ចូលអ៊ីមែលដែលបានប្រើពេលកក់ ឬលេខកូដការកក់។ សម្រាប់សំណួរអំពីការស្នាក់នៅ សូមទាក់ទងសណ្ឋាគារដោយផ្ទាល់តាមព័ត៌មានរបស់វា។',
+    'info.cancellation.title': 'គោលការណ៍លុបចោល', 'info.cancellation.body': 'លក្ខខណ្ឌ និងថ្លៃលុបចោលអាស្រ័យលើសណ្ឋាគារនីមួយៗ។ ពិនិត្យលក្ខខណ្ឌរបស់សណ្ឋាគារមុនពេលកក់ ហើយប្រើការកក់របស់ខ្ញុំដើម្បីស្នើសុំលុបចោល។ ការសាកល្បងនេះមិនអាចបញ្ជាក់ការលុបចោលជាមួយសណ្ឋាគារបានទេ។',
+    'info.privacy.title': 'ឯកជនភាព', 'info.privacy.body': 'ការបង្ហាញសាកល្បងនេះរក្សាទុកការកក់ និងចំណូលចិត្តក្នុងកម្មវិធីរុករកនេះ។ កុំបញ្ចូលព័ត៌មានបង់ប្រាក់រសើប។ ប្រព័ន្ធពិតគួរតែទទួលបានការយល់ព្រមច្បាស់លាស់ និងការពារទិន្នន័យផ្ទាល់ខ្លួនដោយសុវត្ថិភាព។',
+    'info.terms.title': 'លក្ខខណ្ឌ', 'info.terms.body': 'KhmerStay បច្ចុប្បន្នជាការបង្ហាញសាកល្បង។ តម្លៃ ភាពទំនេរនៃបន្ទប់ និងស្ថានភាពការកក់ជាទិន្នន័យគំរូ ហើយមិនទាន់បានបញ្ជាក់ជាមួយសណ្ឋាគារទេ។'
   }
 };
 
@@ -211,9 +249,16 @@ const HOTEL_PHOTOS = {
   h3: { cover: 'https://www.angkorpalaceresort.com/uploads/images/Gallery/swimming_img/av-05.jpg', room: '' },
   h4: { cover: 'https://blogger.googleusercontent.com/img/a/AVvXsEh3cvrkMPZ-3A2q6ClpBIYzFcOiim_hjqOptKMGXnyFdkaFigkOOg-Z5k4oiLMCiL6nV4CNVcm2I-j6pjGlbLl-eyBsrRx2DhuJ2EvcoB2F21YZ7s-ALJUNm8gBNbLPVHiw3kr7exgtdd5XoRMMRuCfoc_gDgGCYbcMA_xv77LI_1kNVjVEg5aA-Mt0yQ', room: '' },
   h5: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/82378251.jpg?k=ef2f9564d3a455104e4720f68fd2c6f5895b0b66dd3e193b47c8e6bd715d920a&o=', room: '' },
-  h6: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/5e/70/e9/view-towards-restaurant.jpg?w=800&h=800&s=1', room: '' },
-  h7: { cover: '', room: '' },
+  h6: { cover: 'photo-1500375592092-40eb2168fd21', room: '' },
+  h7: { cover: 'photo-1499793983690-e29da59ef1c2', room: '' },
   h8: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDUBFJrAOUywaSflg6pm8CeDf8diRAB9DBaIzWF4dGiootLSWOBpJBOtuz&s=10', room: '' }
+};
+const ROOM_PHOTOS = {
+  standard: 'photo-1611892440504-42a792e24d32',
+  modern: 'photo-1618773928121-c32242e63f39',
+  luxury: 'photo-1590490360182-c33d57733427',
+  suite: 'photo-1595576508898-0ad5c879a061',
+  family: 'photo-1616486338812-3dadae4b4ace'
 };
 const DEFAULT_PHOTO = 'photo-1566073771259-6a8506099945';
 function hotelPhotoUrl(hotelId, variant) {
@@ -225,6 +270,16 @@ function hotelPhotoUrl(hotelId, variant) {
   }
   // Full link (https://...) or a file in your project (images/hotel.jpg) -> use as is
   return value;
+}
+function roomPhotoUrl(room) {
+  const type = String(room.type || '').toLowerCase();
+  const price = Number(room.price) || 0;
+  const photo = type === 'family' ? ROOM_PHOTOS.family
+    : type === 'suite' ? ROOM_PHOTOS.suite
+      : price >= 130 ? ROOM_PHOTOS.luxury
+        : price >= 80 || type === 'deluxe' ? ROOM_PHOTOS.modern
+          : ROOM_PHOTOS.standard;
+  return `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=1200&q=85`;
 }
 
 const DEFAULT_REVIEWS = [
@@ -265,7 +320,7 @@ const DEFAULT_ROOMS = [
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
 ].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits }));
 
-const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All' };
+const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const AUTH_KEYS = { user: 'khmerstay_user_email', partner: 'khmerstay_partner', admin: 'khmerstay_admin' };
 const DEMO_PARTNER_ACCOUNTS = [{ email: 'partner@khmerstay.com', password: 'partner123' }];
 const DEMO_ADMIN = { email: 'admin@khmerstay.com', password: 'admin123' };
@@ -276,11 +331,116 @@ const DEMO_ADMIN = { email: 'admin@khmerstay.com', password: 'admin123' };
 const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key }
 function roomTypeLabel(type) { return t(`room.${String(type || '').toLowerCase()}`) }
+const HOTEL_DESCRIPTIONS_KM = {
+  h1: 'ស្នាក់នៅប្រកបដោយផាសុកភាពក្បែរមាត់ទន្លេសាប។',
+  h2: 'បន្ទប់ទំនើប និងម្ហូបខ្មែរនៅកណ្តាលរាជធានី។',
+  h3: 'ទីតាំងស្ងប់ស្ងាត់សម្រាប់ទស្សនាប្រាសាទ និងផ្សារចាស់។',
+  h4: 'សណ្ឋាគារប៊ូទិករួសរាយរាក់ទាក់ជិតផ្សាររាត្រី។',
+  h5: 'ទេសភាពទន្លែស្រស់ស្អាត និងបរិយាកាសខ្មែរបែបបុរាណ។',
+  h6: 'បន្ទប់ជិតឆ្នេរ និងចំណតអាហារសមុទ្រ។',
+  h7: 'ឈុតបន្ទប់បែបកោះក្បែរឆ្នេរសមុទ្រក្តៅ។',
+  h8: 'ស្នាក់នៅបែបបេតិកភណ្ឌក្នុងតំបន់សិល្បៈបាត់ដំបង។'
+};
+const PROVINCE_DESCRIPTIONS_KM = {
+  pp: 'រាជធានីរួមបញ្ចូលវប្បធម៌ ប្រវត្តិសាស្ត្រ និងជីវិតមាត់ទន្លេ។',
+  si: 'ច្រកទៅកាន់អង្គរ និងបេតិកភណ្ឌភាគខាងជើង។',
+  ba: 'ខេត្តស្ងប់ស្ងាត់ដែលល្បីដោយវាលស្រែ និងសិល្បៈ។',
+  po: 'ខេត្តតូចនៅលើភ្នំ សម្បូរត្បូង និងព្រៃឈើ។',
+  bd: 'ខេត្តភាគខាងជើងជាប់ផ្សារព្រំដែនថៃ។',
+  od: 'តំបន់ភាគខាងជើងដាច់ស្រយាល មានប្រាសាទ និងព្រៃឈើ។',
+  pr: 'ប្រាសាទលើភ្នំមើលឃើញទេសភាពកម្ពុជា និងតំបន់ជុំវិញ។',
+  sr: 'ខេត្តមេគង្គដែលមានកោះ និងទឹកជ្រោះ។',
+  rk: 'ទេសភាពភ្នំភ្លើង និងវប្បធម៌ជនជាតិដើមភាគតិច។',
+  mk: 'ភ្នំត្រជាក់ ព្រៃឈើ និងដំរីជាលក្ខណៈពិសេសរបស់ខេត្ត។',
+  kr: 'ទន្លេមេគង្គជាជម្រកផ្សោតទឹកសាបដ៏កម្រ។',
+  kp: 'សំបូរព្រៃគុកបុរាណស្ថិតនៅកណ្ដាលវាលបៃតង។',
+  kc: 'ខេត្តមេគង្គស្ងប់ស្ងាត់ មានចម្ការ និងកសិដ្ឋាន។',
+  ks: 'ភ្នំ និងចម្ការម្រេចព័ទ្ធជុំវិញខេត្ត។',
+  kk: 'សហគមន៍មាត់ទន្លេព័ទ្ធជុំវិញរាជធានីភ្នំពេញ។',
+  tb: 'ចម្ការ និងកសិដ្ឋានភាគខាងកើតបង្កើតទេសភាពខេត្ត។',
+  sv: 'ច្រកចូលភាគខាងកើតរបស់កម្ពុជា ដែលស្រស់បំព្រង និងស្ងប់ស្ងាត់។',
+  pv: 'ខេត្តមេគង្គជនបទដែលមានទន្លេ និងភូមិជាច្រើន។',
+  ka: 'ភ្នំម្រេចជួបជាមួយទន្លេ និងសមុទ្រ។',
+  ke: 'កែបតូចស្ងប់ស្ងាត់ ល្បីដោយក្តាម និងឆ្នេរ។',
+  tk: 'ខេត្តប្រវត្តិសាស្ត្រដែលមានប្រាសាទ និងវាលស្រែ។',
+  kh: 'ព្រៃភ្លៀង កោះ និងទឹកជ្រោះជួបគ្នានៅតំបន់ឆ្នេរ។',
+  ps: 'ឆ្នេរ និងកោះកម្ពុជាបែរមុខទៅឈូងសមុទ្រថៃ។',
+  kt: 'ភូមិធ្វើក្អម និងភូមិបណ្ដែតទឹកនៅតាមមាត់បឹង។',
+  pu: 'ជើងភ្នំក្រវាញជួយការពារព្រៃឈើ និងទឹកជ្រោះ។'
+};
+const SEEDED_REVIEW_TEXTS_KM = {
+  'seed-h1-0': 'ទេសភាពមាត់ទន្លេស្អាត និងសេវាកម្មល្អ។',
+  'seed-h1-1': 'បន្ទប់ស្អាត និងមានផាសុកភាព។',
+  'seed-h2-2': 'អាហារពេលព្រឹកមានជម្រើសច្រើន និងតំបន់ល្អ។',
+  'seed-h2-3': 'បន្ទប់ទំនើប និងសេវាកម្មរួសរាយរាក់ទាក់។',
+  'seed-h3-4': 'សួនស្អាត និងងាយស្រួលទៅកាន់អង្គរ។',
+  'seed-h3-5': 'ស្នាក់នៅស្ងប់ស្ងាត់បន្ទាប់ពីទស្សនាប្រាសាទ។',
+  'seed-h4-6': 'សណ្ឋាគារតូចរួសរាយរាក់ទាក់នៅជិតផ្សារ។',
+  'seed-h4-7': 'ទីតាំងងាយស្រួល និងមានអាងហែលទឹកល្អ។',
+  'seed-h5-8': 'បរិយាកាសមាត់ទន្លេល្អ និងសេវាកម្មអស្ចារ្យ។',
+  'seed-h5-9': 'ស្នាក់នៅស្ងប់ស្ងាត់ និងងាយស្រួលទៅកាន់ក្រុង។',
+  'seed-h6-10': 'ដើរតែបន្តិចទៅដល់ផ្សារក្តាម និងសមុទ្រ។',
+  'seed-h6-11': 'បន្ទប់មានផាសុកភាពសម្រាប់ចុងសប្តាហ៍ស្ងប់ស្ងាត់។',
+  'seed-h7-12': 'ឆ្នេរសមុទ្រស្អាត និងបន្ទប់ធំទូលាយ។',
+  'seed-h7-13': 'ទេសភាពស្រស់ស្អាត និងសេវាកម្មយកចិត្តទុកដាក់។',
+  'seed-h8-14': 'ព័ត៌មានលម្អិតបែបបេតិកភណ្ឌ និងទីតាំងល្អ។',
+  'seed-h8-15': 'ស្អាត មានផាសុកភាព និងតម្លៃសមរម្យ។'
+};
+const AMENITIES_KM = {
+  'Free Wi-Fi': 'Wi-Fi ឥតគិតថ្លៃ', 'Wi-Fi': 'Wi-Fi', 'Breakfast': 'អាហារពេលព្រឹក',
+  'City view': 'ទេសភាពទីក្រុង', 'Queen bed': 'គ្រែ Queen', 'River view': 'ទេសភាពទន្លេ',
+  'King bed': 'គ្រែ King', 'Bathtub': 'អាងងូតទឹក', 'Desk': 'តុធ្វើការ',
+  'Living room': 'បន្ទប់ទទួលភ្ញៀវ', 'Lounge': 'កន្លែងសម្រាក', '2 bedrooms': 'បន្ទប់គេង ២',
+  'Kitchenette': 'ផ្ទះបាយតូច', 'Kids corner': 'កន្លែងកុមារ', 'Garden view': 'ទេសភាពសួនច្បារ',
+  'Pool': 'អាងហែលទឹក', 'Airport pickup': 'ទទួលពីព្រលានយន្តហោះ', 'Old market view': 'ទេសភាពផ្សារចាស់',
+  'Bicycle rental': 'ជួលកង់', 'Sofa bed': 'សាឡុងគ្រែ', 'Kids area': 'តំបន់កុមារ',
+  'Balcony': 'យ៉រ', 'Coffee kit': 'សម្ភារៈឆុងកាហ្វេ', 'River terrace': 'រានហាលមាត់ទន្លេ',
+  'Jacuzzi': 'អាង Jacuzzi', 'Sea view': 'ទេសភាពសមុទ្រ', 'Bike rental': 'ជួលកង់',
+  'Ocean view': 'ទេសភាពមហាសមុទ្រ', 'Kids club': 'ក្លឹបកុមារ', 'Old town view': 'ទេសភាពក្រុងចាស់',
+  'Garden': 'សួនច្បារ'
+};
+function hotelDescription(hotel) { return state.lang === 'km' ? HOTEL_DESCRIPTIONS_KM[hotel.id] || hotel.description : hotel.description }
+function amenityLabel(amenity) { return state.lang === 'km' ? AMENITIES_KM[amenity] || amenity : amenity }
+function provinceDescription(province) { return state.lang === 'km' ? PROVINCE_DESCRIPTIONS_KM[province.id] || province.description : province.description }
+function reviewText(review) { return state.lang === 'km' ? SEEDED_REVIEW_TEXTS_KM[review.id] || review.text : review.text }
 function clone(o) { return JSON.parse(JSON.stringify(o)) } function escapeHtml(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') }
+function handleImageFallback(image) {
+  image.onerror = null;
+  image.onload = null;
+  if (image.closest('.brand-mark')) { image.hidden = true; return }
+  if (image.hasAttribute('data-province-photo')) {
+    const fallback = document.createElement('span');
+    fallback.className = 'province-emoji province-photo-fallback';
+    fallback.textContent = image.dataset.emoji || '📍';
+    image.replaceWith(fallback);
+    return;
+  }
+  const parent = image.parentElement;
+  image.hidden = true;
+  if (!parent) return;
+  parent.classList.add('photo-fallback');
+  if (!parent.querySelector('.photo-fallback-emoji')) {
+    const fallback = document.createElement('span');
+    fallback.className = 'photo-fallback-emoji';
+    fallback.setAttribute('aria-hidden', 'true');
+    fallback.textContent = image.dataset.fallbackEmoji || '🏨';
+    parent.append(fallback);
+  }
+}
+function handleImageQuality(image) {
+  if (!image.hasAttribute('data-province-photo') && image.naturalWidth && image.naturalWidth < 480) handleImageFallback(image);
+}
 function todayISO() { const n = new Date(), d = new Date(n.getTime() - n.getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10) }
 function addDaysISO(iso, days) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10) }
 function nightsBetween(a, b) { const x = Date.UTC(...a.split('-').map((v, i) => i === 1 ? +v - 1 : +v)), y = Date.UTC(...b.split('-').map((v, i) => i === 1 ? +v - 1 : +v)); return Math.round((y - x) / MS_DAY) }
-function formatDate(iso) { return iso ? new Date(iso + 'T00:00:00').toLocaleDateString(state.lang === 'km' ? 'km-KH' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—' }
+function formatDate(iso) {
+  if (!iso) return '—';
+  const date = new Date(`${iso}T00:00:00`);
+  if (state.lang !== 'km') return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const months = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
+  const number = value => new Intl.NumberFormat('km-KH', { useGrouping: false }).format(value);
+  return `${number(date.getDate())} ${months[date.getMonth()]} ${number(date.getFullYear())}`;
+}
 const money = n => { const amount = Number(n) || 0; const riel = Math.round(amount * KHR_RATE / 1000) * 1000; return `${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount)} / ${new Intl.NumberFormat(state.lang === 'km' ? 'km-KH' : 'en-US', { maximumFractionDigits: 0 }).format(riel)}៛` };
 function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()) }
 function isPhone(v) { const d = String(v).replace(/\D/g, ''); return /^\+?[\d\s\-()]+$/.test(String(v).trim()) && d.length >= 7 && d.length <= 15 }
@@ -301,6 +461,10 @@ function setLanguage(lang) {
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-i18n-title]').forEach(el => el.setAttribute('title', t(el.dataset.i18nTitle)));
   $('#languageToggle').textContent = state.lang === 'km' ? 'English' : 'ខ្មែរ';
+  $('#languageToggle').setAttribute('aria-label', state.lang === 'km' ? 'ប្តូរភាសា' : 'Switch language');
+  $('#themeToggle').setAttribute('aria-label', t(state.theme === 'dark' ? 'nav.switchLight' : 'nav.switchDark'));
+  $('#demoModeBadge').textContent = t('demo.badge');
+  $('#demoModeBadge').hidden = API.isOnline();
   $('#searchProvince').setAttribute('aria-label', t('form.province'));
   $('#searchCheckIn').setAttribute('aria-label', t('form.checkin'));
   $('#searchCheckOut').setAttribute('aria-label', t('form.checkout'));
@@ -313,11 +477,12 @@ function setLanguage(lang) {
   if ($('#bookingModal').classList.contains('is-open')) $('#editTitle').textContent = t('edit.title');
   if ($('#roomModal').classList.contains('is-open')) $('#roomModalTitle').textContent = t(roomById(state.editRoomId) ? 'roomModal.editTitle' : 'roomModal.addTitle');
   if ($('#viewModal').classList.contains('is-open')) $('#viewTitle').textContent = t('view.title');
+  if (state.infoModalKey) openInfoModal(state.infoModalKey);
   populateSelects(); populateRoomSelects(); renderPopular(); renderProvinces(); renderHotels(); renderFavorites(); renderHomeHotels(); renderMyBookings(); renderAdmin(); renderSummary();
-  if (state.detailHotelId) renderHotelDetail(state.detailHotelId);
+  if (state.detailHotelId) { renderHotelDetail(state.detailHotelId); syncReviewAccess() }
   syncAuthUI()
 }
-function setTheme(theme) { state.theme = theme === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; $('#themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙'; $('#themeToggle').setAttribute('aria-label', state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); try { localStorage.setItem(KEYS.theme, state.theme) } catch (e) { toast(t('toast.storage'), 'error') } }
+function setTheme(theme) { state.theme = theme === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; $('#themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙'; $('#themeToggle').setAttribute('aria-label', t(state.theme === 'dark' ? 'nav.switchLight' : 'nav.switchDark')); try { localStorage.setItem(KEYS.theme, state.theme) } catch (e) { toast(t('toast.storage'), 'error') } }
 function safeGetEmail() { try { return localStorage.getItem(KEYS.email) || '' } catch (e) { return '' } }
 function safeSetEmail(v) { try { localStorage.setItem(KEYS.email, v) } catch (e) { } }
 function getAuthEmail(role) { try { return (localStorage.getItem(AUTH_KEYS[role]) || '').trim().toLowerCase() } catch (e) { return '' } }
@@ -338,6 +503,7 @@ function clearAuthEmail(role) { try { localStorage.removeItem(AUTH_KEYS[role]); 
 function syncAuthUI() {
   const role = currentRole(), email = role === 'guest' ? '' : getAuthEmail(role);
   const icons = { user: '👤', partner: '🏨', admin: '🛡️' };
+  $('#siteHeader').classList.toggle('is-authenticated', role !== 'guest');
   $('#loginOpen').hidden = role !== 'guest';
   $('#userSignedIn').hidden = role === 'guest';
   $('#userSignedIn').textContent = role === 'guest' ? '' : `${icons[role]} ${t(`role.${role}`)} · ${email}`;
@@ -455,7 +621,7 @@ function showPage(name) {
   if (page === 'favorites') renderFavorites();
   if (page === 'booking') renderSummary();
   if (page === 'my') {
-    $('#myEmail').value = isUser() ? getAuthEmail('user') : '';
+    $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail();
     renderMyBookings();
   }
   if (page === 'admin') renderAdmin();
@@ -464,7 +630,7 @@ function navigate(name) { if (location.hash === `#${name}`) showPage(name); else
 function handleHash() { const name = (location.hash || '#home').replace('#', ''); showPage(PAGES.includes(name) ? name : 'home') }
 function closeNav() { $('#mainNav').classList.remove('is-open'); $('#navToggle').setAttribute('aria-expanded', 'false') }
 function initDateInputs() { const today = todayISO();[['#searchCheckIn', '#searchCheckOut'], ['#bookingCheckIn', '#bookingCheckOut'], ['#editCheckIn', '#editCheckOut']].forEach(([a, b]) => { const x = $(a), y = $(b); if (!x || !y) return; x.min = today; y.min = addDaysISO(today, 1); x.addEventListener('change', () => { y.min = addDaysISO(x.value || today, 1); if (y.value && y.value <= x.value) y.value = ''; if (a === '#bookingCheckIn') renderSummary() }); y.addEventListener('change', () => { if (a === '#bookingCheckIn') renderSummary() }) }) }
-function init() { loadData(); setTheme(state.theme); populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : ''; syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
+function init() { loadData(); setTheme(state.theme); populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail(); syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
 
 /* =========================================================
    4. Province rendering
@@ -472,16 +638,17 @@ function init() { loadData(); setTheme(state.theme); populateSelects(); setLangu
 function provinceCard(p, popular = false) {
   const count = state.hotels.filter(h => h.provinceId === p.id).length;
   const media = p.image
-    ? `<img class="province-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" loading="lazy" decoding="async" data-province-photo data-emoji="${escapeHtml(p.emoji)}">`
+    ? `<img class="province-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" loading="lazy" decoding="async" data-province-photo data-emoji="${escapeHtml(p.emoji)}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">`
     : `<span class="province-emoji">${p.emoji}</span>`;
-  return `<article class="province-card" tabindex="0" role="button" data-province="${p.id}" aria-label="${state.lang === 'km' ? 'មើលសណ្ឋាគារនៅ' : 'View hotels in'} ${escapeHtml(p.nameEn)}">${media}<span class="region-badge region-${p.region}">${t(`regions.${p.region}`)}</span><h3>${escapeHtml(p.nameKh)}</h3><strong>${escapeHtml(p.nameEn)}</strong><p>${escapeHtml(p.description)}</p><p><strong>${count} ${t(count === 1 ? 'common.hotel' : 'common.hotels')}</strong></p></article>`
+  const primaryName = state.lang === 'km' ? p.nameKh : p.nameEn;
+  return `<article class="province-card" tabindex="0" role="button" data-province="${p.id}" aria-label="${state.lang === 'km' ? 'មើលសណ្ឋាគារនៅ' : 'View hotels in'} ${escapeHtml(primaryName)}">${media}<span class="region-badge region-${p.region}">${t(`regions.${p.region}`)}</span><h3>${escapeHtml(primaryName)}</h3><p>${escapeHtml(provinceDescription(p))}</p><p><strong>${count} ${t(count === 1 ? 'common.hotel' : 'common.hotels')}</strong></p></article>`
 }
 function renderPopular() { const ids = ['pp', 'si', 'ka', 'ke', 'ps', 'rk', 'ba', 'tb']; $('#popularProvinces').innerHTML = ids.map(id => provinceCard(provinceById(id))).join('').slice(0) }
-function renderProvinces() { const region = state.region; const list = region === 'All' ? state.provinces : state.provinces.filter(p => p.region === region); $('#provinceGrid').innerHTML = list.map(p => provinceCard(p)).join(''); $('#regionFilter').innerHTML = ['All', ...REGIONS].map(r => `<button type="button" class="${r === region ? 'active' : ''}" data-region="${r}">${t(`regions.${r}`)}</button>`).join('') }
-function populateSelects() { const searchValue = $('#searchProvince').value, filterValue = $('#filterProvince').value, allLabel = t('filters.all'); const provinceOptions = `<option value="all">${allLabel}</option>` + state.provinces.map(p => `<option value="${p.id}">${escapeHtml(state.lang === 'km' ? `${p.nameKh} — ${p.nameEn}` : `${p.nameEn} — ${p.nameKh}`)}</option>`).join(''); $('#searchProvince').innerHTML = provinceOptions; $('#filterProvince').innerHTML = provinceOptions; if (state.provinces.some(p => p.id === searchValue) || searchValue === 'all') $('#searchProvince').value = searchValue; if (state.provinces.some(p => p.id === filterValue) || filterValue === 'all') $('#filterProvince').value = filterValue; $$('#searchGuests option').forEach((option, index) => { option.textContent = state.lang === 'km' ? `${index + 1} នាក់` : `${index + 1} ${index ? 'guests' : 'guest'}` }) }
+function renderProvinces() { const region = state.region; const list = region === 'All' ? state.provinces : state.provinces.filter(p => p.region === region); $('#provinceGrid').innerHTML = list.map(p => provinceCard(p)).join(''); $('#provinceResultCount').textContent = t(list.length === 1 ? 'province.resultCount' : 'province.resultsCount').replace('{count}', list.length); $('#regionFilter').innerHTML = ['All', ...REGIONS].map(r => `<button type="button" class="${r === region ? 'active' : ''}" data-region="${r}">${t(`regions.${r}`)}</button>`).join('') }
+function populateSelects() { const searchValue = $('#searchProvince').value, filterValue = $('#filterProvince').value, allLabel = t('filters.all'); const provinceOptions = `<option value="all">${allLabel}</option>` + state.provinces.map(p => `<option value="${p.id}">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</option>`).join(''); $('#searchProvince').innerHTML = provinceOptions; $('#filterProvince').innerHTML = provinceOptions; if (state.provinces.some(p => p.id === searchValue) || searchValue === 'all') $('#searchProvince').value = searchValue; if (state.provinces.some(p => p.id === filterValue) || filterValue === 'all') $('#filterProvince').value = filterValue; $$('#searchGuests option').forEach((option, index) => { option.textContent = state.lang === 'km' ? `${index + 1} នាក់` : `${index + 1} ${index ? 'guests' : 'guest'}` }) }
 
 /* =========================================================
-   5. Hotel rendering & filters
+   5. Hotel search, detail modal, rooms & filters
    ========================================================= */
 function initPriceFilter() { const maxRoom = Math.max(...state.rooms.map(r => r.price), 100); const max = Math.ceil(maxRoom / 10) * 10; const input = $('#filterPrice'); input.max = max; input.value = Math.min(state.filters.maxPrice, max); $('#filterMinPrice').max = max; $('#filterMinPrice').value = state.filters.minPrice; state.filters.maxPrice = Number(input.value); updatePriceSlider() }
 function updatePriceSlider() { const max = Number($('#filterPrice').value), min = Number($('#filterMinPrice').value); $('#priceLabel').textContent = `${money(min)}–${money(max)}` }
@@ -490,25 +657,141 @@ function getFilteredHotels() { let list = state.hotels.filter(h => { if (h.statu
 function reviewsFor(hotelId) { return state.reviews.filter(r => r.hotelId === hotelId) }
 function reviewStats(hotelId) { const reviews = reviewsFor(hotelId); return { count: reviews.length, average: reviews.length ? reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length : 0 } }
 function favoriteButton(hotelId, room = false) { const saved = state.favorites.includes(hotelId); return `<button class="favorite-btn ${saved ? 'is-favorite' : ''}" type="button" data-favorite="${escapeHtml(hotelId)}" aria-label="${t(saved ? 'favorite.remove' : 'favorite.add')}" aria-pressed="${saved}">${saved ? '❤️' : '🤍'}${room ? ` <span class="sr-only">${t('favorite.add')}</span>` : ''}</button>` }
-function hotelCard(h) { const p = provinceById(h.provinceId); const room = availableRoomForHotel(h) || state.rooms.filter(r => r.hotelId === h.id).sort((a, b) => a.price - b.price)[0]; const stars = '★'.repeat(h.starRating) + '☆'.repeat(5 - h.starRating), stats = reviewStats(h.id), booked = 2 + (h.id.charCodeAt(1) % 11); return `<article class="hotel-card"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo>${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-trust"><span>${t('hotel.freeCancel')}</span><span>${t('hotel.bestPrice')}</span><span>${t('hotel.khmerOwned')}</span></div><div class="star-row" aria-label="${h.starRating} star">${stars} <span class="rating-meta">${stats.average.toFixed(1)} · ${stats.count} ${t('hotel.reviews')}</span></div><h3>${escapeHtml(h.name)}</h3><p class="hotel-location">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)} · ${escapeHtml(state.lang === 'km' ? p.nameEn : p.nameKh)}</p><p class="hotel-description">${escapeHtml(h.description)}</p><p class="social-proof">${booked} ${t('hotel.bookedToday')}</p><div class="hotel-foot"><div><strong>${money(room ? room.price : h.priceFrom)}</strong> ${t('hotel.night')}</div><div class="hotel-actions"><button class="btn btn-ghost btn-sm" type="button" data-view-hotel="${h.id}">${t('hotel.viewRooms')}</button><button class="btn btn-navy btn-sm" type="button" data-book="${room ? room.id : ''}">${t('hotel.bookNow')}</button></div></div></div></article>` }
+function hotelCard(h, surface = 'hotels') {
+  const p = provinceById(h.provinceId);
+  const room = availableRoomForHotel(h) || state.rooms.filter(r => r.hotelId === h.id).sort((a, b) => a.price - b.price)[0];
+  const stats = reviewStats(h.id), rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
+  const expanded = state.detailHotelId === h.id && state.detailSurface === surface;
+  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
+}
 function renderNotice() { const n = $('#roomsNotice'); if (!state.search) { n.hidden = true; n.innerHTML = ''; return } const province = provinceById(state.search.provinceId); n.hidden = false; n.innerHTML = `${t('form.province')}: <strong>${state.search.provinceId === 'all' ? t('filters.all') : escapeHtml(state.lang === 'km' ? province?.nameKh : province?.nameEn) || t('filters.all')}</strong> · ${formatDate(state.search.checkIn)} → ${formatDate(state.search.checkOut)} · ${state.search.guests} ${t('common.guests')} <button class="btn btn-sm btn-ghost" type="button" data-clear-search style="margin-left:.5rem">${state.lang === 'km' ? 'សម្អាតការស្វែងរក' : 'Clear search'}</button>` }
-function renderHotels() { renderNotice(); const list = getFilteredHotels(); $('#hotelsGrid').innerHTML = list.map(hotelCard).join(''); $('#hotelsEmpty').hidden = list.length > 0; if (state.detailHotelId) renderHotelDetail(state.detailHotelId); else $('#hotelDetail').innerHTML = ''; syncReviewAccess() }
+function renderExpandedHotelCard(surface) {
+  if (!state.detailHotelId || state.detailSurface !== surface) return;
+  const card = $$('.hotel-card').find(item => item.dataset.hotelId === state.detailHotelId && item.dataset.hotelSurface === surface);
+  if (!card) {
+    closeHotelDetail();
+    return;
+  }
+  renderHotelDetail(state.detailHotelId);
+}
+function renderHotels() { renderNotice(); const list = getFilteredHotels(); $('#hotelsGrid').innerHTML = list.map(h => hotelCard(h, 'hotels')).join(''); $('#hotelsGrid').hidden = list.length === 0; $('#hotelResultCount').textContent = t(list.length === 1 ? 'hotel.resultCount' : 'hotel.resultsCount').replace('{count}', list.length); $('#hotelsEmpty').hidden = list.length > 0; renderExpandedHotelCard('hotels'); syncReviewAccess() }
+function resetHotelFilters(provinceId = 'all') {
+  state.search = null;
+  state.filters = { provinceId, star: 'all', type: 'all', minPrice: 0, maxPrice: Number($('#filterPrice').max), sort: 'price-low' };
+  $('#filterProvince').value = provinceId;
+  $('#filterStar').value = 'all';
+  $('#filterType').value = 'all';
+  $('#filterSort').value = 'price-low';
+  $('#filterMinPrice').value = 0;
+  $('#filterPrice').value = $('#filterPrice').max;
+  $('#searchProvince').value = 'all';
+  $('#searchCheckIn').value = '';
+  $('#searchCheckOut').value = '';
+  updatePriceSlider();
+  renderHotels();
+}
 function renderFavorites() {
   const guest = isGuest(), grid = $('#favoritesGrid'), guestGate = $('#favoritesGuestGate'), empty = $('#favoritesEmpty');
   guestGate.hidden = !guest;
   grid.hidden = guest;
   if (guest) {
+    if (state.detailSurface === 'favorites') {
+      closeHotelDetail();
+    }
     grid.innerHTML = '';
     empty.hidden = true;
     return;
   }
   const hotels = state.favorites.map(hotelById).filter(Boolean);
-  grid.innerHTML = hotels.map(hotelCard).join('');
+  grid.innerHTML = hotels.map(h => hotelCard(h, 'favorites')).join('');
+  renderExpandedHotelCard('favorites');
   empty.hidden = hotels.length > 0;
 }
-function renderHomeHotels() { const hotels = state.hotels.filter(h => h.status === 'approved'); $('#trendingHotels').innerHTML = hotels.slice().sort((a, b) => reviewStats(b.id).average - reviewStats(a.id).average).slice(0, 3).map(hotelCard).join(''); $('#newHotels').innerHTML = hotels.slice(-3).reverse().map(hotelCard).join('') }
-function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${hotelPhotoUrl(h.id, 'room')}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
-function renderHotelDetail(id) { const h = hotelById(id); if (!h) return; const p = provinceById(h.provinceId), reviews = reviewsFor(id), stats = reviewStats(id); const rooms = state.rooms.filter(r => r.hotelId === id && (!state.search || (r.capacity >= state.search.guests && !hasConflict(r.id, state.search.checkIn, state.search.checkOut))) && (state.filters.type === 'all' || r.type === state.filters.type) && r.price >= state.filters.minPrice && r.price <= state.filters.maxPrice); const breakdown = ['Cleanliness', 'Location', 'Service', 'Value']; const averages = breakdown.map((label, i) => ({ label, score: reviews.length ? reviews.reduce((n, r) => n + Number(r.breakdown?.[i] || r.rating), 0) / reviews.length : 0 })); $('#hotelDetail').innerHTML = `<section class="hotel-detail"><header class="hotel-detail-header"><div><p class="eyebrow navy">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)} · ${escapeHtml(state.lang === 'km' ? p.nameEn : p.nameKh)}</p><h2>${escapeHtml(h.name)}</h2><div class="star-row">${'★'.repeat(Math.round(stats.average) || h.starRating)} <span class="rating-meta">${stats.average.toFixed(1)} · ${stats.count} ${t('hotel.reviews')}</span></div><p>${escapeHtml(h.description)}</p><p class="hotel-location">${escapeHtml(h.address)} · ${escapeHtml(h.phone)}</p></div><button class="btn btn-ghost" type="button" data-close-detail>${t('hotel.close')}</button></header><div class="rating-breakdown">${averages.map(x => `<div><span>${t(`hotel.${x.label.toLowerCase()}`)}</span><span class="rating-track"><i style="width:${x.score * 20}%"></i></span><strong>${x.score.toFixed(1)}</strong></div>`).join('')}</div><div class="rooms-grid">${rooms.map(roomCard).join('') || `<p class="empty-state">${t('hotel.noRooms')}</p>`}</div><section class="reviews-section"><h3>${t('hotel.writeReview')}</h3><form id="reviewForm" data-review-hotel="${escapeHtml(id)}" class="review-form"><label class="field"><span>${t('hotel.reviewName')}</span><input id="reviewName" name="name" required maxlength="60"></label><label class="field"><span>${t('hotel.reviewText')}</span><textarea id="reviewText" name="text" required maxlength="600" rows="3"></textarea></label><label class="field"><span>${t('hotel.reviews')}</span><select id="reviewRating" name="rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label><div class="field-row">${averages.map((x, i) => `<label class="field"><span>${t(`hotel.${x.label.toLowerCase()}`)}</span><select name="score${i + 1}"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>`).join('')}</div><button class="btn btn-navy" type="submit">${t('hotel.submitReview')}</button></form><div class="review-list">${reviews.slice().reverse().map(r => `<article class="review-card"><div class="star-row">${'★'.repeat(Number(r.rating))}${'☆'.repeat(5 - Number(r.rating))}</div><strong>${escapeHtml(r.name)}</strong><p>${escapeHtml(r.text)}</p></article>`).join('')}</div></section><div class="mobile-book-bar"><span>${money(Math.min(...rooms.map(r => r.price), h.priceFrom))} ${t('hotel.night')}</span><button class="btn btn-gold btn-sm" type="button" data-book="${rooms[0]?.id || ''}">${t('hotel.bookNow')}</button></div></section>` }
+function renderHomeHotels() { const hotels = state.hotels.filter(h => h.status === 'approved'); $('#trendingHotels').innerHTML = hotels.slice().sort((a, b) => reviewStats(b.id).average - reviewStats(a.id).average).slice(0, 3).map(h => hotelCard(h, 'trending')).join(''); $('#newHotels').innerHTML = hotels.slice(-3).reverse().map(h => hotelCard(h, 'new')).join(''); renderExpandedHotelCard('trending'); renderExpandedHotelCard('new') }
+function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${roomPhotoUrl(r)}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
+function renderHotelDetail(id, target) {
+  const h = hotelById(id);
+  if (!h) return;
+  const card = $$('.hotel-card').find(item => item.dataset.hotelId === id && item.dataset.hotelSurface === state.detailSurface);
+  const detail = target || $('#hotelDetailContent');
+  if (!detail) return;
+  const p = provinceById(h.provinceId), reviews = reviewsFor(id), stats = reviewStats(id);
+  const inventory = state.rooms.filter(r => r.hotelId === id);
+  const rooms = inventory.filter(r => (!state.search || (r.capacity >= state.search.guests && !hasConflict(r.id, state.search.checkIn, state.search.checkOut))) && (state.filters.type === 'all' || r.type === state.filters.type) && r.price >= state.filters.minPrice && r.price <= state.filters.maxPrice);
+  const amenities = [...new Set(inventory.flatMap(r => Array.isArray(r.amenities) ? r.amenities : []))].slice(0, 8);
+  const breakdown = ['Cleanliness', 'Location', 'Service', 'Value'];
+  const averages = breakdown.map((label, i) => ({ label, score: reviews.length ? reviews.reduce((n, r) => n + Number(r.breakdown?.[i] || r.rating), 0) / reviews.length : 0 }));
+  const rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
+  const count = t('hotel.roomsAvailable').replace('{count}', String(rooms.length));
+  const photo = escapeHtml(hotelPhotoUrl(id, 'cover'));
+  const checkInTime = escapeHtml(h.checkInTime || '14:00');
+  const checkOutTime = escapeHtml(h.checkOutTime || '12:00');
+  const provinceLabel = escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn);
+  detail.innerHTML = `
+    <article class="hotel-detail">
+      <div class="hotel-detail-hero">
+        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">
+      </div>
+      <div class="hotel-detail-content">
+        <header class="hotel-detail-header">
+          <div>
+            <p class="eyebrow navy">${provinceLabel}</p>
+            <h2 id="hotelDetailTitle">${escapeHtml(h.name)}</h2>
+            <div class="star-row">${'★'.repeat(h.starRating)} <span class="rating-meta">${rating} · ${stats.count} ${t('hotel.reviews')}</span></div>
+            <p>${escapeHtml(hotelDescription(h))}</p>
+            <p class="hotel-location">${escapeHtml(h.address)} · ${escapeHtml(h.phone)}</p>
+          </div>
+          <button class="btn btn-ghost hotel-detail-close" type="button" data-close-detail aria-label="${escapeHtml(t('hotel.close'))}">${t('hotel.close')}</button>
+        </header>
+        <div class="hotel-detail-stay-info">
+          <div><span>${t('hotel.checkIn')}</span><strong>${checkInTime}</strong></div>
+          <div><span>${t('hotel.checkOut')}</span><strong>${checkOutTime}</strong></div>
+        </div>
+        <section class="hotel-detail-amenities">
+          <h3>${t('hotel.amenities')}</h3>
+          ${amenities.length ? `<ul>${amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</ul>` : `<p>${t('hotel.noAmenities')}</p>`}
+        </section>
+        <section class="hotel-detail-rooms">
+          <header><h3>${t('hotel.roomOptions')}</h3><span>${count}</span></header>
+          <div class="rooms-grid hotel-detail-room-grid">${rooms.map(roomCard).join('') || `<p class="empty-state">${t('hotel.noRooms')}</p>`}</div>
+        </section>
+        <div class="rating-breakdown">${averages.map(x => `<div><span>${t(`hotel.${x.label.toLowerCase()}`)}</span><span class="rating-track"><i style="width:${x.score * 20}%"></i></span><strong>${x.score.toFixed(1)}</strong></div>`).join('')}</div>
+        <section class="reviews-section">
+          <h3>${t('hotel.writeReview')}</h3>
+          <form id="reviewForm" data-review-hotel="${escapeHtml(id)}" class="review-form">
+            <label class="field"><span>${t('hotel.reviewName')}</span><input id="reviewName" name="name" required maxlength="60"></label>
+            <label class="field"><span>${t('hotel.reviewText')}</span><textarea id="reviewText" name="text" required maxlength="600" rows="3"></textarea></label>
+            <label class="field"><span>${t('hotel.reviews')}</span><select id="reviewRating" name="rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
+            <div class="field-row">${averages.map((x, i) => `<label class="field"><span>${t(`hotel.${x.label.toLowerCase()}`)}</span><select name="score${i + 1}"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>`).join('')}</div>
+            <button class="btn btn-navy" type="submit">${t('hotel.submitReview')}</button>
+          </form>
+          <div class="review-list">${reviews.slice().reverse().map(r => `<article class="review-card"><div class="star-row">${'★'.repeat(Number(r.rating))}${'☆'.repeat(5 - Number(r.rating))}</div><strong>${escapeHtml(r.name)}</strong><p>${escapeHtml(reviewText(r))}</p></article>`).join('')}</div>
+        </section>
+      </div>
+    </article>`;
+  card?.classList.add('is-expanded');
+  setHotelViewButton(card, true);
+}
+
+function setHotelViewButton(card, expanded) {
+  if (!card) return;
+  const button = $('[data-view-hotel]', card);
+  if (!button) return;
+  button.textContent = t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms');
+  button.setAttribute('aria-expanded', String(expanded));
+}
+
+function closeHotelDetail() {
+  $$('.hotel-card.is-expanded').forEach(card => {
+    card.classList.remove('is-expanded');
+    setHotelViewButton(card, false);
+  });
+  state.detailHotelId = null;
+  state.detailSurface = null;
+  $('#hotelDetailContent').innerHTML = '';
+  $('#hotelDetailContent').classList.remove('is-opening');
+  if ($('#hotelDetailModal').classList.contains('is-open')) closeModal('#hotelDetailModal');
+}
 
 function hasVerifiedStay(hotelId, email = getAuthEmail('user')) {
   const normalizedEmail = email.trim().toLowerCase();
@@ -516,7 +799,7 @@ function hasVerifiedStay(hotelId, email = getAuthEmail('user')) {
 }
 function canReviewHotel(hotelId) { return currentRole() === 'user' && hasVerifiedStay(hotelId, getAuthEmail('user')) }
 function syncReviewAccess() {
-  const form = $('#reviewForm'), section = $('#hotelDetail .reviews-section');
+  const form = $('#hotelDetailModal.is-open #reviewForm'), section = form?.closest('.reviews-section');
   if (!form || !section) return;
   let gate = $('.review-guest-gate', section);
   const allowed = canReviewHotel(form.dataset.reviewHotel);
@@ -539,7 +822,7 @@ function onSearchSubmit(e) { e.preventDefault(); const provinceId = $('#searchPr
 /* =========================================================
    7. Booking form & summary
    ========================================================= */
-function populateRoomSelects() { const current = $('#bookingRoom').value; let html = `<option value="">${t('booking.chooseRoom')}</option>`; state.hotels.forEach(h => { const rooms = state.rooms.filter(r => r.hotelId === h.id); if (!rooms.length) return; const p = provinceById(h.provinceId); html += `<optgroup label="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}">${rooms.map(r => `<option value="${r.id}">${escapeHtml(r.name)} · ${escapeHtml(r.type)} · ${money(r.price)}/${state.lang === 'km' ? 'យប់' : 'night'} (${t('booking.sleeps')} ${r.capacity})</option>`).join('')}</optgroup>` }); $('#bookingRoom').innerHTML = html; if (state.rooms.some(r => r.id === current)) $('#bookingRoom').value = current }
+function populateRoomSelects() { const current = $('#bookingRoom').value; let html = `<option value="">${t('booking.chooseRoom')}</option>`; state.hotels.forEach(h => { const rooms = state.rooms.filter(r => r.hotelId === h.id); if (!rooms.length) return; const p = provinceById(h.provinceId); html += `<optgroup label="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}">${rooms.map(r => `<option value="${r.id}">${escapeHtml(r.name)} · ${escapeHtml(roomTypeLabel(r.type))} · ${money(r.price)}/${state.lang === 'km' ? 'យប់' : 'night'} (${t('booking.sleeps')} ${r.capacity})</option>`).join('')}</optgroup>` }); $('#bookingRoom').innerHTML = html; if (state.rooms.some(r => r.id === current)) $('#bookingRoom').value = current }
 function fillGuestOptions(select, max, keepValue) { const previous = Number(keepValue ?? select.value) || 1, limit = Math.max(1, max); select.innerHTML = Array.from({ length: limit }, (_, i) => `<option value="${i + 1}">${i + 1} ${state.lang === 'km' ? 'នាក់' : `guest${i ? 's' : ''}`}</option>`).join(''); select.value = Math.min(previous, limit) }
 function selectedRoom() { return roomById($('#bookingRoom').value) }
 function updateBookingProgress(success = false) { const steps = $$('#bookingProgress li'); const room = !!$('#bookingRoom').value, details = room && $('#bookingName').value.trim().length >= 3 && isEmail($('#bookingEmail').value) && isPhone($('#bookingPhone').value) && $('#bookingCheckIn').value && $('#bookingCheckOut').value; const current = success ? 4 : details ? 3 : room ? 2 : 1; steps.forEach((step, i) => { step.classList.toggle('is-current', i === current - 1); step.classList.toggle('is-complete', i < current - 1) }) }
@@ -552,18 +835,70 @@ function renderSummary() {
   const nights = a && b && b > a ? nightsBetween(a, b) : 0;
   $('#summaryRoom').textContent = r ? `${r.name} · ${roomTypeLabel(r.type)} · ${t('booking.sleeps')} ${r.capacity} ${t(r.capacity === 1 ? 'guest.one' : 'guest.many')}` : t('booking.noRoom');
   $('#summaryHotel').textContent = h ? h.name : '—';
-  $('#summaryProvince').textContent = p ? `${p.nameKh} · ${p.nameEn}` : '—';
+  $('#summaryProvince').textContent = p ? (state.lang === 'km' ? p.nameKh : p.nameEn) : '—';
   $('#bookingHotel').value = h ? h.name : '';
   $('#summaryDates').textContent = a && b ? `${formatDate(a)} → ${formatDate(b)}` : t('booking.chooseDates');
   $('#summaryRate').textContent = r ? `${money(r.price)} ${t('hotel.night')}` : '—';
   $('#summaryNights').textContent = nights ? `${nights} ${state.lang === 'km' ? 'យប់' : nights === 1 ? 'night' : 'nights'}` : '—';
   $('#summaryTotal').textContent = r && nights ? money(r.price * nights) : '—';
+  $('#summaryCalculation').textContent = r && nights
+    ? t('booking.calculation')
+      .replace('{rate}', money(r.price).split(' / ')[0])
+      .replace('{count}', String(nights))
+      .replace('{nights}', t(nights === 1 ? 'booking.oneNight' : 'booking.manyNights'))
+      .replace('{total}', money(r.price * nights).split(' / ')[0])
+    : '';
   if (r) fillGuestOptions($('#bookingGuests'), r.capacity, $('#bookingGuests').value);
   $('#guestHint').textContent = r ? (state.lang === 'km' ? `អាចមានភ្ញៀវរហូតដល់ ${r.capacity} នាក់ ក្នុង ${r.name}.` : `Up to ${r.capacity} ${t(r.capacity === 1 ? 'guest.one' : 'guest.many')} in ${r.name}.`) : t('guestHint');
 }
-function startBooking(roomId) { const r = roomById(roomId); if (!r) return; populateRoomSelects(); $('#bookingRoom').value = r.id; fillGuestOptions($('#bookingGuests'), r.capacity, state.search?.guests || 1); if (state.search) { $('#bookingCheckIn').value = state.search.checkIn; $('#bookingCheckOut').value = state.search.checkOut } renderSummary(); navigate('booking') }
+function startBooking(roomId) { const r = roomById(roomId); if (!r) return; if ($('#hotelDetailModal').classList.contains('is-open')) closeHotelDetail(); populateRoomSelects(); $('#bookingRoom').value = r.id; fillGuestOptions($('#bookingGuests'), r.capacity, state.search?.guests || 1); if (state.search) { $('#bookingCheckIn').value = state.search.checkIn; $('#bookingCheckOut').value = state.search.checkOut } renderSummary(); navigate('booking') }
 function onRoomSelectChange() { renderSummary(); clearFieldErrors($('#bookingForm')) }
-function onBookingSubmit(e) { e.preventDefault(); const data = { roomId: $('#bookingRoom').value, name: $('#bookingName').value, email: $('#bookingEmail').value, phone: $('#bookingPhone').value, checkIn: $('#bookingCheckIn').value, checkOut: $('#bookingCheckOut').value, guests: $('#bookingGuests').value }; const errors = validateBooking(data); showErrors($('#bookingErrors'), errors, BOOKING_FIELD_MAP, $('#bookingForm')); if (errors.length) { $('#bookingErrors').scrollIntoView({ behavior: 'smooth', block: 'center' }); return } const r = roomById(data.roomId), h = hotelById(r.hotelId), p = provinceById(r.provinceId), nights = nightsBetween(data.checkIn, data.checkOut); const booking = { id: uniqueBookingId(), bookingCode: uniqueBookingCode(), roomId: r.id, roomName: r.name, roomType: r.type, hotelId: h.id, hotelName: h.name, provinceId: p.id, provinceName: p.nameEn, icon: h.emoji, rate: r.price, guestName: data.name.trim(), email: data.email.trim().toLowerCase(), phone: data.phone.trim(), checkIn: data.checkIn, checkOut: data.checkOut, guests: Number(data.guests), request: $('#bookingRequest').value.trim(), nights, total: nights * r.price, status: 'confirmed', createdAt: new Date().toISOString() }; state.bookings.push(booking); saveBookings(); API.createBooking(booking); safeSetEmail(booking.email); $('#myEmail').value = booking.email; $('#bookingForm').reset(); $('#bookingCheckIn').value = ''; $('#bookingCheckOut').value = ''; fillGuestOptions($('#bookingGuests'), 6, 2); renderSummary(); showBookingSuccess(booking); renderMyBookings(); renderAdmin(); renderHotels(); navigate('my'); toast(`${state.lang === 'km' ? 'ការកក់' : 'Booking'} ${booking.bookingCode} ${state.lang === 'km' ? 'បានបញ្ជាក់' : 'confirmed'}.`, 'success') }
+async function onBookingSubmit(e) {
+  e.preventDefault();
+  const data = { roomId: $('#bookingRoom').value, name: $('#bookingName').value, email: $('#bookingEmail').value, phone: $('#bookingPhone').value, checkIn: $('#bookingCheckIn').value, checkOut: $('#bookingCheckOut').value, guests: $('#bookingGuests').value };
+  const errors = validateBooking(data);
+  showErrors($('#bookingErrors'), errors, BOOKING_FIELD_MAP, $('#bookingForm'));
+  if (errors.length) {
+    $('#bookingErrors').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const r = roomById(data.roomId), h = hotelById(r.hotelId), p = provinceById(r.provinceId), nights = nightsBetween(data.checkIn, data.checkOut);
+  const booking = { id: uniqueBookingId(), bookingCode: uniqueBookingCode(), roomId: r.id, roomName: r.name, roomType: r.type, hotelId: h.id, hotelName: h.name, provinceId: p.id, provinceName: p.nameEn, icon: h.emoji, rate: r.price, guestName: data.name.trim(), email: data.email.trim().toLowerCase(), phone: data.phone.trim(), checkIn: data.checkIn, checkOut: data.checkOut, guests: Number(data.guests), request: $('#bookingRequest').value.trim(), nights, total: nights * r.price, status: 'confirmed', createdAt: new Date().toISOString() };
+  const submitButton = $('#bookingSubmit'), spinner = $('#bookingSpinner');
+  submitButton.disabled = true;
+  submitButton.setAttribute('aria-busy', 'true');
+  spinner.hidden = false;
+  state.bookings.push(booking);
+  saveBookings();
+  try {
+    await API.createBooking(booking);
+    booking.demo = !API.isOnline();
+    saveBookings();
+    $('#demoModeBadge').hidden = API.isOnline();
+    safeSetEmail(booking.email);
+    $('#myEmail').value = booking.email;
+    $('#bookingForm').reset();
+    $('#bookingCheckIn').value = '';
+    $('#bookingCheckOut').value = '';
+    fillGuestOptions($('#bookingGuests'), 6, 2);
+    renderSummary();
+    showBookingSuccess(booking, booking.demo);
+    renderMyBookings();
+    renderAdmin();
+    renderHotels();
+    navigate('my');
+    toast(booking.demo ? t('toast.bookingDemo') : t('toast.bookingSubmitted'), 'success');
+  } catch (error) {
+    state.bookings = state.bookings.filter(item => item.id !== booking.id);
+    saveBookings();
+    console.error('Booking submission failed.', error);
+    toast(t('toast.bookingFailed'), 'error');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+    spinner.hidden = true;
+  }
+}
 function uniqueBookingCode() { const y = new Date().getFullYear(); let code; do { code = `KH-${y}-${Math.floor(1000 + Math.random() * 9000)}` } while (state.bookings.some(b => b.bookingCode === code)); return code }
 function gfMultiply(x, y) { let result = 0; for (let i = 7; i >= 0; i--) { result = (result << 1) ^ ((result >>> 7) * 0x11d); if ((y >>> i) & 1) result ^= x } return result }
 function bookingQrSvg(text) {
@@ -574,14 +909,16 @@ function bookingQrSvg(text) {
   let bitIndex = 0, up = true; for (let right = 20; right >= 1; right -= 2) { if (right === 6) right--; for (let vertical = 0; vertical < size; vertical++) { const y = up ? size - 1 - vertical : vertical; for (let offset = 0; offset < 2; offset++) { const x = right - offset; if (matrix[y][x] !== null) continue; const bitIndexValue = bitIndex < codewords.length * 8 ? (codewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1 : 0; bitIndex++; set(x, y, (bitIndexValue ^ ((x + y) % 2 === 0)) === 1) } } up = !up }
   const squares = []; for (let y = 0; y < size; y++)for (let x = 0; x < size; x++)if (matrix[y][x]) squares.push(`M${x + 4} ${y + 4}h1v1h-1z`); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="${escapeHtml(t('booking.qr'))} ${escapeHtml(text)}"><path fill="#fff" d="M0 0h29v29H0z"/><path fill="#0b2140" d="${squares.join('')}"/></svg>`
 }
-function showBookingSuccess(b) {
+function showBookingSuccess(b, isDemo = false) {
   const el = $('#bookingSuccess'); el.hidden = false;
   let qrMarkup = '';
   try {
     const qr = encodeURIComponent(bookingQrSvg(b.bookingCode));
-    qrMarkup = `<figure class="booking-qr"><img src="data:image/svg+xml,${qr}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}"><figcaption>${t('booking.qr')}</figcaption></figure>`;
+    qrMarkup = `<figure class="booking-qr"><img src="data:image/svg+xml,${qr}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="handleImageFallback(this)"><figcaption>${t('booking.qr')}</figcaption></figure>`;
   } catch (error) { console.warn('Booking QR code could not be generated.', error) }
-  el.innerHTML = `<h3>${state.lang === 'km' ? `សូមអរគុណ ${escapeHtml(b.guestName.split(' ')[0])}! ការស្នាក់នៅរបស់អ្នកត្រូវបានបញ្ជាក់។` : `Thank you, ${escapeHtml(b.guestName.split(' ')[0])}! Your stay is confirmed.`}</h3><p>${escapeHtml(b.hotelName)} · ${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))} · ${escapeHtml(b.roomName)}</p><p>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${money(b.total)}</p><span class="booking-code">${escapeHtml(b.bookingCode)}</span>${qrMarkup}`;
+  const heading = isDemo ? t('demo.bookingTitle') : (state.lang === 'km' ? `សូមអរគុណ ${escapeHtml(b.guestName.split(' ')[0])}!` : `Thank you, ${escapeHtml(b.guestName.split(' ')[0])}!`);
+  const notice = isDemo ? `<p class="demo-booking-note">${t('demo.bookingText')}</p>` : `<p>${t('booking.confirmationNotice')}</p>`;
+  el.innerHTML = `<h3>${heading}</h3>${notice}<p>${escapeHtml(b.hotelName)} · ${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))} · ${escapeHtml(b.roomName)}</p><p>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${money(b.total)}</p><span class="booking-code">${escapeHtml(b.bookingCode)}</span>${qrMarkup}`;
   updateBookingProgress(true)
 }
 
@@ -597,8 +934,28 @@ function clearFieldErrors(scope) { $$('.field.has-error', scope || document).for
 /* =========================================================
    9. My bookings
    ========================================================= */
-function renderMyBookings() { const email = ($('#myEmail').value || '').trim().toLowerCase(), list = $('#myBookingsList'), empty = $('#myEmpty'); if (!email) { list.innerHTML = ''; empty.hidden = false; empty.textContent = t('my.guestHint'); return } const results = state.bookings.filter(b => b.email === email).sort((a, b) => a.checkIn.localeCompare(b.checkIn)); list.innerHTML = results.map(bookingCard).join(''); empty.hidden = results.length > 0; empty.textContent = t('empty.bookings') }
-function bookingCard(b) { const cancelled = b.status === 'cancelled'; return `<article class="booking-item ${cancelled ? 'is-cancelled' : ''}"><div class="booking-thumb">${escapeHtml(b.icon || '🛏️')}</div><div class="booking-main"><h3>${escapeHtml(b.hotelName || 'Hotel')} · ${escapeHtml(b.roomName || 'Room')} <span class="booking-id">${escapeHtml(b.bookingCode || b.id)}</span></h3><p class="booking-meta">${escapeHtml(provinceNameFor(b.provinceId, b.provinceName || 'Cambodia'))} · ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${b.guests} ${state.lang === 'km' ? 'ភ្ញៀវ' : `guest${b.guests > 1 ? 's' : ''}`}</p><p class="booking-total">${money(b.total)} ${state.lang === 'km' ? 'សរុប' : 'total'}</p></div><div class="booking-side"><span class="badge ${cancelled ? 'badge-cancelled' : 'badge-confirmed'}">${cancelled ? t('common.cancelled') : t('common.confirmed')}</span><div class="booking-actions"><button class="btn btn-sm btn-ghost" type="button" data-view="${b.id}">${t('common.view')}</button><button class="btn btn-sm btn-ghost" type="button" data-calendar="${b.id}">${t('booking.addCalendar')}</button><button class="btn btn-sm btn-ghost" type="button" data-print-booking="${b.id}">${t('booking.print')}</button>${cancelled ? '' : `<button class="btn btn-sm btn-ghost" type="button" data-edit="${b.id}">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-cancel="${b.id}">${t('common.cancel')}</button>`}</div></div></article>` }
+function renderMyBookings() {
+  const query = ($('#myEmail').value || '').trim().toLowerCase(), list = $('#myBookingsList'), empty = $('#myEmpty');
+  if (!query) {
+    list.innerHTML = '';
+    empty.hidden = false;
+    empty.textContent = t('my.guestHint');
+    return;
+  }
+  const results = state.bookings.filter(b => isEmail(query)
+    ? String(b.email || '').trim().toLowerCase() === query
+    : String(b.bookingCode || '').trim().toLowerCase() === query).sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+  list.innerHTML = results.map(bookingCard).join('');
+  empty.hidden = results.length > 0;
+  empty.textContent = t('empty.bookings');
+}
+function bookingCard(b) {
+  const cancelled = b.status === 'cancelled';
+  const qr = b.bookingCode && b.bookingCode.length <= 17
+    ? `<figure class="booking-card-qr"><img src="data:image/svg+xml,${encodeURIComponent(bookingQrSvg(b.bookingCode))}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="handleImageFallback(this)"><figcaption>${escapeHtml(b.bookingCode)}</figcaption></figure>`
+    : '';
+  return `<article class="booking-item ${cancelled ? 'is-cancelled' : ''}"><div class="booking-thumb">${escapeHtml(b.icon || '🛏️')}</div><div class="booking-main"><h3>${escapeHtml(b.hotelName || 'Hotel')} · ${escapeHtml(b.roomName || 'Room')} <span class="booking-id">${escapeHtml(b.bookingCode || b.id)}</span></h3>${b.demo ? `<span class="demo-booking-note">${t('demo.bookingLabel')}</span>` : ''}<p class="booking-meta">${escapeHtml(provinceNameFor(b.provinceId, b.provinceName || 'Cambodia'))} · ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${b.guests} ${state.lang === 'km' ? 'ភ្ញៀវ' : `guest${b.guests > 1 ? 's' : ''}`}</p><p class="booking-total">${money(b.total)} ${state.lang === 'km' ? 'សរុប' : 'total'}</p>${qr}</div><div class="booking-side"><span class="badge ${cancelled ? 'badge-cancelled' : 'badge-confirmed'}">${cancelled ? t('common.cancelled') : t('common.confirmed')}</span><div class="booking-actions"><button class="btn btn-sm btn-ghost" type="button" data-view="${b.id}">${t('common.view')}</button><button class="btn btn-sm btn-ghost" type="button" data-calendar="${b.id}">${t('booking.addCalendar')}</button><button class="btn btn-sm btn-ghost" type="button" data-print-booking="${b.id}">${t('booking.print')}</button>${cancelled ? '' : `<button class="btn btn-sm btn-ghost" type="button" data-edit="${b.id}">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-cancel="${b.id}">${t('common.cancel')}</button>`}</div></div></article>`;
+}
 function downloadCalendar(id) { const b = state.bookings.find(item => item.id === id); if (!b) return; const stamp = new Date(b.createdAt || Date.now()).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); const start = b.checkIn.replace(/-/g, '') + 'T140000'; const end = b.checkOut.replace(/-/g, '') + 'T100000'; const escapeIcs = value => String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KhmerStay//Booking//EN', 'BEGIN:VEVENT', `UID:${escapeIcs(b.id)}@khmerstay`, `DTSTAMP:${stamp}Z`, `DTSTART:${start}`, `DTEND:${end}`, `SUMMARY:${escapeIcs(`${b.hotelName} - ${b.bookingCode}`)}`, `DESCRIPTION:${escapeIcs(`${b.roomName}; booking ${b.bookingCode}`)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'); const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' })); const link = document.createElement('a'); link.href = url; link.download = `${b.bookingCode}.ics`; link.click(); URL.revokeObjectURL(url) }
 function printBooking(id) { openBookingView(id); setTimeout(() => window.print(), 100) }
 function openBookingView(id) { const b = state.bookings.find(x => x.id === id); if (!b) return; $('#viewTitle').textContent = t('view.title'); $('#viewBody').innerHTML = `<div class="view-row"><span>${state.lang === 'km' ? 'លេខកូដការកក់' : 'Booking code'}</span><strong>${escapeHtml(b.bookingCode || b.id)}</strong></div><div class="view-row"><span>${t('common.hotel')}</span><strong>${escapeHtml(b.hotelName)}</strong></div><div class="view-row"><span>${t('common.province')}</span><strong>${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))}</strong></div><div class="view-row"><span>${t('common.room')}</span><strong>${escapeHtml(b.roomName)} · ${escapeHtml(roomTypeLabel(b.roomType))}</strong></div><div class="view-row"><span>${t('common.guest')}</span><strong>${escapeHtml(b.guestName)}</strong></div><div class="view-row"><span>${t('common.dates')}</span><strong>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)}</strong></div><div class="view-row"><span>${t('common.guests')}</span><strong>${b.guests}</strong></div><div class="view-row"><span>${t('common.status')}</span><strong>${t(`common.${b.status}`)}</strong></div><div class="view-row"><span>${t('common.total')}</span><strong>${money(b.total)}</strong></div>`; openModal('#viewModal') }
@@ -615,7 +972,7 @@ function renderAdmin() {
   $('#statBookings').textContent = confirmed.length; $('#statRevenue').textContent = money(confirmed.reduce((n, b) => n + b.total, 0)); $('#statHotels').textContent = hotels; $('#statProvinces').textContent = provinceIds.length;
   $('#bookingsCount').textContent = `${state.bookings.length} ${t('common.records')}`; $('#adminBookingsEmpty').hidden = state.bookings.length > 0; $('#adminBookingsEmpty').textContent = t('empty.admin');
   $('#adminBookingsBody').innerHTML = state.bookings.map(b => `<tr><td><span class="booking-id">${escapeHtml(b.bookingCode || b.id)}</span></td><td>${escapeHtml(b.guestName)}</td><td>${escapeHtml(b.hotelName)}</td><td>${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))}</td><td>${escapeHtml(b.roomName)}</td><td>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)}</td><td>${b.guests}</td><td>${money(b.total)}</td><td><span class="badge ${b.status === 'confirmed' ? 'badge-confirmed' : 'badge-cancelled'}">${t(`common.${b.status}`)}</span></td><td class="actions"><button class="btn btn-sm btn-ghost" type="button" data-view="${b.id}">${t('common.view')}</button></td></tr>`).join('');
-  $('#adminHotelsBody').innerHTML = state.hotels.map(h => { const p = provinceById(h.provinceId), rooms = state.rooms.filter(r => r.hotelId === h.id), price = rooms.length ? Math.min(...rooms.map(r => r.price)) : h.priceFrom; return `<tr><td>${h.emoji} ${escapeHtml(h.name)}</td><td>${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</td><td>${'★'.repeat(h.starRating)}</td><td>${money(price)}</td><td>${rooms.length}</td><td class="actions"><button class="btn btn-sm btn-ghost" type="button" data-hotel-placeholder="Edit">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-hotel-placeholder="Delete">${t('common.delete')}</button></td></tr>` }).join('');
+  $('#adminHotelsBody').innerHTML = state.hotels.map(h => { const p = provinceById(h.provinceId), rooms = state.rooms.filter(r => r.hotelId === h.id), price = rooms.length ? Math.min(...rooms.map(r => r.price)) : h.priceFrom; return `<tr><td>${h.emoji} ${escapeHtml(h.name)}</td><td>${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</td><td>${'★'.repeat(h.starRating)}</td><td>${money(price)}</td><td>${rooms.length}</td></tr>` }).join('');
   $('#adminRoomsBody').innerHTML = state.rooms.map(r => { const h = hotelById(r.hotelId); return `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(h.name)}</td><td>${escapeHtml(roomTypeLabel(r.type))}</td><td>${money(r.price)}</td><td>${r.capacity}</td><td class="actions"><button class="btn btn-sm btn-ghost" type="button" data-edit-room="${r.id}">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-delete-room="${r.id}">${t('common.delete')}</button></td></tr>` }).join('');
   $('#provinceBreakdown').innerHTML = state.provinces.map(p => { const hotelCount = state.hotels.filter(h => h.provinceId === p.id).length, bookingCount = state.bookings.filter(b => b.provinceId === p.id).length; if (!hotelCount && !bookingCount) return ''; return `<div class="breakdown-item"><strong>${p.emoji} ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</strong><span>${hotelCount} ${t('common.hotels')} · ${bookingCount} ${t('common.bookings')}</span></div>` }).join('')
 }
@@ -632,31 +989,31 @@ function deleteRoom(id) { const r = roomById(id); if (!r) return; openConfirm(`$
    12. Modals, toasts, global listeners
    ========================================================= */
 function openModal(sel) { const m = $(sel); m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); const f = m.querySelector('button,input,select,textarea'); setTimeout(() => f?.focus(), 50) }
-function closeModal(sel) { const m = $(sel); m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true') }
+function closeModal(sel) { const m = $(sel); m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); if (m.id === 'infoModal') state.infoModalKey = null }
+function openInfoModal(key) {
+  if (!['help', 'cancellation', 'privacy', 'terms'].includes(key)) return;
+  state.infoModalKey = key;
+  $('#infoModalTitle').textContent = t(`info.${key}.title`);
+  $('#infoModalBody').textContent = t(`info.${key}.body`);
+  openModal('#infoModal');
+}
 function openConfirm(title, message, action, label = 'Confirm') { $('#confirmTitle').textContent = title; $('#confirmMessage').textContent = message; state.confirmAction = action; $('#confirmOk').textContent = label; openModal('#confirmModal') }
 function toast(message, type = '') { const w = $('#toastWrap'), e = document.createElement('div'); e.className = `toast ${type}`; e.textContent = message; w.appendChild(e); setTimeout(() => { e.remove() }, 3200) }
 document.addEventListener('DOMContentLoaded', async () => {
   await API.bootstrap();
   init();
-  document.addEventListener('error', event => {
-    const image = event.target;
-    if (!(image instanceof HTMLImageElement)) return;
-    /* Hotel photo failed -> hide image, show gradient fallback */
-    if (image.hasAttribute('data-hotel-photo')) { image.hidden = true; image.parentElement.classList.add('photo-fallback'); return }
-    /* Province photo failed -> replace with the emoji */
-    if (image.hasAttribute('data-province-photo')) {
-      const span = document.createElement('span');
-      span.className = 'province-emoji';
-      span.textContent = image.dataset.emoji || '📍';
-      image.replaceWith(span);
-    }
-  }, true);
   $('#navToggle').addEventListener('click', () => { const open = $('#mainNav').classList.toggle('is-open'); $('#navToggle').setAttribute('aria-expanded', String(open)) });
+  $('#mainNav').addEventListener('click', e => { if (e.target.closest('a.nav-link')) closeNav() });
   $('#languageToggle').addEventListener('click', () => setLanguage(state.lang === 'km' ? 'en' : 'km'));
   $('#themeToggle').addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
   $('#loginOpen').addEventListener('click', () => openModal('#loginModal'));
+  $('#userSignedIn').addEventListener('click', () => navigate(currentRole() === 'partner' ? 'partner' : currentRole() === 'admin' ? 'admin' : 'my'));
   $('#userLogout').addEventListener('click', () => { if (!isGuest()) logoutRole(currentRole()) });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal.is-open').forEach(m => closeModal('#' + m.id)) });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') $$('.modal.is-open').forEach(m => m.id === 'hotelDetailModal' ? closeHotelDetail() : closeModal('#' + m.id));
+    const province = e.target instanceof Element ? e.target.closest('[data-province][role="button"]') : null;
+    if (province && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); province.click() }
+  });
   $('#searchForm').addEventListener('submit', onSearchSubmit);
   $('#filterProvince').addEventListener('change', e => { state.filters.provinceId = e.target.value; renderHotels() });
   $('#filterStar').addEventListener('change', e => { state.filters.star = e.target.value; renderHotels() });
@@ -664,12 +1021,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#filterSort').addEventListener('change', e => { state.filters.sort = e.target.value; renderHotels() });
   $('#filterPrice').addEventListener('input', e => { state.filters.maxPrice = Math.max(state.filters.minPrice, Number(e.target.value)); e.target.value = state.filters.maxPrice; updatePriceSlider(); renderHotels() });
   $('#filterMinPrice').addEventListener('input', e => { state.filters.minPrice = Math.min(state.filters.maxPrice, Number(e.target.value) || 0); e.target.value = state.filters.minPrice; updatePriceSlider(); renderHotels() });
-  $('#filterClear').addEventListener('click', () => { state.filters = { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: Number($('#filterPrice').max), sort: 'price-low' }; $('#filterProvince').value = 'all'; $('#filterStar').value = 'all'; $('#filterType').value = 'all'; $('#filterSort').value = 'price-low'; $('#filterMinPrice').value = 0; $('#filterPrice').value = $('#filterPrice').max; updatePriceSlider(); renderHotels() });
+  $('#filterClear').addEventListener('click', resetHotelFilters);
   $('#bookingRoom').addEventListener('change', () => { onRoomSelectChange(); updateBookingProgress() });
   $('#bookingForm').addEventListener('submit', onBookingSubmit);
   ['bookingName', 'bookingEmail', 'bookingPhone', 'bookingGuests'].forEach(id => ['input', 'change'].forEach(eventName => $('#' + id).addEventListener(eventName, updateBookingProgress)));
   ['bookingCheckIn', 'bookingCheckOut'].forEach(id => { $('#' + id).addEventListener('input', updateBookingProgress); $('#' + id).addEventListener('change', () => { renderSummary(); updateBookingProgress() }) });
-  $('#myBookingsForm').addEventListener('submit', e => { e.preventDefault(); safeSetEmail($('#myEmail').value.trim().toLowerCase()); renderMyBookings() });
+  $('#myBookingsForm').addEventListener('submit', e => { e.preventDefault(); const query = $('#myEmail').value.trim().toLowerCase(); if (isEmail(query)) safeSetEmail(query); renderMyBookings() });
   $('#editForm').addEventListener('submit', onEditSubmit); $('#roomForm').addEventListener('submit', onRoomSubmit);
   $('#adminAddRoom').addEventListener('click', () => openRoomModal());
   $('#confirmOk').addEventListener('click', () => { const action = state.confirmAction; state.confirmAction = null; closeModal('#confirmModal'); if (action) action() });
@@ -694,17 +1051,44 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.addEventListener('click', e => {
     const target = e.target;
-    const closeButton = target.closest('[data-close-modal]'); if (closeButton) { const modal = closeButton.closest('.modal'); if (modal) closeModal(`#${modal.id}`); return }
+    const pageLink = target.closest('a[data-page]');
+    if (pageLink) {
+      e.preventDefault();
+      if (pageLink.hasAttribute('data-owner-login-link')) closeModal('#loginModal');
+      navigate(pageLink.dataset.route || pageLink.dataset.page);
+      return;
+    }
+    const infoLink = target.closest('[data-info]'); if (infoLink) { e.preventDefault(); openInfoModal(infoLink.dataset.info); return }
+    if (target.closest('[data-reset-filters]')) { resetHotelFilters(); return }
+    const closeButton = target.closest('[data-close-modal]'); if (closeButton) { const modal = closeButton.closest('.modal'); if (modal) modal.id === 'hotelDetailModal' ? closeHotelDetail() : closeModal(`#${modal.id}`); return }
     const logoutButton = target.closest('[data-auth-logout]'); if (logoutButton) { logoutRole(logoutButton.dataset.authLogout); return }
     const fillDemo = target.closest('[data-fill-demo-role]'); if (fillDemo) { fillDemoRole(fillDemo.dataset.fillDemoRole); return }
     if (target.closest('#continueGuest')) { closeModal('#loginModal'); $('#loginError').hidden = true; return }
-    const ownerLoginLink = target.closest('[data-owner-login-link]'); if (ownerLoginLink) { closeModal('#loginModal'); return }
     if (target.closest('[data-open-login]')) { openModal('#loginModal'); return }
     const favorite = target.closest('[data-favorite]'); if (favorite) { if (isGuest()) { openModal('#loginModal'); return } const id = favorite.dataset.favorite; if (state.favorites.includes(id)) { state.favorites = state.favorites.filter(saved => saved !== id); toast(t('toast.favoriteRemoved'), 'success') } else { state.favorites.push(id); toast(t('toast.favoriteAdded'), 'success') } saveFavorites(); renderHotels(); renderFavorites(); renderHomeHotels(); return }
+    const suggestedProvince = target.closest('[data-empty-province]'); if (suggestedProvince) { resetHotelFilters(suggestedProvince.dataset.emptyProvince); return }
     const province = target.closest('[data-province]'); if (province) { state.filters.provinceId = province.dataset.province; $('#filterProvince').value = province.dataset.province; navigate('hotels') }
     const region = target.closest('[data-region]'); if (region) { state.region = region.dataset.region; renderProvinces() }
-    const viewHotel = target.closest('[data-view-hotel]'); if (viewHotel) { state.detailHotelId = viewHotel.dataset.viewHotel; renderHotelDetail(state.detailHotelId); syncReviewAccess() }
-    if (target.closest('[data-close-detail]')) { state.detailHotelId = null; $('#hotelDetail').innerHTML = '' }
+    const viewHotel = target.closest('[data-view-hotel]');
+    if (viewHotel) {
+      const card = viewHotel.closest('.hotel-card');
+      const isOpen = state.detailHotelId === viewHotel.dataset.viewHotel
+        && state.detailSurface === card.dataset.hotelSurface
+        && $('#hotelDetailModal').classList.contains('is-open');
+      if (state.detailHotelId) closeHotelDetail();
+      if (isOpen) return;
+      state.detailHotelId = viewHotel.dataset.viewHotel;
+      state.detailSurface = card.dataset.hotelSurface;
+      renderHotelDetail(state.detailHotelId);
+      $('#hotelDetailContent').classList.add('is-opening');
+      openModal('#hotelDetailModal');
+      syncReviewAccess();
+      return;
+    }
+    if (target.closest('[data-close-detail]')) {
+      closeHotelDetail();
+      return;
+    }
     const book = target.closest('[data-book]'); if (book && book.dataset.book) startBooking(book.dataset.book);
     const view = target.closest('[data-view]'); if (view) openBookingView(view.dataset.view);
     const edit = target.closest('[data-edit]'); if (edit) openBookingEdit(edit.dataset.edit);
@@ -713,7 +1097,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     const print = target.closest('[data-print-booking]'); if (print) printBooking(print.dataset.printBooking);
     const editRoom = target.closest('[data-edit-room]'); if (editRoom) openRoomModal(editRoom.dataset.editRoom);
     const deleteRoomButton = target.closest('[data-delete-room]'); if (deleteRoomButton) deleteRoom(deleteRoomButton.dataset.deleteRoom);
-    if (target.closest('[data-hotel-placeholder]')) toast(t('common.comingBackend'), 'success');
     if (target.closest('[data-clear-search]')) { state.search = null; $('#filterProvince').value = state.filters.provinceId; renderHotels() }
   });
 
