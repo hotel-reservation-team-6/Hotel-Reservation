@@ -40,9 +40,15 @@ CREATE TABLE IF NOT EXISTS rooms (
   capacity    SMALLINT NOT NULL CHECK (capacity BETWEEN 1 AND 8),
   icon        TEXT NOT NULL DEFAULT '🛏️',
   amenities   TEXT[] NOT NULL DEFAULT '{}',
-  total_units SMALLINT NOT NULL DEFAULT 1 CHECK (total_units BETWEEN 1 AND 20)
+  total_units SMALLINT NOT NULL DEFAULT 1 CHECK (total_units BETWEEN 1 AND 20),
+  room_number TEXT NOT NULL DEFAULT '',
+  image_url   TEXT NOT NULL DEFAULT ''
 );
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS room_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_rooms_hotel ON rooms(hotel_id);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_rooms_hotel_room_number
+  ON rooms(hotel_id, room_number) WHERE room_number <> '';
 
 -- Booking rows keep a snapshot of hotel / room / price at booking time,
 -- so history stays correct even if a room is edited or deleted later.
@@ -53,6 +59,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   hotel_id      TEXT REFERENCES hotels(id) ON DELETE SET NULL,
   province_id   TEXT REFERENCES provinces(id) ON DELETE SET NULL,
   room_name     TEXT NOT NULL,
+  room_number   TEXT NOT NULL DEFAULT '',
   room_type     TEXT NOT NULL,
   hotel_name    TEXT NOT NULL,
   province_name TEXT NOT NULL,
@@ -71,6 +78,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (check_out > check_in)
 );
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS room_number TEXT NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(email);
 CREATE INDEX IF NOT EXISTS idx_bookings_room_dates ON bookings(room_id, check_in, check_out);
 

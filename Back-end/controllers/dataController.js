@@ -9,7 +9,8 @@ exports.getAll = async (req, res) => {
                        price_from AS "priceFrom", emoji, address, phone, status
                 FROM hotels ORDER BY seq`),
     pool.query(`SELECT id, hotel_id AS "hotelId", province_id AS "provinceId", name, type, price,
-                       capacity, icon, amenities, total_units AS "totalUnits"
+                       capacity, icon, amenities, total_units AS "totalUnits",
+                       room_number AS "roomNumber", image_url AS "imageUrl"
                 FROM rooms ORDER BY seq`),
     pool.query(`${require('./bookingController').SELECT} ORDER BY created_at`),
     pool.query(`SELECT id, hotel_id AS "hotelId", name, email, text, rating, breakdown, created_at AS "createdAt"

@@ -4,6 +4,7 @@ const { HttpError } = require('../utils/errors');
 // Column list shared with dataController (camelCase names match the front-end)
 const SELECT = `
   SELECT id, booking_code AS "bookingCode", room_id AS "roomId", room_name AS "roomName",
+         room_number AS "roomNumber",
          room_type AS "roomType", hotel_id AS "hotelId", hotel_name AS "hotelName",
          province_id AS "provinceId", province_name AS "provinceName", icon, rate,
          guest_name AS "guestName", email, phone,
@@ -100,7 +101,7 @@ exports.create = async (req, res) => {
   const booking = await inTransaction(async client => {
     // Lock the room row so two people cannot book the same dates at the same time
     const { rows: [room] } = await client.query(
-      `SELECT r.id, r.name, r.type, r.price, r.capacity,
+      `SELECT r.id, r.name, r.room_number, r.type, r.price, r.capacity,
               h.id AS hotel_id, h.name AS hotel_name, h.emoji AS hotel_emoji, h.status AS hotel_status,
               p.id AS province_id, p.name_en AS province_name
        FROM rooms r
@@ -125,10 +126,10 @@ exports.create = async (req, res) => {
     const nights = nightsBetween(b.checkIn, b.checkOut);
     await client.query(
       `INSERT INTO bookings
-        (id, booking_code, room_id, hotel_id, province_id, room_name, room_type, hotel_name, province_name,
+        (id, booking_code, room_id, hotel_id, province_id, room_name, room_number, room_type, hotel_name, province_name,
          icon, rate, guest_name, email, phone, check_in, check_out, guests, request, nights, total, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,'confirmed')`,
-      [id, code, room.id, room.hotel_id, room.province_id, room.name, room.type, room.hotel_name,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'confirmed')`,
+      [id, code, room.id, room.hotel_id, room.province_id, room.name, room.room_number, room.type, room.hotel_name,
        room.province_name, room.hotel_emoji, room.price, name, email, phone, b.checkIn, b.checkOut,
        guests, String(b.request || '').trim().slice(0, 500), nights, nights * room.price]
     );
