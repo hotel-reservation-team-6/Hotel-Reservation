@@ -327,7 +327,9 @@ const ROOM_IMAGE_OVERRIDES = {
   r3: 'https://royalgdeluxe.al/wp-content/uploads/RGD-Slider_1.jpg',
   'r-h1-104': 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg',
   'r-h1-105': 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg',
-  'r-h1-106': 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
+  'r-h1-106': 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125',
+  'r-h27-101': 'images/pursat-riverside-double-room.jpeg',
+  'r-h27-102': 'images/pursat-riverside-deluxe-room.jpg'
 };
 const PREVIOUS_ROOM_IMAGE_URLS = {
   'r-h1-106': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s'
@@ -349,8 +351,8 @@ function addRoomPresentation(rooms) {
 const EXTRA_PROVINCE_ROOMS = EXTRA_PROVINCE_HOTELS.flatMap(({ id: hotelId, provinceId, priceFrom }) => {
   const province = DEFAULT_PROVINCES.find(item => item.id === provinceId);
   return [
-    { id: `r-${hotelId}-101`, hotelId, provinceId, name: `${province.nameEn} Double Room`, type: 'Double', price: priceFrom, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast'], totalUnits: 1, roomNumber: '101' },
-    { id: `r-${hotelId}-102`, hotelId, provinceId, name: `${province.nameEn} Deluxe Room`, type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: '✨', amenities: ['Wi-Fi', 'Breakfast', 'Private balcony'], totalUnits: 1, roomNumber: '102' }
+    { id: `r-${hotelId}-101`, hotelId, provinceId, name: `${province.nameEn} Double Room`, type: 'Double', price: priceFrom, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast'], totalUnits: 1, roomNumber: '101', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-101'] : undefined },
+    { id: `r-${hotelId}-102`, hotelId, provinceId, name: `${province.nameEn} Deluxe Room`, type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: '✨', amenities: ['Wi-Fi', 'Breakfast', 'Private balcony'], totalUnits: 1, roomNumber: '102', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-102'] : undefined }
   ];
 });
 const EXTRA_AURORA_ROOMS = [
