@@ -328,10 +328,9 @@ const ROOM_IMAGE_OVERRIDES = {
   'r-h1-104': 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg',
   'r-h1-105': 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg',
   'r-h1-106': 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
+  
 };
-const PREVIOUS_ROOM_IMAGE_URLS = {
-  'r-h1-106': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s'
-};
+
 function addRoomPresentation(rooms) {
   const hotelCounts = {};
   return rooms.map(room => {
@@ -356,7 +355,59 @@ const EXTRA_PROVINCE_ROOMS = EXTRA_PROVINCE_HOTELS.flatMap(({ id: hotelId, provi
 const EXTRA_AURORA_ROOMS = [
   { id: 'r-h1-104', hotelId: 'h1', provinceId: 'pp', name: 'Riverside Suite', type: 'Suite', price: 155, capacity: 4, icon: '👑', amenities: ['Living room', 'River view', 'Wi-Fi'], totalUnits: 1, roomNumber: '104' },
   { id: 'r-h1-105', hotelId: 'h1', provinceId: 'pp', name: 'Garden View Deluxe', type: 'Deluxe', price: 140, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '105' },
-  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' }
+  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' },
+  { id: 'r-h1-107', hotelId: 'h1', provinceId: 'pp', name: 'Premier Double Room', type: 'Double', price: 96, capacity: 2, icon: '🛌', amenities: ['City view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '107' },
+  { id: 'r-h1-108', hotelId: 'h1', provinceId: 'pp', name: 'Executive Deluxe', type: 'Deluxe', price: 150, capacity: 3, icon: '✨', amenities: ['Workspace', 'King bed', 'Breakfast'], totalUnits: 1, roomNumber: '108' },
+  { id: 'r-h1-109', hotelId: 'h1', provinceId: 'pp', name: 'Panorama Suite', type: 'Suite', price: 195, capacity: 4, icon: '🏙️', amenities: ['Panoramic view', 'Living room', 'Jacuzzi'], totalUnits: 1, roomNumber: '109' },
+  { id: 'r-h1-110', hotelId: 'h1', provinceId: 'pp', name: 'Aurora Family Room', type: 'Family', price: 175, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '110' }
+];
+const EXTRA_ROYAL_KHMER_ROOMS = [
+  { id: 'r-h2-101', hotelId: 'h2', provinceId: 'pp', name: 'Royal Standard Room', type: 'Single', price: 78, capacity: 1, icon: '🛏️', amenities: ['Free Wi-Fi', 'Breakfast', 'City view'], totalUnits: 1, roomNumber: '101' },
+  { id: 'r-h2-102', hotelId: 'h2', provinceId: 'pp', name: 'Royal Double Room', type: 'Double', price: 88, capacity: 2, icon: '🛌', amenities: ['Free Wi-Fi', 'Queen bed', 'Desk'], totalUnits: 2, roomNumber: '102' },
+  { id: 'r-h2-103', hotelId: 'h2', provinceId: 'pp', name: 'Royal Deluxe King', type: 'Deluxe', price: 132, capacity: 3, icon: '✨', amenities: ['King bed', 'Breakfast', 'City view'], totalUnits: 1, roomNumber: '103' },
+  { id: 'r-h2-104', hotelId: 'h2', provinceId: 'pp', name: 'Royal Executive Suite', type: 'Suite', price: 198, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Lounge'], totalUnits: 1, roomNumber: '104' },
+  { id: 'r-h2-105', hotelId: 'h2', provinceId: 'pp', name: 'Royal Garden Room', type: 'Double', price: 92, capacity: 2, icon: '🌿', amenities: ['Garden view', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '105' },
+  { id: 'r-h2-106', hotelId: 'h2', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 158, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '106' },
+  { id: 'r-h2-107', hotelId: 'h2', provinceId: 'pp', name: 'Royal City View Deluxe', type: 'Deluxe', price: 138, capacity: 3, icon: '🏙️', amenities: ['City view', 'King bed', 'Coffee kit'], totalUnits: 1, roomNumber: '107' },
+  { id: 'r-h2-108', hotelId: 'h2', provinceId: 'pp', name: 'Royal Premier Room', type: 'Double', price: 105, capacity: 2, icon: '🛌', amenities: ['Balcony', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '108' },
+  { id: 'r-h2-109', hotelId: 'h2', provinceId: 'pp', name: 'Royal Panorama Suite', type: 'Suite', price: 215, capacity: 4, icon: '🌆', amenities: ['Panoramic view', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '109' },
+  { id: 'r-h2-110', hotelId: 'h2', provinceId: 'pp', name: 'Royal Twin Room', type: 'Single', price: 84, capacity: 2, icon: '🛏️', amenities: ['Two beds', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '110' },
+  { id: 'r-h2-111', hotelId: 'h2', provinceId: 'pp', name: 'Royal Grand Deluxe', type: 'Deluxe', price: 148, capacity: 3, icon: '💎', amenities: ['King bed', 'Jacuzzi', 'Breakfast'], totalUnits: 1, roomNumber: '111' },
+  { id: 'r-h2-112', hotelId: 'h2', provinceId: 'pp', name: 'Royal Presidential Suite', type: 'Suite', price: 260, capacity: 5, icon: '🏛️', amenities: ['Separate living room', 'Dining area', 'Private balcony'], totalUnits: 1, roomNumber: '112' }
+];
+const EXTRA_SOKHA_ROOMS = [
+  { id: 'r-h4-201', hotelId: 'h4', provinceId: 'si', name: 'Sokha Classic Single', type: 'Single', price: 52, capacity: 1, icon: '🛏️', amenities: ['Free Wi-Fi', 'Breakfast', 'Garden view'], totalUnits: 1, roomNumber: '201' },
+  { id: 'r-h4-202', hotelId: 'h4', provinceId: 'si', name: 'Sokha Classic Double', type: 'Double', price: 64, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast', 'Queen bed'], totalUnits: 2, roomNumber: '202' },
+  { id: 'r-h4-203', hotelId: 'h4', provinceId: 'si', name: 'Sokha Garden Deluxe', type: 'Deluxe', price: 86, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Pool'], totalUnits: 1, roomNumber: '203' },
+  { id: 'r-h4-204', hotelId: 'h4', provinceId: 'si', name: 'Sokha Executive Suite', type: 'Suite', price: 118, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '204' },
+  { id: 'r-h4-205', hotelId: 'h4', provinceId: 'si', name: 'Sokha Family Room', type: 'Family', price: 108, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '205' },
+  { id: 'r-h4-206', hotelId: 'h4', provinceId: 'si', name: 'Sokha Poolside Room', type: 'Double', price: 72, capacity: 2, icon: '🏊', amenities: ['Pool view', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '206' },
+  { id: 'r-h4-207', hotelId: 'h4', provinceId: 'si', name: 'Sokha Superior Deluxe', type: 'Deluxe', price: 94, capacity: 3, icon: '✨', amenities: ['Balcony', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '207' },
+  { id: 'r-h4-208', hotelId: 'h4', provinceId: 'si', name: 'Sokha Courtyard Suite', type: 'Suite', price: 126, capacity: 4, icon: '🏛️', amenities: ['Courtyard view', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '208' },
+  { id: 'r-h4-209', hotelId: 'h4', provinceId: 'si', name: 'Sokha Premier Family', type: 'Family', price: 132, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Pool'], totalUnits: 1, roomNumber: '209' }
+];
+const EXTRA_ANGKOR_GARDEN_ROOMS = [
+  { id: 'r-h3-301', hotelId: 'h3', provinceId: 'si', name: 'Angkor Garden Superior', type: 'Double', price: 92, capacity: 2, icon: '🛌', amenities: ['Garden view', 'Queen bed', 'Breakfast'], totalUnits: 2, roomNumber: '301' },
+  { id: 'r-h3-302', hotelId: 'h3', provinceId: 'si', name: 'Angkor Temple View', type: 'Deluxe', price: 148, capacity: 3, icon: '🏺', amenities: ['Temple view', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '302' },
+  { id: 'r-h3-303', hotelId: 'h3', provinceId: 'si', name: 'Angkor Palace Suite', type: 'Suite', price: 218, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Pool'], totalUnits: 1, roomNumber: '303' },
+  { id: 'r-h3-304', hotelId: 'h3', provinceId: 'si', name: 'Angkor Garden Family', type: 'Family', price: 198, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '304' },
+  { id: 'r-h3-305', hotelId: 'h3', provinceId: 'si', name: 'Angkor Poolside Deluxe', type: 'Deluxe', price: 152, capacity: 3, icon: '🌴', amenities: ['Pool view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '305' },
+  { id: 'r-h3-306', hotelId: 'h3', provinceId: 'si', name: 'Angkor Classic Twin', type: 'Single', price: 88, capacity: 2, icon: '🛏️', amenities: ['Twin beds', 'Garden view', 'Breakfast'], totalUnits: 2, roomNumber: '306' },
+  { id: 'r-h3-307', hotelId: 'h3', provinceId: 'si', name: 'Angkor Royal Suite', type: 'Suite', price: 238, capacity: 4, icon: '🏛️', amenities: ['Living room', 'Bathtub', 'Private balcony'], totalUnits: 1, roomNumber: '307' },
+  { id: 'r-h3-308', hotelId: 'h3', provinceId: 'si', name: 'Angkor Lotus Room', type: 'Double', price: 98, capacity: 2, icon: '🪷', amenities: ['Courtyard view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '308' },
+  { id: 'r-h3-309', hotelId: 'h3', provinceId: 'si', name: 'Angkor Grand Deluxe', type: 'Deluxe', price: 168, capacity: 3, icon: '✨', amenities: ['King bed', 'Jacuzzi', 'Breakfast'], totalUnits: 1, roomNumber: '309' },
+  { id: 'r-h3-310', hotelId: 'h3', provinceId: 'si', name: 'Angkor Family Garden', type: 'Family', price: 205, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Pool'], totalUnits: 1, roomNumber: '310' },
+  { id: 'r-h3-311', hotelId: 'h3', provinceId: 'si', name: 'Angkor Presidential Suite', type: 'Suite', price: 280, capacity: 5, icon: '💎', amenities: ['Separate living room', 'Dining area', 'Panoramic garden view'], totalUnits: 1, roomNumber: '311' }
+];
+const EXTRA_BATTAMBANG_HERITAGE_ROOMS = [
+  { id: 'r-h8-401', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Classic Room', type: 'Single', price: 50, capacity: 1, icon: '🎭', amenities: ['Free Wi-Fi', 'Breakfast', 'Old town view'], totalUnits: 1, roomNumber: '401' },
+  { id: 'r-h8-402', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Garden Double', type: 'Double', price: 62, capacity: 2, icon: '🌿', amenities: ['Garden view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '402' },
+  { id: 'r-h8-403', hotelId: 'h8', provinceId: 'ba', name: 'Art House Deluxe', type: 'Deluxe', price: 94, capacity: 3, icon: '🖼️', amenities: ['Garden', 'King bed', 'Coffee kit'], totalUnits: 1, roomNumber: '403' },
+  { id: 'r-h8-404', hotelId: 'h8', provinceId: 'ba', name: 'Colonial Heritage Suite', type: 'Suite', price: 142, capacity: 4, icon: '🏛️', amenities: ['Living room', 'Balcony', 'King bed'], totalUnits: 1, roomNumber: '404' },
+  { id: 'r-h8-405', hotelId: 'h8', provinceId: 'ba', name: 'Battambang Family Room', type: 'Family', price: 118, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '405' },
+  { id: 'r-h8-406', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Courtyard Room', type: 'Double', price: 68, capacity: 2, icon: '🏡', amenities: ['Courtyard view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '406' },
+  { id: 'r-h8-407', hotelId: 'h8', provinceId: 'ba', name: 'Battambang Executive Deluxe', type: 'Deluxe', price: 102, capacity: 3, icon: '✨', amenities: ['Workspace', 'King bed', 'Breakfast'], totalUnits: 1, roomNumber: '407' },
+  { id: 'r-h8-408', hotelId: 'h8', provinceId: 'ba', name: 'Royal Heritage Suite', type: 'Suite', price: 158, capacity: 4, icon: '👑', amenities: ['Private balcony', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '408' }
 ];
 const DEFAULT_ROOMS = addRoomPresentation([
   ['r1', 'h1', 'pp', 'Riverside Single', 'Single', 58, 1, '🛏️', ['Free Wi-Fi', 'Breakfast', 'City view'], 1],
@@ -383,7 +434,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
   ['r22', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 88, 3, '🖼️', ['Garden', 'King bed', 'Coffee kit'], 1],
   ['r23', 'h8', 'ba', 'Battambang Suite', 'Suite', 135, 4, '🏛️', ['Living room', 'Balcony', 'Airport pickup'], 1],
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
-].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS));
+].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_ROYAL_KHMER_ROOMS, EXTRA_SOKHA_ROOMS, EXTRA_ANGKOR_GARDEN_ROOMS, EXTRA_BATTAMBANG_HERITAGE_ROOMS));
 
 const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const HERO_SLIDES = [
