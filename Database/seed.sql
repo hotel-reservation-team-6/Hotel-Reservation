@@ -3,6 +3,8 @@
 
 BEGIN;
 
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
+
 -- Provinces
 INSERT INTO provinces (id, name_kh, name_en, region, description, emoji) VALUES
   ('pp', 'ភ្នំពេញ', 'Phnom Penh', 'Central', 'The capital blends culture, history and riverside life', '🏙️'),
@@ -66,6 +68,14 @@ INSERT INTO hotels (id, province_id, name, description, star_rating, price_from,
   ('h26', 'kt', 'Kampong Chhnang Lakeside Hotel', 'A relaxed lakeside stop near pottery villages and floating homes.', 3, 39, '🏺', 'National Road 5, Kampong Chhnang', '+855 26 000 026', 'approved'),
   ('h27', 'pu', 'Pursat Cardamom Retreat', 'A nature-focused stay near the Cardamom foothills.', 3, 47, '🌲', 'National Road 5, Pursat', '+855 52 000 027', 'approved')
 ON CONFLICT (id) DO NOTHING;
+
+UPDATE hotels
+SET image_url = CASE id
+  WHEN 'h25' THEN 'images/koh-kong-rainforest-bay-resort.png'
+  WHEN 'h26' THEN 'https://pix8.agoda.net/hotelImages/99846573/0/ff13a5c481c5431d9ae8f1bdc6427d48.png?s=1024x768'
+  WHEN 'h27' THEN 'https://pix8.agoda.net/hotelImages/567263/0/6c7addcf814e4b872d15c32ad99d1a4b.jpeg?ce=3&s=1024x768'
+END
+WHERE id IN ('h25', 'h26', 'h27');
 
 -- Rooms
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units) VALUES
@@ -132,6 +142,8 @@ SET image_url = CASE id
   WHEN 'r1' THEN 'https://riversidesalisbury.co.uk/wp-content/uploads/2024/01/riverside-hotel-salisbury-contemporary-manor-house-accommodation-bar-restaurant-garden-river-salisbury-cathedral-weddings-single-room.jpg'
   WHEN 'r2' THEN 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/949316827.jpg?k=800211512ae89bf8a99570ce386a98d5bf176523e546cb5a710bdbc17967c728&o='
   WHEN 'r3' THEN 'https://royalgdeluxe.al/wp-content/uploads/RGD-Slider_1.jpg'
+  WHEN 'r-h27-101' THEN 'images/pursat-riverside-double-room.jpeg'
+  WHEN 'r-h27-102' THEN 'images/pursat-riverside-deluxe-room.jpg'
   WHEN 'r-h1-106' THEN 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
 END
 WHERE id IN ('r1', 'r2', 'r3', 'r-h1-106');
