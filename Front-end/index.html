@@ -1,17 +1,17 @@
-<!-- KhmerStay — Multi-Hotel Cambodia Booking Platform (Front-end + Express API + PostgreSQL) -->
+<!-- Home Stay — Multi-Hotel Cambodia Booking Platform (Front-end + Express API + PostgreSQL) -->
 <!DOCTYPE html>
 <html lang="km">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KhmerStay — Hotels Across Cambodia</title>
+  <title>Home Stay — Hotels Across Cambodia</title>
   <meta name="description" content="Compare and book hotels across all 25 provinces of Cambodia.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#home" data-page="home" aria-label="KhmerStay home"><span class="brand-mark"><img src="images/khmerstay-logo.jpeg" alt="" aria-hidden="true" onerror="handleImageFallback(this)"></span><span class="brand-text"><strong>KhmerStay</strong><small>CAMBODIA HOTELS</small></span></a>
+      <a class="brand" href="#home" data-page="home" aria-label="Home Stay home"><span class="brand-mark"><img src="images/khmerstay-logo.jpeg" alt="" aria-hidden="true" onerror="handleImageFallback(this)"></span><span class="brand-text"><strong>Home Stay</strong><small>CAMBODIA HOTELS</small></span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" data-i18n-aria="nav.toggleLabel" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation" data-i18n-aria="nav.mainLabel">
         <a href="#home" data-page="home" data-role-nav="guest user" class="nav-link active" data-i18n="nav.home">Home</a>
@@ -39,7 +39,7 @@
         <div class="hero-overlay"></div>
         <div class="hero-controls" id="heroControls" aria-label="Hero slideshow controls"></div>
         <div class="container hero-content">
-        <p class="eyebrow" data-i18n="home.welcome">Welcome to KhmerStay!</p><h1 data-i18n="home.title">Find your stay, anywhere in Cambodia.</h1>
+        <p class="eyebrow" data-i18n="home.welcome">Welcome to Home Stay!</p><h1 data-i18n="home.title">Find your stay, anywhere in Cambodia.</h1>
         <p class="hero-sub" data-i18n="home.subtitle">From Phnom Penh to Ratanakiri — compare and book hotels across all 25 provinces.</p>
         <form class="search-card" id="searchForm" novalidate>
           <div class="search-grid">
@@ -54,12 +54,12 @@
       <div class="container">
         <div class="features">
           <article class="feature"><span class="feature-icon">🗺️</span><h3 data-i18n="home.feature1">25 provinces, one platform</h3><p data-i18n="home.feature1Text">Explore stays across Cambodia from major cities to quiet coastal towns.</p></article>
-          <article class="feature"><span class="feature-icon">🏨</span><h3 data-i18n="home.feature2">Verified local hotels</h3><p data-i18n="home.feature2Text">Compare approved KhmerStay properties, ratings and room options.</p></article>
+          <article class="feature"><span class="feature-icon">🏨</span><h3 data-i18n="home.feature2">Verified local hotels</h3><p data-i18n="home.feature2Text">Compare approved Home Stay properties, ratings and room options.</p></article>
           <article class="feature"><span class="feature-icon">✨</span><h3 data-i18n="home.feature3">Booking details in one place</h3><p data-i18n="home.feature3Text">Review your reservation details and manage bookings from your guest area.</p></article>
         </div>
         <section class="popular-section"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.discover">Discover Cambodia</p><h2 data-i18n="home.popular">Popular provinces</h2></div></header><div class="province-grid" id="popularProvinces"></div></section>
         <section class="home-discovery"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.trendingEyebrow">Guest favorites</p><h2 data-i18n="home.trending">Trending in Cambodia</h2></div></header><div class="hotel-grid" id="trendingHotels"></div></section>
-        <section class="home-discovery"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.newEyebrow">Just added</p><h2 data-i18n="home.new">New on KhmerStay</h2></div></header><div class="hotel-grid" id="newHotels"></div></section>
+        <section class="home-discovery"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.newEyebrow">Just added</p><h2 data-i18n="home.new">New on Home Stay</h2></div></header><div class="hotel-grid" id="newHotels"></div></section>
       </div>
     </section>
     <section id="page-provinces" class="page"><div class="container section-pad">
@@ -107,12 +107,12 @@
     <section id="page-partner" class="page"><div class="container section-pad">
       <div id="partnerLoginGate" class="protected-page-message">
         <div class="gate-lock" aria-hidden="true">🔒</div><h2 data-i18n="gate.partnerTitle">Hotel Partner Login</h2><p data-i18n="gate.partnerText">This page is for hotel partners only.</p>
-        <form class="card login-form" data-auth-form data-auth-role="partner" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="partner@khmerstay.com" data-i18n-placeholder="login.partnerEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.partnerPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="partner" data-i18n="login.fillDemoPartner">Fill Demo Partner</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
+        <form class="card login-form" data-auth-form data-auth-role="partner" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="partner@homestay.com" data-i18n-placeholder="login.partnerEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.partnerPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="partner" data-i18n="login.fillDemoPartner">Fill Demo Partner</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
         <a class="btn btn-ghost gate-back-home" href="#home" data-page="home" data-i18n="gate.backHome">Back to Home</a>
       </div>
       <div id="partnerContent" hidden>
         <div class="protected-page-toolbar"><p class="signed-in-indicator" id="partnerToolbarLabel">Partner</p><button class="btn btn-ghost logout-button" type="button" data-auth-logout="current" data-i18n="header.logout">Logout</button></div>
-        <section data-partner-panel="dashboard" class="partner-role-panel"><article class="partner-card"><p class="eyebrow navy" data-i18n="pages.partnerEyebrow">Hotel owners</p><h2 data-i18n="nav.partnerDashboard">Partner Dashboard</h2><ul><li data-i18n="partner.register">Register your hotel and list it across Cambodian provinces.</li><li data-i18n="partner.manage">Manage room types, capacity, prices and availability.</li><li data-i18n="partner.reservations">View reservations and bookings from KhmerStay guests.</li></ul><p class="hint" data-i18n="partner.demoNotice">Partner tools are a demonstration; property registration is not yet available.</p></article></section>
+        <section data-partner-panel="dashboard" class="partner-role-panel"><article class="partner-card"><p class="eyebrow navy" data-i18n="pages.partnerEyebrow">Hotel owners</p><h2 data-i18n="nav.partnerDashboard">Partner Dashboard</h2><ul><li data-i18n="partner.register">Register your hotel and list it across Cambodian provinces.</li><li data-i18n="partner.manage">Manage room types, capacity, prices and availability.</li><li data-i18n="partner.reservations">View reservations and bookings from Home Stay guests.</li></ul><p class="hint" data-i18n="partner.demoNotice">Partner tools are a demonstration; property registration is not yet available.</p></article></section>
         <section data-partner-panel="properties" class="partner-role-panel" hidden><article class="partner-card"><p class="eyebrow navy" data-i18n="nav.partnerProperties">My Properties &amp; Rooms</p><h2 data-i18n="nav.partnerProperties">My Properties &amp; Rooms</h2><p data-i18n="partner.propertiesPlaceholder">Your property and room management tools will appear here.</p></article></section>
         <section data-partner-panel="bookings" class="partner-role-panel" hidden><article class="partner-card"><p class="eyebrow navy" data-i18n="nav.partnerBookings">Hotel Bookings</p><h2 data-i18n="nav.partnerBookings">Hotel Bookings</h2><p data-i18n="partner.bookingsPlaceholder">Hotel booking management will appear here.</p></article></section>
       </div>
@@ -121,7 +121,7 @@
       <header class="section-head"><div><p class="eyebrow navy" data-i18n="pages.adminEyebrow">Dashboard</p><h2 data-i18n="pages.adminTitle">Admin panel</h2></div></header>
       <div id="adminLoginGate" class="protected-page-message">
         <div class="gate-lock" aria-hidden="true">🔒</div><h2 data-i18n="gate.adminTitle">Admin Login</h2><p data-i18n="gate.adminText">This page is for platform admins only.</p>
-        <form class="card login-form" data-auth-form data-auth-role="admin" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="admin@khmerstay.com" data-i18n-placeholder="login.adminEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.adminPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="admin" data-i18n="login.fillDemoAdmin">Fill Demo Admin</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
+        <form class="card login-form" data-auth-form data-auth-role="admin" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="admin@homestay.com" data-i18n-placeholder="login.adminEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.adminPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="admin" data-i18n="login.fillDemoAdmin">Fill Demo Admin</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
         <a class="btn btn-ghost gate-back-home" href="#home" data-page="home" data-i18n="gate.backHome">Back to Home</a>
       </div>
       <div id="adminContent" hidden>
@@ -134,7 +134,7 @@
       </div>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-brand">◆ KhmerStay</p><p class="muted" data-i18n="footer.location">Phnom Penh, Cambodia</p><p><a class="footer-property-link" href="#partner" data-page="partner" data-i18n="nav.listProperty">List your property</a></p><nav class="footer-links" aria-label="Information" data-i18n-aria="footer.linksLabel"><a href="#help" data-info="help" data-i18n="footer.help">Help &amp; Contact</a><a href="#cancellation" data-info="cancellation" data-i18n="footer.cancellation">Cancellation Policy</a><a href="#privacy" data-info="privacy" data-i18n="footer.privacy">Privacy</a><a href="#terms" data-info="terms" data-i18n="footer.terms">Terms</a></nav></div><p class="muted small"><a class="admin-shortcut" href="#admin" data-page="admin" data-i18n-aria="admin.shortcut" data-i18n-title="admin.shortcut">© <span id="year">2026</span> KhmerStay</a> · <span data-i18n="footer.location">Phnom Penh, Cambodia</span> · <span data-i18n="footer.disclaimer">Demo platform — data is stored in your browser.</span></p></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-brand">◆ Home Stay</p><p class="muted" data-i18n="footer.location">Phnom Penh, Cambodia</p><p><a class="footer-property-link" href="#partner" data-page="partner" data-i18n="nav.listProperty">List your property</a></p><nav class="footer-links" aria-label="Information" data-i18n-aria="footer.linksLabel"><a href="#help" data-info="help" data-i18n="footer.help">Help &amp; Contact</a><a href="#cancellation" data-info="cancellation" data-i18n="footer.cancellation">Cancellation Policy</a><a href="#privacy" data-info="privacy" data-i18n="footer.privacy">Privacy</a><a href="#terms" data-info="terms" data-i18n="footer.terms">Terms</a></nav></div><p class="muted small"><a class="admin-shortcut" href="#admin" data-page="admin" data-i18n-aria="admin.shortcut" data-i18n-title="admin.shortcut">© <span id="year">2026</span> Home Stay</a> · <span data-i18n="footer.location">Phnom Penh, Cambodia</span> · <span data-i18n="footer.disclaimer">Demo platform — data is stored in your browser.</span></p></div></footer>
   <span id="demoModeBadge" class="demo-mode-badge" role="status" aria-live="polite" hidden></span>
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
   <div class="modal hotel-detail-modal" id="hotelDetailModal" aria-hidden="true">
