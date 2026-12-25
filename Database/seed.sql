@@ -98,63 +98,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
   ('r-h1-104', 'h1', 'pp', 'Riverside Suite', 'Suite', 155, 4, '👑', ARRAY['Living room', 'River view', 'Wi-Fi']::text[], 1, '104', 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg'),
   ('r-h1-105', 'h1', 'pp', 'Garden View Deluxe', 'Deluxe', 140, 3, '🌿', ARRAY['Garden view', 'King bed', 'Wi-Fi']::text[], 1, '105', 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg'),
-  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s'),
-  ('r-h1-107', 'h1', 'pp', 'Premier Double Room', 'Double', 96, 2, '🛌', ARRAY['City view', 'Queen bed', 'Wi-Fi']::text[], 2, '107', 'https://picsum.photos/seed/khmerstay-r-h1-107/1200/800'),
-  ('r-h1-108', 'h1', 'pp', 'Executive Deluxe', 'Deluxe', 150, 3, '✨', ARRAY['Workspace', 'King bed', 'Breakfast']::text[], 1, '108', 'https://picsum.photos/seed/khmerstay-r-h1-108/1200/800'),
-  ('r-h1-109', 'h1', 'pp', 'Panorama Suite', 'Suite', 195, 4, '🏙️', ARRAY['Panoramic view', 'Living room', 'Jacuzzi']::text[], 1, '109', 'https://picsum.photos/seed/khmerstay-r-h1-109/1200/800'),
-  ('r-h1-110', 'h1', 'pp', 'Aurora Family Room', 'Family', 175, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '110', 'https://picsum.photos/seed/khmerstay-r-h1-110/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h2-101', 'h2', 'pp', 'Royal Standard Room', 'Single', 78, 1, '🛏️', ARRAY['Free Wi-Fi', 'Breakfast', 'City view']::text[], 1, '101', 'https://picsum.photos/seed/khmerstay-r-h2-101/1200/800'),
-  ('r-h2-102', 'h2', 'pp', 'Royal Double Room', 'Double', 88, 2, '🛌', ARRAY['Free Wi-Fi', 'Queen bed', 'Desk']::text[], 2, '102', 'https://picsum.photos/seed/khmerstay-r-h2-102/1200/800'),
-  ('r-h2-103', 'h2', 'pp', 'Royal Deluxe King', 'Deluxe', 132, 3, '✨', ARRAY['King bed', 'Breakfast', 'City view']::text[], 1, '103', 'https://picsum.photos/seed/khmerstay-r-h2-103/1200/800'),
-  ('r-h2-104', 'h2', 'pp', 'Royal Executive Suite', 'Suite', 198, 4, '👑', ARRAY['Living room', 'King bed', 'Lounge']::text[], 1, '104', 'https://picsum.photos/seed/khmerstay-r-h2-104/1200/800'),
-  ('r-h2-105', 'h2', 'pp', 'Royal Garden Room', 'Double', 92, 2, '🌿', ARRAY['Garden view', 'Wi-Fi', 'Breakfast']::text[], 2, '105', 'https://picsum.photos/seed/khmerstay-r-h2-105/1200/800'),
-  ('r-h2-106', 'h2', 'pp', 'Royal Family Suite', 'Family', 158, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '106', 'https://picsum.photos/seed/khmerstay-r-h2-106/1200/800'),
-  ('r-h2-107', 'h2', 'pp', 'Royal City View Deluxe', 'Deluxe', 138, 3, '🏙️', ARRAY['City view', 'King bed', 'Coffee kit']::text[], 1, '107', 'https://picsum.photos/seed/khmerstay-r-h2-107/1200/800'),
-  ('r-h2-108', 'h2', 'pp', 'Royal Premier Room', 'Double', 105, 2, '🛌', ARRAY['Balcony', 'Queen bed', 'Wi-Fi']::text[], 2, '108', 'https://picsum.photos/seed/khmerstay-r-h2-108/1200/800'),
-  ('r-h2-109', 'h2', 'pp', 'Royal Panorama Suite', 'Suite', 215, 4, '🌆', ARRAY['Panoramic view', 'Living room', 'Bathtub']::text[], 1, '109', 'https://picsum.photos/seed/khmerstay-r-h2-109/1200/800'),
-  ('r-h2-110', 'h2', 'pp', 'Royal Twin Room', 'Single', 84, 2, '🛏️', ARRAY['Two beds', 'Wi-Fi', 'Breakfast']::text[], 2, '110', 'https://picsum.photos/seed/khmerstay-r-h2-110/1200/800'),
-  ('r-h2-111', 'h2', 'pp', 'Royal Grand Deluxe', 'Deluxe', 148, 3, '💎', ARRAY['King bed', 'Jacuzzi', 'Breakfast']::text[], 1, '111', 'https://picsum.photos/seed/khmerstay-r-h2-111/1200/800'),
-  ('r-h2-112', 'h2', 'pp', 'Royal Presidential Suite', 'Suite', 260, 5, '🏛️', ARRAY['Separate living room', 'Dining area', 'Private balcony']::text[], 1, '112', 'https://picsum.photos/seed/khmerstay-r-h2-112/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h4-201', 'h4', 'si', 'Sokha Classic Single', 'Single', 52, 1, '🛏️', ARRAY['Free Wi-Fi', 'Breakfast', 'Garden view']::text[], 1, '201', 'https://picsum.photos/seed/khmerstay-r-h4-201/1200/800'),
-  ('r-h4-202', 'h4', 'si', 'Sokha Classic Double', 'Double', 64, 2, '🛌', ARRAY['Wi-Fi', 'Breakfast', 'Queen bed']::text[], 2, '202', 'https://picsum.photos/seed/khmerstay-r-h4-202/1200/800'),
-  ('r-h4-203', 'h4', 'si', 'Sokha Garden Deluxe', 'Deluxe', 86, 3, '🌿', ARRAY['Garden view', 'King bed', 'Pool']::text[], 1, '203', 'https://picsum.photos/seed/khmerstay-r-h4-203/1200/800'),
-  ('r-h4-204', 'h4', 'si', 'Sokha Executive Suite', 'Suite', 118, 4, '👑', ARRAY['Living room', 'King bed', 'Airport pickup']::text[], 1, '204', 'https://picsum.photos/seed/khmerstay-r-h4-204/1200/800'),
-  ('r-h4-205', 'h4', 'si', 'Sokha Family Room', 'Family', 108, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '205', 'https://picsum.photos/seed/khmerstay-r-h4-205/1200/800'),
-  ('r-h4-206', 'h4', 'si', 'Sokha Poolside Room', 'Double', 72, 2, '🏊', ARRAY['Pool view', 'Wi-Fi', 'Breakfast']::text[], 2, '206', 'https://picsum.photos/seed/khmerstay-r-h4-206/1200/800'),
-  ('r-h4-207', 'h4', 'si', 'Sokha Superior Deluxe', 'Deluxe', 94, 3, '✨', ARRAY['Balcony', 'King bed', 'Airport pickup']::text[], 1, '207', 'https://picsum.photos/seed/khmerstay-r-h4-207/1200/800'),
-  ('r-h4-208', 'h4', 'si', 'Sokha Courtyard Suite', 'Suite', 126, 4, '🏛️', ARRAY['Courtyard view', 'Living room', 'Bathtub']::text[], 1, '208', 'https://picsum.photos/seed/khmerstay-r-h4-208/1200/800'),
-  ('r-h4-209', 'h4', 'si', 'Sokha Premier Family', 'Family', 132, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Pool']::text[], 1, '209', 'https://picsum.photos/seed/khmerstay-r-h4-209/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h3-301', 'h3', 'si', 'Angkor Garden Superior', 'Double', 92, 2, '🛌', ARRAY['Garden view', 'Queen bed', 'Breakfast']::text[], 2, '301', 'https://picsum.photos/seed/khmerstay-r-h3-301/1200/800'),
-  ('r-h3-302', 'h3', 'si', 'Angkor Temple View', 'Deluxe', 148, 3, '🏺', ARRAY['Temple view', 'King bed', 'Airport pickup']::text[], 1, '302', 'https://picsum.photos/seed/khmerstay-r-h3-302/1200/800'),
-  ('r-h3-303', 'h3', 'si', 'Angkor Palace Suite', 'Suite', 218, 4, '👑', ARRAY['Living room', 'King bed', 'Pool']::text[], 1, '303', 'https://picsum.photos/seed/khmerstay-r-h3-303/1200/800'),
-  ('r-h3-304', 'h3', 'si', 'Angkor Garden Family', 'Family', 198, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '304', 'https://picsum.photos/seed/khmerstay-r-h3-304/1200/800'),
-  ('r-h3-305', 'h3', 'si', 'Angkor Poolside Deluxe', 'Deluxe', 152, 3, '🌴', ARRAY['Pool view', 'King bed', 'Wi-Fi']::text[], 1, '305', 'https://picsum.photos/seed/khmerstay-r-h3-305/1200/800'),
-  ('r-h3-306', 'h3', 'si', 'Angkor Classic Twin', 'Single', 88, 2, '🛏️', ARRAY['Twin beds', 'Garden view', 'Breakfast']::text[], 2, '306', 'https://picsum.photos/seed/khmerstay-r-h3-306/1200/800'),
-  ('r-h3-307', 'h3', 'si', 'Angkor Royal Suite', 'Suite', 238, 4, '🏛️', ARRAY['Living room', 'Bathtub', 'Private balcony']::text[], 1, '307', 'https://picsum.photos/seed/khmerstay-r-h3-307/1200/800'),
-  ('r-h3-308', 'h3', 'si', 'Angkor Lotus Room', 'Double', 98, 2, '🪷', ARRAY['Courtyard view', 'Queen bed', 'Wi-Fi']::text[], 2, '308', 'https://picsum.photos/seed/khmerstay-r-h3-308/1200/800'),
-  ('r-h3-309', 'h3', 'si', 'Angkor Grand Deluxe', 'Deluxe', 168, 3, '✨', ARRAY['King bed', 'Jacuzzi', 'Breakfast']::text[], 1, '309', 'https://picsum.photos/seed/khmerstay-r-h3-309/1200/800'),
-  ('r-h3-310', 'h3', 'si', 'Angkor Family Garden', 'Family', 205, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Pool']::text[], 1, '310', 'https://picsum.photos/seed/khmerstay-r-h3-310/1200/800'),
-  ('r-h3-311', 'h3', 'si', 'Angkor Presidential Suite', 'Suite', 280, 5, '💎', ARRAY['Separate living room', 'Dining area', 'Panoramic garden view']::text[], 1, '311', 'https://picsum.photos/seed/khmerstay-r-h3-311/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h8-401', 'h8', 'ba', 'Heritage Classic Room', 'Single', 50, 1, '🎭', ARRAY['Free Wi-Fi', 'Breakfast', 'Old town view']::text[], 1, '401', 'https://picsum.photos/seed/khmerstay-r-h8-401/1200/800'),
-  ('r-h8-402', 'h8', 'ba', 'Heritage Garden Double', 'Double', 62, 2, '🌿', ARRAY['Garden view', 'Queen bed', 'Wi-Fi']::text[], 2, '402', 'https://picsum.photos/seed/khmerstay-r-h8-402/1200/800'),
-  ('r-h8-403', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 94, 3, '🖼️', ARRAY['Garden', 'King bed', 'Coffee kit']::text[], 1, '403', 'https://picsum.photos/seed/khmerstay-r-h8-403/1200/800'),
-  ('r-h8-404', 'h8', 'ba', 'Colonial Heritage Suite', 'Suite', 142, 4, '🏛️', ARRAY['Living room', 'Balcony', 'King bed']::text[], 1, '404', 'https://picsum.photos/seed/khmerstay-r-h8-404/1200/800'),
-  ('r-h8-405', 'h8', 'ba', 'Battambang Family Room', 'Family', 118, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '405', 'https://picsum.photos/seed/khmerstay-r-h8-405/1200/800'),
-  ('r-h8-406', 'h8', 'ba', 'Heritage Courtyard Room', 'Double', 68, 2, '🏡', ARRAY['Courtyard view', 'Queen bed', 'Wi-Fi']::text[], 2, '406', 'https://picsum.photos/seed/khmerstay-r-h8-406/1200/800'),
-  ('r-h8-407', 'h8', 'ba', 'Battambang Executive Deluxe', 'Deluxe', 102, 3, '✨', ARRAY['Workspace', 'King bed', 'Breakfast']::text[], 1, '407', 'https://picsum.photos/seed/khmerstay-r-h8-407/1200/800'),
-  ('r-h8-408', 'h8', 'ba', 'Royal Heritage Suite', 'Suite', 158, 4, '👑', ARRAY['Private balcony', 'Living room', 'Bathtub']::text[], 1, '408', 'https://picsum.photos/seed/khmerstay-r-h8-408/1200/800')
+  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s')
 ON CONFLICT (id) DO NOTHING;
 
 -- Each added province has individually numbered rooms with a unique photo URL.
