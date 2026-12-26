@@ -360,6 +360,42 @@ const EXTRA_AURORA_ROOMS = [
   { id: 'r-h1-105', hotelId: 'h1', provinceId: 'pp', name: 'Garden View Deluxe', type: 'Deluxe', price: 140, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '105' },
   { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' }
 ];
+const EXTRA_ROOM_COUNTS = {
+  h1: 12, h2: 9, h3: 15, h4: 9, h8: 13,
+  h9: 9, h10: 11, h11: 10, h12: 9, h13: 10, h14: 15, h15: 9,
+  h16: 15, h17: 12, h18: 12, h19: 9, h20: 9, h21: 9, h22: 12,
+  h23: 13, h5: 11, h6: 16, h24: 9, h25: 9, h7: 9, h26: 9, h27: 11
+};
+const EXTRA_REQUESTED_ROOMS = Object.entries(EXTRA_ROOM_COUNTS).flatMap(([hotelId, count]) => {
+  const hotel = DEFAULT_HOTELS.find(item => item.id === hotelId);
+  if (!hotel) return [];
+  const templates = [
+    ['Deluxe Room', 'Deluxe', 3, '✨', ['King bed', 'Breakfast', 'Wi-Fi'], 1],
+    ['Double Room', 'Double', 2, '🛌', ['Queen bed', 'Breakfast', 'Wi-Fi'], 2],
+    ['Family Room', 'Family', 5, '👨‍👩‍👧‍👦', ['2 bedrooms', 'Living room', 'Breakfast'], 1],
+    ['Suite', 'Suite', 4, '👑', ['Living room', 'King bed', 'Private balcony'], 1],
+    ['Single Room', 'Single', 1, '🛏️', ['Desk', 'Wi-Fi', 'Breakfast'], 1]
+  ];
+  return Array.from({ length: count }, (_, index) => {
+    const number = 501 + index;
+    const [suffix, type, capacity, icon, amenities, totalUnits] = templates[index % templates.length];
+    const id = `r-${hotelId}-${number}`;
+    return {
+      id,
+      hotelId,
+      provinceId: hotel.provinceId,
+      name: `${hotel.name} ${suffix}`,
+      type,
+      price: hotel.priceFrom + 35 + index * 8,
+      capacity,
+      icon,
+      amenities,
+      totalUnits,
+      roomNumber: String(number),
+      imageUrl: uniqueRoomImageUrl(id)
+    };
+  });
+});
 const DEFAULT_ROOMS = addRoomPresentation([
   ['r1', 'h1', 'pp', 'Riverside Single', 'Single', 58, 1, '🛏️', ['Free Wi-Fi', 'Breakfast', 'City view'], 1],
   ['r2', 'h1', 'pp', 'Riverside Double', 'Double', 82, 2, '🛌', ['Free Wi-Fi', 'Breakfast', 'Queen bed'], 2],
@@ -385,7 +421,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
   ['r22', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 88, 3, '🖼️', ['Garden', 'King bed', 'Coffee kit'], 1],
   ['r23', 'h8', 'ba', 'Battambang Suite', 'Suite', 135, 4, '🏛️', ['Living room', 'Balcony', 'Airport pickup'], 1],
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
-].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS));
+].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
 const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const HERO_SLIDES = [

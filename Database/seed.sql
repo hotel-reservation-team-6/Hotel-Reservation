@@ -126,6 +126,38 @@ CROSS JOIN LATERAL (VALUES
 WHERE h.id IN ('h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','h26','h27')
 ON CONFLICT (id) DO NOTHING;
 
+-- Exact additional room requests for every listed hotel.
+INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url)
+SELECT 'r-' || room_request.hotel_id || '-' || (500 + slot.slot),
+       room_request.hotel_id, h.province_id,
+       h.name || ' ' || template.template_name,
+       template.template_type,
+       h.price_from + 35 + (slot.slot - 1) * 8,
+       template.template_capacity,
+       template.template_icon,
+       template.template_amenities,
+       template.template_units,
+       (500 + slot.slot)::text,
+       'https://picsum.photos/seed/khmerstay-r-' || room_request.hotel_id || '-' || (500 + slot.slot) || '/1200/800'
+FROM (
+  VALUES
+    ('h1',12),('h2',9),('h3',15),('h4',9),('h8',13),
+    ('h9',9),('h10',11),('h11',10),('h12',9),('h13',10),('h14',15),('h15',9),
+    ('h16',15),('h17',12),('h18',12),('h19',9),('h20',9),('h21',9),('h22',12),
+    ('h23',13),('h5',11),('h6',16),('h24',9),('h25',9),('h7',9),('h26',9),('h27',11)
+) AS room_request(hotel_id, room_count)
+JOIN hotels h ON h.id = room_request.hotel_id
+CROSS JOIN LATERAL generate_series(1, room_request.room_count) AS slot(slot)
+JOIN LATERAL (VALUES
+  (1, 'Deluxe Room', 'Deluxe', 3, '✨', ARRAY['King bed', 'Breakfast', 'Wi-Fi']::text[], 1),
+  (2, 'Double Room', 'Double', 2, '🛌', ARRAY['Queen bed', 'Breakfast', 'Wi-Fi']::text[], 2),
+  (3, 'Family Room', 'Family', 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1),
+  (4, 'Suite', 'Suite', 4, '👑', ARRAY['Living room', 'King bed', 'Private balcony']::text[], 1),
+  (5, 'Single Room', 'Single', 1, '🛏️', ARRAY['Desk', 'Wi-Fi', 'Breakfast']::text[], 1)
+) AS template(template_slot, template_name, template_type, template_capacity, template_icon, template_amenities, template_units)
+ON template.template_slot = ((slot.slot - 1) % 5) + 1
+ON CONFLICT (id) DO NOTHING;
+
 WITH numbered_rooms AS (
   SELECT id, 100 + row_number() OVER (PARTITION BY hotel_id ORDER BY id) AS room_number
   FROM rooms
