@@ -390,12 +390,13 @@ const ROOM_IMAGE_OVERRIDES = {
 function addRoomPresentation(rooms) {
   const hotelCounts = {};
   return rooms.map(room => {
-    hotelCounts[room.hotelId] = (hotelCounts[room.hotelId] || 0) + 1;
+    const roomIndex = hotelCounts[room.hotelId] || 0;
+    hotelCounts[room.hotelId] = roomIndex + 1;
     const defaultImageUrl = uniqueRoomImageUrl(room.id, room.price);
     const overrideImageUrl = ROOM_IMAGE_OVERRIDES[room.id];
     return {
       ...room,
-      roomNumber: room.roomNumber || String(100 + hotelCounts[room.hotelId]),
+      roomNumber: String(roomIndex < 9 ? 101 + roomIndex : 200 + roomIndex - 9),
       imageUrl: !room.imageUrl || room.imageUrl.includes('picsum') || (overrideImageUrl && room.imageUrl !== overrideImageUrl)
         ? overrideImageUrl || defaultImageUrl
         : room.imageUrl
@@ -613,7 +614,7 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
+function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function saveFavorites() { try { localStorage.setItem(KEYS.favorites, JSON.stringify(state.favorites)) } catch (e) { toast(t('toast.storage'), 'error') } }
