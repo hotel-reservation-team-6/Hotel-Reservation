@@ -3,6 +3,8 @@
 
 BEGIN;
 
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
+
 -- Provinces
 INSERT INTO provinces (id, name_kh, name_en, region, description, emoji) VALUES
   ('pp', 'ភ្នំពេញ', 'Phnom Penh', 'Central', 'The capital blends culture, history and riverside life', '🏙️'),
@@ -67,6 +69,38 @@ INSERT INTO hotels (id, province_id, name, description, star_rating, price_from,
   ('h27', 'pu', 'Pursat Cardamom Retreat', 'A nature-focused stay near the Cardamom foothills.', 3, 47, '🌲', 'National Road 5, Pursat', '+855 52 000 027', 'approved')
 ON CONFLICT (id) DO NOTHING;
 
+UPDATE hotels
+SET image_url = CASE id
+  WHEN 'h1' THEN 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h2' THEN 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h3' THEN 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h4' THEN 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h5' THEN 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h6' THEN 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h7' THEN 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h8' THEN 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h9' THEN 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h10' THEN 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h11' THEN 'https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h12' THEN 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h13' THEN 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h14' THEN 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h15' THEN 'https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h16' THEN 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h17' THEN 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h18' THEN 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h19' THEN 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h20' THEN 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h21' THEN 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h22' THEN 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h23' THEN 'https://images.unsplash.com/photo-1501117716987-c8c394bb29df?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h24' THEN 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h25' THEN './images/koh-kong-rainforest-bay-resort.png'
+  WHEN 'h26' THEN 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h27' THEN './images/pursat-riverside-deluxe-room.jpg'
+END
+WHERE id IN ('h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','h26','h27');
+
 -- Rooms
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units) VALUES
   ('r1', 'h1', 'pp', 'Riverside Single', 'Single', 58, 1, '🛏️', ARRAY['Free Wi-Fi', 'Breakfast', 'City view']::text[], 1),
@@ -96,65 +130,9 @@ INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon,
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h1-104', 'h1', 'pp', 'Riverside Suite', 'Suite', 155, 4, '👑', ARRAY['Living room', 'River view', 'Wi-Fi']::text[], 1, '104', 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg'),
-  ('r-h1-105', 'h1', 'pp', 'Garden View Deluxe', 'Deluxe', 140, 3, '🌿', ARRAY['Garden view', 'King bed', 'Wi-Fi']::text[], 1, '105', 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg'),
-  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s'),
-  ('r-h1-107', 'h1', 'pp', 'Premier Double Room', 'Double', 96, 2, '🛌', ARRAY['City view', 'Queen bed', 'Wi-Fi']::text[], 2, '107', 'https://picsum.photos/seed/khmerstay-r-h1-107/1200/800'),
-  ('r-h1-108', 'h1', 'pp', 'Executive Deluxe', 'Deluxe', 150, 3, '✨', ARRAY['Workspace', 'King bed', 'Breakfast']::text[], 1, '108', 'https://picsum.photos/seed/khmerstay-r-h1-108/1200/800'),
-  ('r-h1-109', 'h1', 'pp', 'Panorama Suite', 'Suite', 195, 4, '🏙️', ARRAY['Panoramic view', 'Living room', 'Jacuzzi']::text[], 1, '109', 'https://picsum.photos/seed/khmerstay-r-h1-109/1200/800'),
-  ('r-h1-110', 'h1', 'pp', 'Aurora Family Room', 'Family', 175, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '110', 'https://picsum.photos/seed/khmerstay-r-h1-110/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h2-101', 'h2', 'pp', 'Royal Standard Room', 'Single', 78, 1, '🛏️', ARRAY['Free Wi-Fi', 'Breakfast', 'City view']::text[], 1, '101', 'https://picsum.photos/seed/khmerstay-r-h2-101/1200/800'),
-  ('r-h2-102', 'h2', 'pp', 'Royal Double Room', 'Double', 88, 2, '🛌', ARRAY['Free Wi-Fi', 'Queen bed', 'Desk']::text[], 2, '102', 'https://picsum.photos/seed/khmerstay-r-h2-102/1200/800'),
-  ('r-h2-103', 'h2', 'pp', 'Royal Deluxe King', 'Deluxe', 132, 3, '✨', ARRAY['King bed', 'Breakfast', 'City view']::text[], 1, '103', 'https://picsum.photos/seed/khmerstay-r-h2-103/1200/800'),
-  ('r-h2-104', 'h2', 'pp', 'Royal Executive Suite', 'Suite', 198, 4, '👑', ARRAY['Living room', 'King bed', 'Lounge']::text[], 1, '104', 'https://picsum.photos/seed/khmerstay-r-h2-104/1200/800'),
-  ('r-h2-105', 'h2', 'pp', 'Royal Garden Room', 'Double', 92, 2, '🌿', ARRAY['Garden view', 'Wi-Fi', 'Breakfast']::text[], 2, '105', 'https://picsum.photos/seed/khmerstay-r-h2-105/1200/800'),
-  ('r-h2-106', 'h2', 'pp', 'Royal Family Suite', 'Family', 158, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '106', 'https://picsum.photos/seed/khmerstay-r-h2-106/1200/800'),
-  ('r-h2-107', 'h2', 'pp', 'Royal City View Deluxe', 'Deluxe', 138, 3, '🏙️', ARRAY['City view', 'King bed', 'Coffee kit']::text[], 1, '107', 'https://picsum.photos/seed/khmerstay-r-h2-107/1200/800'),
-  ('r-h2-108', 'h2', 'pp', 'Royal Premier Room', 'Double', 105, 2, '🛌', ARRAY['Balcony', 'Queen bed', 'Wi-Fi']::text[], 2, '108', 'https://picsum.photos/seed/khmerstay-r-h2-108/1200/800'),
-  ('r-h2-109', 'h2', 'pp', 'Royal Panorama Suite', 'Suite', 215, 4, '🌆', ARRAY['Panoramic view', 'Living room', 'Bathtub']::text[], 1, '109', 'https://picsum.photos/seed/khmerstay-r-h2-109/1200/800'),
-  ('r-h2-110', 'h2', 'pp', 'Royal Twin Room', 'Single', 84, 2, '🛏️', ARRAY['Two beds', 'Wi-Fi', 'Breakfast']::text[], 2, '110', 'https://picsum.photos/seed/khmerstay-r-h2-110/1200/800'),
-  ('r-h2-111', 'h2', 'pp', 'Royal Grand Deluxe', 'Deluxe', 148, 3, '💎', ARRAY['King bed', 'Jacuzzi', 'Breakfast']::text[], 1, '111', 'https://picsum.photos/seed/khmerstay-r-h2-111/1200/800'),
-  ('r-h2-112', 'h2', 'pp', 'Royal Presidential Suite', 'Suite', 260, 5, '🏛️', ARRAY['Separate living room', 'Dining area', 'Private balcony']::text[], 1, '112', 'https://picsum.photos/seed/khmerstay-r-h2-112/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h4-201', 'h4', 'si', 'Sokha Classic Single', 'Single', 52, 1, '🛏️', ARRAY['Free Wi-Fi', 'Breakfast', 'Garden view']::text[], 1, '201', 'https://picsum.photos/seed/khmerstay-r-h4-201/1200/800'),
-  ('r-h4-202', 'h4', 'si', 'Sokha Classic Double', 'Double', 64, 2, '🛌', ARRAY['Wi-Fi', 'Breakfast', 'Queen bed']::text[], 2, '202', 'https://picsum.photos/seed/khmerstay-r-h4-202/1200/800'),
-  ('r-h4-203', 'h4', 'si', 'Sokha Garden Deluxe', 'Deluxe', 86, 3, '🌿', ARRAY['Garden view', 'King bed', 'Pool']::text[], 1, '203', 'https://picsum.photos/seed/khmerstay-r-h4-203/1200/800'),
-  ('r-h4-204', 'h4', 'si', 'Sokha Executive Suite', 'Suite', 118, 4, '👑', ARRAY['Living room', 'King bed', 'Airport pickup']::text[], 1, '204', 'https://picsum.photos/seed/khmerstay-r-h4-204/1200/800'),
-  ('r-h4-205', 'h4', 'si', 'Sokha Family Room', 'Family', 108, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '205', 'https://picsum.photos/seed/khmerstay-r-h4-205/1200/800'),
-  ('r-h4-206', 'h4', 'si', 'Sokha Poolside Room', 'Double', 72, 2, '🏊', ARRAY['Pool view', 'Wi-Fi', 'Breakfast']::text[], 2, '206', 'https://picsum.photos/seed/khmerstay-r-h4-206/1200/800'),
-  ('r-h4-207', 'h4', 'si', 'Sokha Superior Deluxe', 'Deluxe', 94, 3, '✨', ARRAY['Balcony', 'King bed', 'Airport pickup']::text[], 1, '207', 'https://picsum.photos/seed/khmerstay-r-h4-207/1200/800'),
-  ('r-h4-208', 'h4', 'si', 'Sokha Courtyard Suite', 'Suite', 126, 4, '🏛️', ARRAY['Courtyard view', 'Living room', 'Bathtub']::text[], 1, '208', 'https://picsum.photos/seed/khmerstay-r-h4-208/1200/800'),
-  ('r-h4-209', 'h4', 'si', 'Sokha Premier Family', 'Family', 132, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Pool']::text[], 1, '209', 'https://picsum.photos/seed/khmerstay-r-h4-209/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h3-301', 'h3', 'si', 'Angkor Garden Superior', 'Double', 92, 2, '🛌', ARRAY['Garden view', 'Queen bed', 'Breakfast']::text[], 2, '301', 'https://picsum.photos/seed/khmerstay-r-h3-301/1200/800'),
-  ('r-h3-302', 'h3', 'si', 'Angkor Temple View', 'Deluxe', 148, 3, '🏺', ARRAY['Temple view', 'King bed', 'Airport pickup']::text[], 1, '302', 'https://picsum.photos/seed/khmerstay-r-h3-302/1200/800'),
-  ('r-h3-303', 'h3', 'si', 'Angkor Palace Suite', 'Suite', 218, 4, '👑', ARRAY['Living room', 'King bed', 'Pool']::text[], 1, '303', 'https://picsum.photos/seed/khmerstay-r-h3-303/1200/800'),
-  ('r-h3-304', 'h3', 'si', 'Angkor Garden Family', 'Family', 198, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '304', 'https://picsum.photos/seed/khmerstay-r-h3-304/1200/800'),
-  ('r-h3-305', 'h3', 'si', 'Angkor Poolside Deluxe', 'Deluxe', 152, 3, '🌴', ARRAY['Pool view', 'King bed', 'Wi-Fi']::text[], 1, '305', 'https://picsum.photos/seed/khmerstay-r-h3-305/1200/800'),
-  ('r-h3-306', 'h3', 'si', 'Angkor Classic Twin', 'Single', 88, 2, '🛏️', ARRAY['Twin beds', 'Garden view', 'Breakfast']::text[], 2, '306', 'https://picsum.photos/seed/khmerstay-r-h3-306/1200/800'),
-  ('r-h3-307', 'h3', 'si', 'Angkor Royal Suite', 'Suite', 238, 4, '🏛️', ARRAY['Living room', 'Bathtub', 'Private balcony']::text[], 1, '307', 'https://picsum.photos/seed/khmerstay-r-h3-307/1200/800'),
-  ('r-h3-308', 'h3', 'si', 'Angkor Lotus Room', 'Double', 98, 2, '🪷', ARRAY['Courtyard view', 'Queen bed', 'Wi-Fi']::text[], 2, '308', 'https://picsum.photos/seed/khmerstay-r-h3-308/1200/800'),
-  ('r-h3-309', 'h3', 'si', 'Angkor Grand Deluxe', 'Deluxe', 168, 3, '✨', ARRAY['King bed', 'Jacuzzi', 'Breakfast']::text[], 1, '309', 'https://picsum.photos/seed/khmerstay-r-h3-309/1200/800'),
-  ('r-h3-310', 'h3', 'si', 'Angkor Family Garden', 'Family', 205, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Pool']::text[], 1, '310', 'https://picsum.photos/seed/khmerstay-r-h3-310/1200/800'),
-  ('r-h3-311', 'h3', 'si', 'Angkor Presidential Suite', 'Suite', 280, 5, '💎', ARRAY['Separate living room', 'Dining area', 'Panoramic garden view']::text[], 1, '311', 'https://picsum.photos/seed/khmerstay-r-h3-311/1200/800')
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h8-401', 'h8', 'ba', 'Heritage Classic Room', 'Single', 50, 1, '🎭', ARRAY['Free Wi-Fi', 'Breakfast', 'Old town view']::text[], 1, '401', 'https://picsum.photos/seed/khmerstay-r-h8-401/1200/800'),
-  ('r-h8-402', 'h8', 'ba', 'Heritage Garden Double', 'Double', 62, 2, '🌿', ARRAY['Garden view', 'Queen bed', 'Wi-Fi']::text[], 2, '402', 'https://picsum.photos/seed/khmerstay-r-h8-402/1200/800'),
-  ('r-h8-403', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 94, 3, '🖼️', ARRAY['Garden', 'King bed', 'Coffee kit']::text[], 1, '403', 'https://picsum.photos/seed/khmerstay-r-h8-403/1200/800'),
-  ('r-h8-404', 'h8', 'ba', 'Colonial Heritage Suite', 'Suite', 142, 4, '🏛️', ARRAY['Living room', 'Balcony', 'King bed']::text[], 1, '404', 'https://picsum.photos/seed/khmerstay-r-h8-404/1200/800'),
-  ('r-h8-405', 'h8', 'ba', 'Battambang Family Room', 'Family', 118, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Kids area', 'Breakfast']::text[], 1, '405', 'https://picsum.photos/seed/khmerstay-r-h8-405/1200/800'),
-  ('r-h8-406', 'h8', 'ba', 'Heritage Courtyard Room', 'Double', 68, 2, '🏡', ARRAY['Courtyard view', 'Queen bed', 'Wi-Fi']::text[], 2, '406', 'https://picsum.photos/seed/khmerstay-r-h8-406/1200/800'),
-  ('r-h8-407', 'h8', 'ba', 'Battambang Executive Deluxe', 'Deluxe', 102, 3, '✨', ARRAY['Workspace', 'King bed', 'Breakfast']::text[], 1, '407', 'https://picsum.photos/seed/khmerstay-r-h8-407/1200/800'),
-  ('r-h8-408', 'h8', 'ba', 'Royal Heritage Suite', 'Suite', 158, 4, '👑', ARRAY['Private balcony', 'Living room', 'Bathtub']::text[], 1, '408', 'https://picsum.photos/seed/khmerstay-r-h8-408/1200/800')
+  ('r-h1-104', 'h1', 'pp', 'Riverside Suite', 'Suite', 155, 4, '👑', ARRAY['Living room', 'River view', 'Wi-Fi']::text[], 1, '104', ''),
+  ('r-h1-105', 'h1', 'pp', 'Garden View Deluxe', 'Deluxe', 140, 3, '🌿', ARRAY['Garden view', 'King bed', 'Wi-Fi']::text[], 1, '105', ''),
+  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', '')
 ON CONFLICT (id) DO NOTHING;
 
 -- Each added province has individually numbered rooms with a unique photo URL.
@@ -162,7 +140,7 @@ INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon,
 SELECT 'r-' || h.id || '-' || unit.room_number,
        h.id, h.province_id, p.name_en || ' ' || unit.room_type || ' Room', unit.room_type,
        h.price_from + unit.price_delta, unit.capacity, unit.icon, unit.amenities, 1, unit.room_number,
-       'https://picsum.photos/seed/khmerstay-' || h.id || '-' || unit.room_number || '/1200/800'
+       ''
 FROM hotels h
 JOIN provinces p ON p.id = h.province_id
 CROSS JOIN LATERAL (VALUES
@@ -172,25 +150,90 @@ CROSS JOIN LATERAL (VALUES
 WHERE h.id IN ('h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','h26','h27')
 ON CONFLICT (id) DO NOTHING;
 
+-- Exact additional room requests for every listed hotel.
+INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url)
+SELECT 'r-' || room_request.hotel_id || '-' || (500 + slot.slot),
+       room_request.hotel_id, h.province_id,
+       h.name || ' ' || template.template_name,
+       template.template_type,
+       h.price_from + 35 + (slot.slot - 1) * 8,
+       template.template_capacity,
+       template.template_icon,
+       template.template_amenities,
+       template.template_units,
+       (500 + slot.slot)::text,
+       ''
+FROM (
+  VALUES
+    ('h1',12),('h2',9),('h3',15),('h4',9),('h8',13),
+    ('h9',9),('h10',11),('h11',10),('h12',9),('h13',10),('h14',15),('h15',9),
+    ('h16',15),('h17',12),('h18',12),('h19',9),('h20',9),('h21',9),('h22',12),
+    ('h23',13),('h5',11),('h6',16),('h24',9),('h25',9),('h7',9),('h26',9),('h27',11)
+) AS room_request(hotel_id, room_count)
+JOIN hotels h ON h.id = room_request.hotel_id
+CROSS JOIN LATERAL generate_series(1, room_request.room_count) AS slot(slot)
+JOIN LATERAL (VALUES
+  (1, 'Deluxe Room', 'Deluxe', 3, '✨', ARRAY['King bed', 'Breakfast', 'Wi-Fi']::text[], 1),
+  (2, 'Double Room', 'Double', 2, '🛌', ARRAY['Queen bed', 'Breakfast', 'Wi-Fi']::text[], 2),
+  (3, 'Family Room', 'Family', 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1),
+  (4, 'Suite', 'Suite', 4, '👑', ARRAY['Living room', 'King bed', 'Private balcony']::text[], 1),
+  (5, 'Single Room', 'Single', 1, '🛏️', ARRAY['Desk', 'Wi-Fi', 'Breakfast']::text[], 1)
+) AS template(template_slot, template_name, template_type, template_capacity, template_icon, template_amenities, template_units)
+ON template.template_slot = ((slot.slot - 1) % 5) + 1
+ON CONFLICT (id) DO NOTHING;
+
 WITH numbered_rooms AS (
   SELECT id, 100 + row_number() OVER (PARTITION BY hotel_id ORDER BY id) AS room_number
   FROM rooms
   WHERE room_number = ''
 )
 UPDATE rooms r
-SET room_number = numbered_rooms.room_number::text,
-    image_url = 'https://picsum.photos/seed/khmerstay-' || r.id || '/1200/800'
+SET room_number = numbered_rooms.room_number::text
 FROM numbered_rooms
 WHERE r.id = numbered_rooms.id;
 
 UPDATE rooms
+SET image_url = CASE
+  WHEN price < 65 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  WHEN price < 100 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  WHEN price < 140 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  ELSE (ARRAY[
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+END;
+
+UPDATE rooms
 SET image_url = CASE id
-  WHEN 'r1' THEN 'https://riversidesalisbury.co.uk/wp-content/uploads/2024/01/riverside-hotel-salisbury-contemporary-manor-house-accommodation-bar-restaurant-garden-river-salisbury-cathedral-weddings-single-room.jpg'
-  WHEN 'r2' THEN 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/949316827.jpg?k=800211512ae89bf8a99570ce386a98d5bf176523e546cb5a710bdbc17967c728&o='
-  WHEN 'r3' THEN 'https://royalgdeluxe.al/wp-content/uploads/RGD-Slider_1.jpg'
-  WHEN 'r-h1-106' THEN 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
+  WHEN 'r-h27-101' THEN './images/pursat-riverside-double-room.jpeg'
+  WHEN 'r-h27-102' THEN './images/pursat-riverside-deluxe-room.jpg'
 END
-WHERE id IN ('r1', 'r2', 'r3', 'r-h1-106');
+WHERE id IN ('r-h27-101', 'r-h27-102');
 
 UPDATE bookings b
 SET room_number = r.room_number

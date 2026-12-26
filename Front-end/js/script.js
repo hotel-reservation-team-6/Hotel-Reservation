@@ -265,17 +265,33 @@ const DEFAULT_HOTELS = [
 ].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status })).concat(EXTRA_PROVINCE_HOTELS);
 
 const HOTEL_PHOTOS = {
-  h1: { cover: 'https://images.trvl-media.com/lodging/92000000/91650000/91644800/91644724/185b779e.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', room: '' },
-  h2: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/e9/9e/4a/royal-crown-hotel-spa.jpg?w=900&h=500&s=1', room: '' },
-  h3: { cover: 'https://www.angkorpalaceresort.com/uploads/images/Gallery/swimming_img/av-05.jpg', room: '' },
-  h4: { cover: 'https://blogger.googleusercontent.com/img/a/AVvXsEh3cvrkMPZ-3A2q6ClpBIYzFcOiim_hjqOptKMGXnyFdkaFigkOOg-Z5k4oiLMCiL6nV4CNVcm2I-j6pjGlbLl-eyBsrRx2DhuJ2EvcoB2F21YZ7s-ALJUNm8gBNbLPVHiw3kr7exgtdd5XoRMMRuCfoc_gDgGCYbcMA_xv77LI_1kNVjVEg5aA-Mt0yQ', room: '' },
-  h5: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/82378251.jpg?k=ef2f9564d3a455104e4720f68fd2c6f5895b0b66dd3e193b47c8e6bd715d920a&o=', room: '' },
-  h6: { cover: 'photo-1500375592092-40eb2168fd21', room: '' },
-  h7: { cover: 'photo-1499793983690-e29da59ef1c2', room: '' },
-  h8: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDUBFJrAOUywaSflg6pm8CeDf8diRAB9DBaIzWF4dGiootLSWOBpJBOtuz&s=10', room: '' },
-  h25: { cover: 'images/koh-kong-rainforest-bay-resort.png', room: '' },
-  h26: { cover: 'https://pix8.agoda.net/hotelImages/99846573/0/ff13a5c481c5431d9ae8f1bdc6427d48.png?s=1024x768', room: '' },
-  h27: { cover: 'https://pix8.agoda.net/hotelImages/567263/0/6c7addcf814e4b872d15c32ad99d1a4b.jpeg?ce=3&s=1024x768', room: '' }
+  h1: { cover: './assets/images/hotels/h1.jpg', room: '' },
+  h2: { cover: './assets/images/hotels/h2.jpg', room: '' },
+  h3: { cover: './assets/images/hotels/h3.jpg', room: '' },
+  h4: { cover: './assets/images/hotels/h4.jpg', room: '' },
+  h5: { cover: './assets/images/hotels/h5.jpg', room: '' },
+  h6: { cover: './assets/images/hotels/h6.jpg', room: '' },
+  h7: { cover: './assets/images/hotels/h7.jpg', room: '' },
+  h8: { cover: './assets/images/hotels/h8.jpg', room: '' },
+  h9: { cover: './assets/images/hotels/h9.jpg', room: '' },
+  h10: { cover: './assets/images/hotels/h10.jpg', room: '' },
+  h11: { cover: './assets/images/hotels/h11.jpg', room: '' },
+  h12: { cover: './assets/images/hotels/h12.jpg', room: '' },
+  h13: { cover: './assets/images/hotels/h13.jpg', room: '' },
+  h14: { cover: './assets/images/hotels/h14.jpg', room: '' },
+  h15: { cover: './assets/images/hotels/h15.jpg', room: '' },
+  h16: { cover: './assets/images/hotels/h16.jpg', room: '' },
+  h17: { cover: './assets/images/hotels/h17.jpg', room: '' },
+  h18: { cover: './assets/images/hotels/h18.jpg', room: '' },
+  h19: { cover: './assets/images/hotels/h19.jpg', room: '' },
+  h20: { cover: './assets/images/hotels/h20.jpg', room: '' },
+  h21: { cover: './assets/images/hotels/h21.jpg', room: '' },
+  h22: { cover: './assets/images/hotels/h22.jpg', room: '' },
+  h23: { cover: './assets/images/hotels/h23.jpg', room: '' },
+  h24: { cover: './assets/images/hotels/h24.jpg', room: '' },
+  h25: { cover: './assets/images/hotels/h25.jpg', room: '' },
+  h26: { cover: './assets/images/hotels/h26.jpg', room: '' },
+  h27: { cover: './assets/images/hotels/h27.jpg', room: '' }
 };
 const ROOM_PHOTOS = {
   standard: 'photo-1611892440504-42a792e24d32',
@@ -318,29 +334,70 @@ const DEFAULT_REVIEWS = [
   ['h8', 'Rithy B.', 'Charming heritage details and a great location.', 5, [5, 5, 5, 5]], ['h8', 'Mira D.', 'Clean, comfortable, and good value.', 4, [5, 4, 4, 5]]
 ].map(([hotelId, name, text, rating, breakdown], index) => ({ id: `seed-${hotelId}-${index}`, hotelId, name, text, rating, breakdown, createdAt: '2026-01-01T00:00:00.000Z' }));
 
-function uniqueRoomImageUrl(roomId) {
-  return `https://picsum.photos/seed/khmerstay-${encodeURIComponent(roomId)}/1200/800`;
+const ROOM_IMAGE_POOLS = {
+  budget: [
+    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=85'
+  ],
+  mid: [
+    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ],
+  upper: [
+    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85'
+  ],
+  luxury: [
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ]
+};
+function uniqueRoomImageUrl(roomId, price) {
+  const tier = price < 65 ? 'budget'
+    : price < 100 ? 'mid'
+      : price < 140 ? 'upper'
+        : 'luxury';
+  const trailingNumber = Number(String(roomId).match(/(\d+)$/)?.[1] || 0);
+  const pool = ROOM_IMAGE_POOLS[tier];
+  return pool[trailingNumber % pool.length];
 }
 const ROOM_IMAGE_OVERRIDES = {
-  r1: 'https://riversidesalisbury.co.uk/wp-content/uploads/2024/01/riverside-hotel-salisbury-contemporary-manor-house-accommodation-bar-restaurant-garden-river-salisbury-cathedral-weddings-single-room.jpg',
-  r2: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/949316827.jpg?k=800211512ae89bf8a99570ce386a98d5bf176523e546cb5a710bdbc17967c728&o=',
-  r3: 'https://royalgdeluxe.al/wp-content/uploads/RGD-Slider_1.jpg',
-  'r-h1-104': 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg',
-  'r-h1-105': 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg',
-  'r-h1-106': 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
-  
+  r1: uniqueRoomImageUrl('r1', 58),
+  r2: uniqueRoomImageUrl('r2', 82),
+  r3: uniqueRoomImageUrl('r3', 125),
+  'r-h1-104': uniqueRoomImageUrl('r-h1-104', 155),
+  'r-h1-105': uniqueRoomImageUrl('r-h1-105', 140),
+  'r-h1-106': uniqueRoomImageUrl('r-h1-106', 220),
+  'r-h27-101': './images/pursat-riverside-double-room.jpeg',
+  'r-h27-102': './images/pursat-riverside-deluxe-room.jpg'
 };
-
 function addRoomPresentation(rooms) {
   const hotelCounts = {};
   return rooms.map(room => {
     hotelCounts[room.hotelId] = (hotelCounts[room.hotelId] || 0) + 1;
-    const defaultImageUrl = uniqueRoomImageUrl(room.id);
+    const defaultImageUrl = uniqueRoomImageUrl(room.id, room.price);
+    const overrideImageUrl = ROOM_IMAGE_OVERRIDES[room.id];
     return {
       ...room,
       roomNumber: room.roomNumber || String(100 + hotelCounts[room.hotelId]),
-      imageUrl: !room.imageUrl || room.imageUrl === defaultImageUrl || room.imageUrl === PREVIOUS_ROOM_IMAGE_URLS[room.id]
-        ? ROOM_IMAGE_OVERRIDES[room.id] || defaultImageUrl
+      imageUrl: !room.imageUrl || room.imageUrl.includes('picsum') || (overrideImageUrl && room.imageUrl !== overrideImageUrl)
+        ? overrideImageUrl || defaultImageUrl
         : room.imageUrl
     };
   });
@@ -348,67 +405,52 @@ function addRoomPresentation(rooms) {
 const EXTRA_PROVINCE_ROOMS = EXTRA_PROVINCE_HOTELS.flatMap(({ id: hotelId, provinceId, priceFrom }) => {
   const province = DEFAULT_PROVINCES.find(item => item.id === provinceId);
   return [
-    { id: `r-${hotelId}-101`, hotelId, provinceId, name: `${province.nameEn} Double Room`, type: 'Double', price: priceFrom, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast'], totalUnits: 1, roomNumber: '101' },
-    { id: `r-${hotelId}-102`, hotelId, provinceId, name: `${province.nameEn} Deluxe Room`, type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: '✨', amenities: ['Wi-Fi', 'Breakfast', 'Private balcony'], totalUnits: 1, roomNumber: '102' }
+    { id: `r-${hotelId}-101`, hotelId, provinceId, name: `${province.nameEn} Double Room`, type: 'Double', price: priceFrom, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast'], totalUnits: 1, roomNumber: '101', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-101'] : undefined },
+    { id: `r-${hotelId}-102`, hotelId, provinceId, name: `${province.nameEn} Deluxe Room`, type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: '✨', amenities: ['Wi-Fi', 'Breakfast', 'Private balcony'], totalUnits: 1, roomNumber: '102', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-102'] : undefined }
   ];
 });
 const EXTRA_AURORA_ROOMS = [
   { id: 'r-h1-104', hotelId: 'h1', provinceId: 'pp', name: 'Riverside Suite', type: 'Suite', price: 155, capacity: 4, icon: '👑', amenities: ['Living room', 'River view', 'Wi-Fi'], totalUnits: 1, roomNumber: '104' },
   { id: 'r-h1-105', hotelId: 'h1', provinceId: 'pp', name: 'Garden View Deluxe', type: 'Deluxe', price: 140, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '105' },
-  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' },
-  { id: 'r-h1-107', hotelId: 'h1', provinceId: 'pp', name: 'Premier Double Room', type: 'Double', price: 96, capacity: 2, icon: '🛌', amenities: ['City view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '107' },
-  { id: 'r-h1-108', hotelId: 'h1', provinceId: 'pp', name: 'Executive Deluxe', type: 'Deluxe', price: 150, capacity: 3, icon: '✨', amenities: ['Workspace', 'King bed', 'Breakfast'], totalUnits: 1, roomNumber: '108' },
-  { id: 'r-h1-109', hotelId: 'h1', provinceId: 'pp', name: 'Panorama Suite', type: 'Suite', price: 195, capacity: 4, icon: '🏙️', amenities: ['Panoramic view', 'Living room', 'Jacuzzi'], totalUnits: 1, roomNumber: '109' },
-  { id: 'r-h1-110', hotelId: 'h1', provinceId: 'pp', name: 'Aurora Family Room', type: 'Family', price: 175, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '110' }
+  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' }
 ];
-const EXTRA_ROYAL_KHMER_ROOMS = [
-  { id: 'r-h2-101', hotelId: 'h2', provinceId: 'pp', name: 'Royal Standard Room', type: 'Single', price: 78, capacity: 1, icon: '🛏️', amenities: ['Free Wi-Fi', 'Breakfast', 'City view'], totalUnits: 1, roomNumber: '101' },
-  { id: 'r-h2-102', hotelId: 'h2', provinceId: 'pp', name: 'Royal Double Room', type: 'Double', price: 88, capacity: 2, icon: '🛌', amenities: ['Free Wi-Fi', 'Queen bed', 'Desk'], totalUnits: 2, roomNumber: '102' },
-  { id: 'r-h2-103', hotelId: 'h2', provinceId: 'pp', name: 'Royal Deluxe King', type: 'Deluxe', price: 132, capacity: 3, icon: '✨', amenities: ['King bed', 'Breakfast', 'City view'], totalUnits: 1, roomNumber: '103' },
-  { id: 'r-h2-104', hotelId: 'h2', provinceId: 'pp', name: 'Royal Executive Suite', type: 'Suite', price: 198, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Lounge'], totalUnits: 1, roomNumber: '104' },
-  { id: 'r-h2-105', hotelId: 'h2', provinceId: 'pp', name: 'Royal Garden Room', type: 'Double', price: 92, capacity: 2, icon: '🌿', amenities: ['Garden view', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '105' },
-  { id: 'r-h2-106', hotelId: 'h2', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 158, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '106' },
-  { id: 'r-h2-107', hotelId: 'h2', provinceId: 'pp', name: 'Royal City View Deluxe', type: 'Deluxe', price: 138, capacity: 3, icon: '🏙️', amenities: ['City view', 'King bed', 'Coffee kit'], totalUnits: 1, roomNumber: '107' },
-  { id: 'r-h2-108', hotelId: 'h2', provinceId: 'pp', name: 'Royal Premier Room', type: 'Double', price: 105, capacity: 2, icon: '🛌', amenities: ['Balcony', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '108' },
-  { id: 'r-h2-109', hotelId: 'h2', provinceId: 'pp', name: 'Royal Panorama Suite', type: 'Suite', price: 215, capacity: 4, icon: '🌆', amenities: ['Panoramic view', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '109' },
-  { id: 'r-h2-110', hotelId: 'h2', provinceId: 'pp', name: 'Royal Twin Room', type: 'Single', price: 84, capacity: 2, icon: '🛏️', amenities: ['Two beds', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '110' },
-  { id: 'r-h2-111', hotelId: 'h2', provinceId: 'pp', name: 'Royal Grand Deluxe', type: 'Deluxe', price: 148, capacity: 3, icon: '💎', amenities: ['King bed', 'Jacuzzi', 'Breakfast'], totalUnits: 1, roomNumber: '111' },
-  { id: 'r-h2-112', hotelId: 'h2', provinceId: 'pp', name: 'Royal Presidential Suite', type: 'Suite', price: 260, capacity: 5, icon: '🏛️', amenities: ['Separate living room', 'Dining area', 'Private balcony'], totalUnits: 1, roomNumber: '112' }
-];
-const EXTRA_SOKHA_ROOMS = [
-  { id: 'r-h4-201', hotelId: 'h4', provinceId: 'si', name: 'Sokha Classic Single', type: 'Single', price: 52, capacity: 1, icon: '🛏️', amenities: ['Free Wi-Fi', 'Breakfast', 'Garden view'], totalUnits: 1, roomNumber: '201' },
-  { id: 'r-h4-202', hotelId: 'h4', provinceId: 'si', name: 'Sokha Classic Double', type: 'Double', price: 64, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast', 'Queen bed'], totalUnits: 2, roomNumber: '202' },
-  { id: 'r-h4-203', hotelId: 'h4', provinceId: 'si', name: 'Sokha Garden Deluxe', type: 'Deluxe', price: 86, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Pool'], totalUnits: 1, roomNumber: '203' },
-  { id: 'r-h4-204', hotelId: 'h4', provinceId: 'si', name: 'Sokha Executive Suite', type: 'Suite', price: 118, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '204' },
-  { id: 'r-h4-205', hotelId: 'h4', provinceId: 'si', name: 'Sokha Family Room', type: 'Family', price: 108, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '205' },
-  { id: 'r-h4-206', hotelId: 'h4', provinceId: 'si', name: 'Sokha Poolside Room', type: 'Double', price: 72, capacity: 2, icon: '🏊', amenities: ['Pool view', 'Wi-Fi', 'Breakfast'], totalUnits: 2, roomNumber: '206' },
-  { id: 'r-h4-207', hotelId: 'h4', provinceId: 'si', name: 'Sokha Superior Deluxe', type: 'Deluxe', price: 94, capacity: 3, icon: '✨', amenities: ['Balcony', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '207' },
-  { id: 'r-h4-208', hotelId: 'h4', provinceId: 'si', name: 'Sokha Courtyard Suite', type: 'Suite', price: 126, capacity: 4, icon: '🏛️', amenities: ['Courtyard view', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '208' },
-  { id: 'r-h4-209', hotelId: 'h4', provinceId: 'si', name: 'Sokha Premier Family', type: 'Family', price: 132, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Pool'], totalUnits: 1, roomNumber: '209' }
-];
-const EXTRA_ANGKOR_GARDEN_ROOMS = [
-  { id: 'r-h3-301', hotelId: 'h3', provinceId: 'si', name: 'Angkor Garden Superior', type: 'Double', price: 92, capacity: 2, icon: '🛌', amenities: ['Garden view', 'Queen bed', 'Breakfast'], totalUnits: 2, roomNumber: '301' },
-  { id: 'r-h3-302', hotelId: 'h3', provinceId: 'si', name: 'Angkor Temple View', type: 'Deluxe', price: 148, capacity: 3, icon: '🏺', amenities: ['Temple view', 'King bed', 'Airport pickup'], totalUnits: 1, roomNumber: '302' },
-  { id: 'r-h3-303', hotelId: 'h3', provinceId: 'si', name: 'Angkor Palace Suite', type: 'Suite', price: 218, capacity: 4, icon: '👑', amenities: ['Living room', 'King bed', 'Pool'], totalUnits: 1, roomNumber: '303' },
-  { id: 'r-h3-304', hotelId: 'h3', provinceId: 'si', name: 'Angkor Garden Family', type: 'Family', price: 198, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '304' },
-  { id: 'r-h3-305', hotelId: 'h3', provinceId: 'si', name: 'Angkor Poolside Deluxe', type: 'Deluxe', price: 152, capacity: 3, icon: '🌴', amenities: ['Pool view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '305' },
-  { id: 'r-h3-306', hotelId: 'h3', provinceId: 'si', name: 'Angkor Classic Twin', type: 'Single', price: 88, capacity: 2, icon: '🛏️', amenities: ['Twin beds', 'Garden view', 'Breakfast'], totalUnits: 2, roomNumber: '306' },
-  { id: 'r-h3-307', hotelId: 'h3', provinceId: 'si', name: 'Angkor Royal Suite', type: 'Suite', price: 238, capacity: 4, icon: '🏛️', amenities: ['Living room', 'Bathtub', 'Private balcony'], totalUnits: 1, roomNumber: '307' },
-  { id: 'r-h3-308', hotelId: 'h3', provinceId: 'si', name: 'Angkor Lotus Room', type: 'Double', price: 98, capacity: 2, icon: '🪷', amenities: ['Courtyard view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '308' },
-  { id: 'r-h3-309', hotelId: 'h3', provinceId: 'si', name: 'Angkor Grand Deluxe', type: 'Deluxe', price: 168, capacity: 3, icon: '✨', amenities: ['King bed', 'Jacuzzi', 'Breakfast'], totalUnits: 1, roomNumber: '309' },
-  { id: 'r-h3-310', hotelId: 'h3', provinceId: 'si', name: 'Angkor Family Garden', type: 'Family', price: 205, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Pool'], totalUnits: 1, roomNumber: '310' },
-  { id: 'r-h3-311', hotelId: 'h3', provinceId: 'si', name: 'Angkor Presidential Suite', type: 'Suite', price: 280, capacity: 5, icon: '💎', amenities: ['Separate living room', 'Dining area', 'Panoramic garden view'], totalUnits: 1, roomNumber: '311' }
-];
-const EXTRA_BATTAMBANG_HERITAGE_ROOMS = [
-  { id: 'r-h8-401', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Classic Room', type: 'Single', price: 50, capacity: 1, icon: '🎭', amenities: ['Free Wi-Fi', 'Breakfast', 'Old town view'], totalUnits: 1, roomNumber: '401' },
-  { id: 'r-h8-402', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Garden Double', type: 'Double', price: 62, capacity: 2, icon: '🌿', amenities: ['Garden view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '402' },
-  { id: 'r-h8-403', hotelId: 'h8', provinceId: 'ba', name: 'Art House Deluxe', type: 'Deluxe', price: 94, capacity: 3, icon: '🖼️', amenities: ['Garden', 'King bed', 'Coffee kit'], totalUnits: 1, roomNumber: '403' },
-  { id: 'r-h8-404', hotelId: 'h8', provinceId: 'ba', name: 'Colonial Heritage Suite', type: 'Suite', price: 142, capacity: 4, icon: '🏛️', amenities: ['Living room', 'Balcony', 'King bed'], totalUnits: 1, roomNumber: '404' },
-  { id: 'r-h8-405', hotelId: 'h8', provinceId: 'ba', name: 'Battambang Family Room', type: 'Family', price: 118, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Kids area', 'Breakfast'], totalUnits: 1, roomNumber: '405' },
-  { id: 'r-h8-406', hotelId: 'h8', provinceId: 'ba', name: 'Heritage Courtyard Room', type: 'Double', price: 68, capacity: 2, icon: '🏡', amenities: ['Courtyard view', 'Queen bed', 'Wi-Fi'], totalUnits: 2, roomNumber: '406' },
-  { id: 'r-h8-407', hotelId: 'h8', provinceId: 'ba', name: 'Battambang Executive Deluxe', type: 'Deluxe', price: 102, capacity: 3, icon: '✨', amenities: ['Workspace', 'King bed', 'Breakfast'], totalUnits: 1, roomNumber: '407' },
-  { id: 'r-h8-408', hotelId: 'h8', provinceId: 'ba', name: 'Royal Heritage Suite', type: 'Suite', price: 158, capacity: 4, icon: '👑', amenities: ['Private balcony', 'Living room', 'Bathtub'], totalUnits: 1, roomNumber: '408' }
-];
+const EXTRA_ROOM_COUNTS = {
+  h1: 12, h2: 9, h3: 15, h4: 9, h8: 13,
+  h9: 9, h10: 11, h11: 10, h12: 9, h13: 10, h14: 15, h15: 9,
+  h16: 15, h17: 12, h18: 12, h19: 9, h20: 9, h21: 9, h22: 12,
+  h23: 13, h5: 11, h6: 16, h24: 9, h25: 9, h7: 9, h26: 9, h27: 11
+};
+const EXTRA_REQUESTED_ROOMS = Object.entries(EXTRA_ROOM_COUNTS).flatMap(([hotelId, count]) => {
+  const hotel = DEFAULT_HOTELS.find(item => item.id === hotelId);
+  if (!hotel) return [];
+  const templates = [
+    ['Deluxe Room', 'Deluxe', 3, '✨', ['King bed', 'Breakfast', 'Wi-Fi'], 1],
+    ['Double Room', 'Double', 2, '🛌', ['Queen bed', 'Breakfast', 'Wi-Fi'], 2],
+    ['Family Room', 'Family', 5, '👨‍👩‍👧‍👦', ['2 bedrooms', 'Living room', 'Breakfast'], 1],
+    ['Suite', 'Suite', 4, '👑', ['Living room', 'King bed', 'Private balcony'], 1],
+    ['Single Room', 'Single', 1, '🛏️', ['Desk', 'Wi-Fi', 'Breakfast'], 1]
+  ];
+  return Array.from({ length: count }, (_, index) => {
+    const number = 501 + index;
+    const price = hotel.priceFrom + 35 + index * 8;
+    const [suffix, type, capacity, icon, amenities, totalUnits] = templates[index % templates.length];
+    const id = `r-${hotelId}-${number}`;
+    return {
+      id,
+      hotelId,
+      provinceId: hotel.provinceId,
+      name: `${hotel.name} ${suffix}`,
+      type,
+      price,
+      capacity,
+      icon,
+      amenities,
+      totalUnits,
+      roomNumber: String(number),
+      imageUrl: uniqueRoomImageUrl(id, price)
+    };
+  });
+});
 const DEFAULT_ROOMS = addRoomPresentation([
   ['r1', 'h1', 'pp', 'Riverside Single', 'Single', 58, 1, '🛏️', ['Free Wi-Fi', 'Breakfast', 'City view'], 1],
   ['r2', 'h1', 'pp', 'Riverside Double', 'Double', 82, 2, '🛌', ['Free Wi-Fi', 'Breakfast', 'Queen bed'], 2],
@@ -434,7 +476,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
   ['r22', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 88, 3, '🖼️', ['Garden', 'King bed', 'Coffee kit'], 1],
   ['r23', 'h8', 'ba', 'Battambang Suite', 'Suite', 135, 4, '🏛️', ['Living room', 'Balcony', 'Airport pickup'], 1],
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
-].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_ROYAL_KHMER_ROOMS, EXTRA_SOKHA_ROOMS, EXTRA_ANGKOR_GARDEN_ROOMS, EXTRA_BATTAMBANG_HERITAGE_ROOMS));
+].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
 const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const HERO_SLIDES = [
@@ -806,7 +848,7 @@ function initHeroSlideshow() {
 function provinceCard(p, popular = false) {
   const count = state.hotels.filter(h => h.provinceId === p.id).length;
   const media = p.image
-    ? `<img class="province-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" loading="lazy" decoding="async" data-province-photo data-emoji="${escapeHtml(p.emoji)}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">`
+    ? `<img class="province-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" loading="lazy" decoding="async" data-province-photo data-emoji="${escapeHtml(p.emoji)}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">`
     : `<span class="province-emoji">${p.emoji}</span>`;
   const primaryName = state.lang === 'km' ? p.nameKh : p.nameEn;
   return `<article class="province-card" tabindex="0" role="button" data-province="${p.id}" aria-label="${state.lang === 'km' ? 'មើលសណ្ឋាគារនៅ' : 'View hotels in'} ${escapeHtml(primaryName)}">${media}<span class="region-badge region-${p.region}">${t(`regions.${p.region}`)}</span><h3>${escapeHtml(primaryName)}</h3><p>${escapeHtml(provinceDescription(p))}</p><p><strong>${count} ${t(count === 1 ? 'common.hotel' : 'common.hotels')}</strong></p></article>`
@@ -828,7 +870,7 @@ function hotelCard(h, surface = 'hotels') {
   const room = availableRoomForHotel(h) || state.rooms.filter(r => r.hotelId === h.id).sort((a, b) => a.price - b.price)[0];
   const stats = reviewStats(h.id), rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
   const expanded = state.detailHotelId === h.id && state.detailSurface === surface;
-  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
+  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
 }
 function renderNotice() { const n = $('#roomsNotice'); if (!state.search) { n.hidden = true; n.innerHTML = ''; return } const province = provinceById(state.search.provinceId); n.hidden = false; n.innerHTML = `${t('form.province')}: <strong>${state.search.provinceId === 'all' ? t('filters.all') : escapeHtml(state.lang === 'km' ? province?.nameKh : province?.nameEn) || t('filters.all')}</strong> · ${formatDate(state.search.checkIn)} → ${formatDate(state.search.checkOut)} · ${state.search.guests} ${t('common.guests')} <button class="btn btn-sm btn-ghost" type="button" data-clear-search style="margin-left:.5rem">${state.lang === 'km' ? 'សម្អាតការស្វែងរក' : 'Clear search'}</button>` }
 function renderExpandedHotelCard(surface) {
@@ -875,7 +917,7 @@ function renderFavorites() {
   empty.hidden = hotels.length > 0;
 }
 function renderHomeHotels() { const hotels = state.hotels.filter(h => h.status === 'approved'); $('#trendingHotels').innerHTML = hotels.slice().sort((a, b) => reviewStats(b.id).average - reviewStats(a.id).average).slice(0, 3).map(h => hotelCard(h, 'trending')).join(''); $('#newHotels').innerHTML = hotels.slice(-3).reverse().map(h => hotelCard(h, 'new')).join(''); renderExpandedHotelCard('trending'); renderExpandedHotelCard('new') }
-function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
+function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
 function renderHotelDetail(id, target) {
   const h = hotelById(id);
   if (!h) return;
@@ -897,7 +939,7 @@ function renderHotelDetail(id, target) {
   detail.innerHTML = `
     <article class="hotel-detail">
       <div class="hotel-detail-hero">
-        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">
+        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
       </div>
       <div class="hotel-detail-content">
         <header class="hotel-detail-header">
@@ -1077,7 +1119,7 @@ function showBookingSuccess(b, isDemo = false) {
   let qrMarkup = '';
   try {
     const qr = encodeURIComponent(bookingQrSvg(b.bookingCode));
-    qrMarkup = `<figure class="booking-qr"><img src="data:image/svg+xml,${qr}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="handleImageFallback(this)"><figcaption>${t('booking.qr')}</figcaption></figure>`;
+    qrMarkup = `<figure class="booking-qr"><img src="data:image/svg+xml,${qr}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><figcaption>${t('booking.qr')}</figcaption></figure>`;
   } catch (error) { console.warn('Booking QR code could not be generated.', error) }
   const heading = isDemo ? t('demo.bookingTitle') : (state.lang === 'km' ? `សូមអរគុណ ${escapeHtml(b.guestName.split(' ')[0])}!` : `Thank you, ${escapeHtml(b.guestName.split(' ')[0])}!`);
   const notice = isDemo ? `<p class="demo-booking-note">${t('demo.bookingText')}</p>` : `<p>${t('booking.confirmationNotice')}</p>`;
@@ -1157,7 +1199,7 @@ function renderMyBookings() {
 function bookingCard(b) {
   const cancelled = b.status === 'cancelled';
   const qr = b.bookingCode && b.bookingCode.length <= 17
-    ? `<figure class="booking-card-qr"><img src="data:image/svg+xml,${encodeURIComponent(bookingQrSvg(b.bookingCode))}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="handleImageFallback(this)"><figcaption>${escapeHtml(b.bookingCode)}</figcaption></figure>`
+    ? `<figure class="booking-card-qr"><img src="data:image/svg+xml,${encodeURIComponent(bookingQrSvg(b.bookingCode))}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><figcaption>${escapeHtml(b.bookingCode)}</figcaption></figure>`
     : '';
   const hotelLabel = t('common.hotel'), roomLabel = t('common.room'), provinceLabel = t('common.province');
   return `<article class="booking-item ${cancelled ? 'is-cancelled' : ''}"><div class="booking-thumb">${escapeHtml(b.icon || '🛏️')}</div><div class="booking-main"><h3>${escapeHtml(b.hotelName || hotelLabel)} · #${escapeHtml(b.roomNumber || '—')} ${escapeHtml(b.roomName || roomLabel)} <span class="booking-id">${escapeHtml(b.bookingCode || b.id)}</span></h3>${b.demo ? `<span class="demo-booking-note">${t('demo.bookingLabel')}</span>` : ''}<p class="booking-meta">${escapeHtml(provinceNameFor(b.provinceId, b.provinceName || provinceLabel))} · ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${t(b.nights === 1 ? 'booking.oneNight' : 'booking.manyNights')} · ${b.guests} ${t(b.guests === 1 ? 'guest.one' : 'guest.many')}</p><p class="booking-total">${money(b.total)} ${t('common.total')}</p>${qr}</div><div class="booking-side"><span class="badge ${cancelled ? 'badge-cancelled' : 'badge-confirmed'}">${cancelled ? t('common.cancelled') : t('common.confirmed')}</span><div class="booking-actions"><button class="btn btn-sm btn-ghost" type="button" data-view="${b.id}">${t('common.view')}</button><button class="btn btn-sm btn-ghost" type="button" data-calendar="${b.id}">${t('booking.addCalendar')}</button><button class="btn btn-sm btn-ghost" type="button" data-print-booking="${b.id}">${t('booking.print')}</button>${cancelled ? '' : `<button class="btn btn-sm btn-ghost" type="button" data-edit="${b.id}">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-cancel="${b.id}">${t('common.cancel')}</button>`}</div></div></article>`;
@@ -1183,7 +1225,7 @@ function renderAdmin() {
 
 // === Room Modals ===
 function openRoomModal(id) { state.editRoomId = id || null; const r = id ? roomById(id) : null; $('#roomModalTitle').textContent = t(r ? 'roomModal.editTitle' : 'roomModal.addTitle'); $('#roomId').value = r?.id || ''; $('#roomHotel').innerHTML = state.hotels.map(h => `<option value="${h.id}">${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? provinceById(h.provinceId).nameKh : provinceById(h.provinceId).nameEn)}</option>`).join(''); if (r) { $('#roomHotel').value = r.hotelId; $('#roomName').value = r.name; $('#roomNumber').value = r.roomNumber || ''; $('#roomImageUrl').value = r.imageUrl || ''; $('#roomType').value = r.type; $('#roomPrice').value = r.price; $('#roomCapacity').value = r.capacity; $('#roomIcon').value = r.icon || ''; $('#roomAmenities').value = r.amenities.join(', '); $('#roomUnits').value = r.totalUnits || 1 } else { $('#roomForm').reset(); $('#roomUnits').value = 1 } openModal('#roomModal') }
-function onRoomSubmit(e) { e.preventDefault(); const id = $('#roomId').value || `r${Date.now()}`, roomName = $('#roomName').value.trim(), roomNumber = $('#roomNumber').value.trim(), imageUrl = $('#roomImageUrl').value.trim(); const r = { id, hotelId: $('#roomHotel').value, provinceId: hotelById($('#roomHotel').value).provinceId, name: roomName, roomNumber, imageUrl: imageUrl || uniqueRoomImageUrl(id), type: $('#roomType').value, price: Number($('#roomPrice').value), capacity: Number($('#roomCapacity').value), icon: $('#roomIcon').value.trim() || '🛏️', amenities: $('#roomAmenities').value.split(',').map(x => x.trim()).filter(Boolean), totalUnits: Number($('#roomUnits').value || 1) }; if (!r.name || !r.roomNumber || r.price < 1 || r.capacity < 1 || r.totalUnits < 1) { showRoomErrors([t('toast.roomValidation')]); return } if (state.rooms.some(x => x.hotelId === r.hotelId && x.roomNumber === r.roomNumber && x.id !== r.id)) { showRoomErrors([state.lang === 'km' ? 'លេខបន្ទប់នេះមានរួចហើយនៅសណ្ឋាគារនេះ។' : 'That room number is already used by this hotel.']); return } const i = state.rooms.findIndex(x => x.id === r.id); if (i >= 0) state.rooms[i] = r; else state.rooms.push(r); saveRooms(); API.saveRoom(r, i >= 0); closeModal('#roomModal'); initPriceFilter(); populateRoomSelects(); renderHotels(); renderAdmin(); toast(`${r.name} — ${t('toast.roomSaved')}`, 'success') }
+function onRoomSubmit(e) { e.preventDefault(); const id = $('#roomId').value || `r${Date.now()}`, roomName = $('#roomName').value.trim(), roomNumber = $('#roomNumber').value.trim(), imageUrl = $('#roomImageUrl').value.trim(); const r = { id, hotelId: $('#roomHotel').value, provinceId: hotelById($('#roomHotel').value).provinceId, name: roomName, roomNumber, imageUrl: imageUrl || uniqueRoomImageUrl(id, Number($('#roomPrice').value)), type: $('#roomType').value, price: Number($('#roomPrice').value), capacity: Number($('#roomCapacity').value), icon: $('#roomIcon').value.trim() || '🛏️', amenities: $('#roomAmenities').value.split(',').map(x => x.trim()).filter(Boolean), totalUnits: Number($('#roomUnits').value || 1) }; if (!r.name || !r.roomNumber || r.price < 1 || r.capacity < 1 || r.totalUnits < 1) { showRoomErrors([t('toast.roomValidation')]); return } if (state.rooms.some(x => x.hotelId === r.hotelId && x.roomNumber === r.roomNumber && x.id !== r.id)) { showRoomErrors([state.lang === 'km' ? 'លេខបន្ទប់នេះមានរួចហើយនៅសណ្ឋាគារនេះ។' : 'That room number is already used by this hotel.']); return } const i = state.rooms.findIndex(x => x.id === r.id); if (i >= 0) state.rooms[i] = r; else state.rooms.push(r); saveRooms(); API.saveRoom(r, i >= 0); closeModal('#roomModal'); initPriceFilter(); populateRoomSelects(); renderHotels(); renderAdmin(); toast(`${r.name} — ${t('toast.roomSaved')}`, 'success') }
 function showRoomErrors(list) { const b = $('#roomErrors'); b.hidden = false; b.innerHTML = `<ul>${list.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` }
 function deleteRoom(id) { const r = roomById(id); if (!r) return; openConfirm(`${state.lang === 'km' ? 'លុប' : 'Delete'} ${r.name}?`, state.lang === 'km' ? 'បន្ទប់នេះនឹងត្រូវបានលុបចេញពីស្តុកសណ្ឋាគារ។' : 'This removes the room from hotel inventory.', () => { state.rooms = state.rooms.filter(x => x.id !== id); saveRooms(); API.deleteRoom(id); renderHotels(); renderAdmin(); initPriceFilter(); toast(t('toast.roomDeleted'), 'success') }, state.lang === 'km' ? 'លុបបន្ទប់' : 'Delete room') }
 

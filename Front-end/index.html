@@ -7,7 +7,7 @@
   <title>Home Stay — Hotels Across Cambodia</title>
   <meta name="description" content="Compare and book hotels across all 25 provinces of Cambodia.">
   <link rel="stylesheet" href="css/style.css">
-</head>
+</head> 
 <body>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -124,7 +124,7 @@
         <form class="card login-form" data-auth-form data-auth-role="admin" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="admin@homestay.com" data-i18n-placeholder="login.adminEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.adminPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="admin" data-i18n="login.fillDemoAdmin">Fill Demo Admin</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
         <a class="btn btn-ghost gate-back-home" href="#home" data-page="home" data-i18n="gate.backHome">Back to Home</a>
       </div>
-      <div id="adminContent" hidden>
+      <div id="adminContent" hidden>   
       <div class="protected-page-toolbar"><span class="signed-in-indicator" data-i18n="login.admin">Admin</span><button class="btn btn-ghost logout-button" type="button" data-auth-logout="admin" data-i18n="login.logout">Logout</button></div>
       <div class="stats" data-admin-panel="overview"><article class="stat-card"><span class="stat-label" data-i18n="common.totalBookings">Total bookings</span><strong class="stat-value" id="statBookings">0</strong><span class="stat-hint" data-i18n="common.confirmReservations">confirmed reservations</span></article><article class="stat-card gold"><span class="stat-label" data-i18n="common.revenue">Total revenue</span><strong class="stat-value" id="statRevenue">$0</strong><span class="stat-hint" data-i18n="common.revenueHint">from confirmed stays</span></article><article class="stat-card"><span class="stat-label" data-i18n="common.hotels">Hotels</span><strong class="stat-value" id="statHotels">0</strong><span class="stat-hint" data-i18n="common.approvedProperties">approved properties</span></article><article class="stat-card"><span class="stat-label" data-i18n="common.province">Provinces</span><strong class="stat-value" id="statProvinces">0</strong><span class="stat-hint" data-i18n="common.provincesWithHotels">with hotels</span></article></div>
       <div class="card table-card" data-admin-panel="bookings"><div class="card-head"><h3 data-i18n="common.allBookings">All bookings</h3><span class="muted" id="bookingsCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th data-i18n="common.id">ID</th><th data-i18n="common.guest">Guest</th><th data-i18n="common.hotel">Hotel</th><th data-i18n="common.province">Province</th><th data-i18n="common.room">Room</th><th data-i18n="common.dates">Dates</th><th data-i18n="common.guests">Guests</th><th data-i18n="common.total">Total</th><th data-i18n="common.status">Status</th><th class="th-actions" data-i18n="common.actions">Actions</th></tr></thead><tbody id="adminBookingsBody"></tbody></table></div><p class="empty-state" id="adminBookingsEmpty" hidden data-i18n="empty.admin">No bookings yet.</p></div>
