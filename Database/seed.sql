@@ -71,11 +71,35 @@ ON CONFLICT (id) DO NOTHING;
 
 UPDATE hotels
 SET image_url = CASE id
-  WHEN 'h25' THEN 'images/koh-kong-rainforest-bay-resort.png'
-  WHEN 'h26' THEN 'https://pix8.agoda.net/hotelImages/99846573/0/ff13a5c481c5431d9ae8f1bdc6427d48.png?s=1024x768'
-  WHEN 'h27' THEN 'https://pix8.agoda.net/hotelImages/567263/0/6c7addcf814e4b872d15c32ad99d1a4b.jpeg?ce=3&s=1024x768'
+  WHEN 'h1' THEN 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h2' THEN 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h3' THEN 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h4' THEN 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h5' THEN 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h6' THEN 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h7' THEN 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h8' THEN 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h9' THEN 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h10' THEN 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h11' THEN 'https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h12' THEN 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h13' THEN 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h14' THEN 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h15' THEN 'https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h16' THEN 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h17' THEN 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h18' THEN 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h19' THEN 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h20' THEN 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h21' THEN 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h22' THEN 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h23' THEN 'https://images.unsplash.com/photo-1501117716987-c8c394bb29df?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h24' THEN 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h25' THEN './images/koh-kong-rainforest-bay-resort.png'
+  WHEN 'h26' THEN 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80'
+  WHEN 'h27' THEN './images/pursat-riverside-deluxe-room.jpg'
 END
-WHERE id IN ('h25', 'h26', 'h27');
+WHERE id IN ('h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','h26','h27');
 
 -- Rooms
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units) VALUES
@@ -106,9 +130,9 @@ INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon,
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon, amenities, total_units, room_number, image_url) VALUES
-  ('r-h1-104', 'h1', 'pp', 'Riverside Suite', 'Suite', 155, 4, '👑', ARRAY['Living room', 'River view', 'Wi-Fi']::text[], 1, '104', 'https://www.royalbenjahotel.com/asset_royalbenja/images/icon/parallax-02.jpg'),
-  ('r-h1-105', 'h1', 'pp', 'Garden View Deluxe', 'Deluxe', 140, 3, '🌿', ARRAY['Garden view', 'King bed', 'Wi-Fi']::text[], 1, '105', 'https://royalhotelsaigon.com/wp-content/uploads/2025/07/ZVE07808-Edit.jpg'),
-  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtqNgPbKmv06_oxgZK_ZNyUPlKwuG3DvQzU41ciCTIGQ&s')
+  ('r-h1-104', 'h1', 'pp', 'Riverside Suite', 'Suite', 155, 4, '👑', ARRAY['Living room', 'River view', 'Wi-Fi']::text[], 1, '104', ''),
+  ('r-h1-105', 'h1', 'pp', 'Garden View Deluxe', 'Deluxe', 140, 3, '🌿', ARRAY['Garden view', 'King bed', 'Wi-Fi']::text[], 1, '105', ''),
+  ('r-h1-106', 'h1', 'pp', 'Royal Family Suite', 'Family', 220, 5, '👨‍👩‍👧‍👦', ARRAY['2 bedrooms', 'Living room', 'Breakfast']::text[], 1, '106', '')
 ON CONFLICT (id) DO NOTHING;
 
 -- Each added province has individually numbered rooms with a unique photo URL.
@@ -116,7 +140,7 @@ INSERT INTO rooms (id, hotel_id, province_id, name, type, price, capacity, icon,
 SELECT 'r-' || h.id || '-' || unit.room_number,
        h.id, h.province_id, p.name_en || ' ' || unit.room_type || ' Room', unit.room_type,
        h.price_from + unit.price_delta, unit.capacity, unit.icon, unit.amenities, 1, unit.room_number,
-       'https://picsum.photos/seed/khmerstay-' || h.id || '-' || unit.room_number || '/1200/800'
+       ''
 FROM hotels h
 JOIN provinces p ON p.id = h.province_id
 CROSS JOIN LATERAL (VALUES
@@ -138,7 +162,7 @@ SELECT 'r-' || room_request.hotel_id || '-' || (500 + slot.slot),
        template.template_amenities,
        template.template_units,
        (500 + slot.slot)::text,
-       'https://picsum.photos/seed/khmerstay-r-' || room_request.hotel_id || '-' || (500 + slot.slot) || '/1200/800'
+       ''
 FROM (
   VALUES
     ('h1',12),('h2',9),('h3',15),('h4',9),('h8',13),
@@ -164,21 +188,52 @@ WITH numbered_rooms AS (
   WHERE room_number = ''
 )
 UPDATE rooms r
-SET room_number = numbered_rooms.room_number::text,
-    image_url = 'https://picsum.photos/seed/khmerstay-' || r.id || '/1200/800'
+SET room_number = numbered_rooms.room_number::text
 FROM numbered_rooms
 WHERE r.id = numbered_rooms.id;
 
 UPDATE rooms
+SET image_url = CASE
+  WHEN price < 65 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  WHEN price < 100 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  WHEN price < 140 THEN (ARRAY[
+    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+  ELSE (ARRAY[
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'
+  ])[((substring(id from '([0-9]+)$')::integer - 1) % 6) + 1]
+END;
+
+UPDATE rooms
 SET image_url = CASE id
-  WHEN 'r1' THEN 'https://riversidesalisbury.co.uk/wp-content/uploads/2024/01/riverside-hotel-salisbury-contemporary-manor-house-accommodation-bar-restaurant-garden-river-salisbury-cathedral-weddings-single-room.jpg'
-  WHEN 'r2' THEN 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/949316827.jpg?k=800211512ae89bf8a99570ce386a98d5bf176523e546cb5a710bdbc17967c728&o='
-  WHEN 'r3' THEN 'https://royalgdeluxe.al/wp-content/uploads/RGD-Slider_1.jpg'
-  WHEN 'r-h27-101' THEN 'images/pursat-riverside-double-room.jpeg'
-  WHEN 'r-h27-102' THEN 'images/pursat-riverside-deluxe-room.jpg'
-  WHEN 'r-h1-106' THEN 'https://image-tc.galaxy.tf/wijpeg-b786cohgmnn1vippew17xp9mc/whatsapp-image-2024-09-18-at-12-58-08-pm_wide.jpg?crop=0%2C105%2C2000%2C1125'
+  WHEN 'r-h27-101' THEN './images/pursat-riverside-double-room.jpeg'
+  WHEN 'r-h27-102' THEN './images/pursat-riverside-deluxe-room.jpg'
 END
-WHERE id IN ('r1', 'r2', 'r3', 'r-h1-106');
+WHERE id IN ('r-h27-101', 'r-h27-102');
 
 UPDATE bookings b
 SET room_number = r.room_number
