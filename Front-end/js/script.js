@@ -265,33 +265,33 @@ const DEFAULT_HOTELS = [
 ].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status })).concat(EXTRA_PROVINCE_HOTELS);
 
 const HOTEL_PHOTOS = {
-  h1: { cover: './assets/images/hotels/h1.jpg', room: '' },
-  h2: { cover: './assets/images/hotels/h2.jpg', room: '' },
-  h3: { cover: './assets/images/hotels/h3.jpg', room: '' },
-  h4: { cover: './assets/images/hotels/h4.jpg', room: '' },
-  h5: { cover: './assets/images/hotels/h5.jpg', room: '' },
-  h6: { cover: './assets/images/hotels/h6.jpg', room: '' },
+  h1: { cover: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/821606495.jpg?k=ce62cb4cb2d3738a8023c5d2de7444e0aeb5a6b0beab3352facceb09abcf205b&o=', room: '' },
+  h2: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/28669410.jpg?k=c9253d06695bfb5a291ad8397699258eacc750f043df5df23a57865dcdb8f11d&o=', room: '' },
+  h3: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyJ8IoMw07ug0wcLmyqVPXrtVHZY7f-cvahaNw0VNgLgOA5Fkw3qMOAVvg&s=10', room: '' },
+  h4: { cover: 'https://img.oyster.com/production/Asia/Cambodia/Siem%20Reap%20Province/Siem%20Reap/Sokha%20Angkor%20Resort/Feature%20Image/siem_reap_hotels_sokha_angkor_resort_feature_image_2e2e5252af.webp', room: '' },
+  h5: { cover: 'https://www.mekongdolphintours.com/userfiles/thumb/R.jpg', room: '' },
+  h6: { cover: 'https://pix10.agoda.net/hotelImages/79097210/0/6fce1fb94687fcdeb1e241aa4d546e6d.jpeg?va=1&ce=3&s=702x392', room: '' },
   h7: { cover: './assets/images/hotels/h7.jpg', room: '' },
-  h8: { cover: './assets/images/hotels/h8.jpg', room: '' },
-  h9: { cover: './assets/images/hotels/h9.jpg', room: '' },
-  h10: { cover: './assets/images/hotels/h10.jpg', room: '' },
-  h11: { cover: './assets/images/hotels/h11.jpg', room: '' },
+  h8: { cover: 'https://pix8.agoda.net/hotelImages/99441363/0/6607dd08b8935a8a6836e629e1650322.jpg?ce=4&s=1024x768', room: '' },
+  h9: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIhaxHpQ0srnjKGYD1UVqKRVbIJEVCCKhSUXr_N6dQEZ__KLSEdyEmCU&s=10', room: '' },
+  h10: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/d2/cb/e5/caption.jpg?w=1200&h=-1&s=1', room: '' },
+  h11: { cover: 'https://images.trvl-media.com/lodging/19000000/18810000/18806100/18806025/faf8e685.jpg?impolicy=fcrop&w=357&h=201&p=1&q=medium', room: '' },
   h12: { cover: './assets/images/hotels/h12.jpg', room: '' },
   h13: { cover: './assets/images/hotels/h13.jpg', room: '' },
-  h14: { cover: './assets/images/hotels/h14.jpg', room: '' },
+  h14: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max500/606751898.jpg?k=308a22aa06b998e3cd6886d424f1db2edbdc39f7384b1efe5e4817025e018050&o=&hp=1', room: '' },
   h15: { cover: './assets/images/hotels/h15.jpg', room: '' },
   h16: { cover: './assets/images/hotels/h16.jpg', room: '' },
-  h17: { cover: './assets/images/hotels/h17.jpg', room: '' },
+  h17: { cover: 'https://media-cdn.tripadvisor.com/media/photo-s/1c/1c/1f/6e/hotel-building.jpg', room: '' },
   h18: { cover: './assets/images/hotels/h18.jpg', room: '' },
   h19: { cover: './assets/images/hotels/h19.jpg', room: '' },
   h20: { cover: './assets/images/hotels/h20.jpg', room: '' },
   h21: { cover: './assets/images/hotels/h21.jpg', room: '' },
   h22: { cover: './assets/images/hotels/h22.jpg', room: '' },
-  h23: { cover: './assets/images/hotels/h23.jpg', room: '' },
-  h24: { cover: './assets/images/hotels/h24.jpg', room: '' },
+  h23: { cover: 'https://www.cambotours.com/userfiles/hotels/g-mekong-hotel.jpg', room: '' },
+  h24: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/265453060.jpg?k=13c2bfc0ee28c160ebe80bf1becc6c5079e994a94d9f78d43186d86fd55ed9da&o=', room: '' },
   h25: { cover: './assets/images/hotels/h25.jpg', room: '' },
   h26: { cover: './assets/images/hotels/h26.jpg', room: '' },
-  h27: { cover: './assets/images/hotels/h27.jpg', room: '' }
+  h27: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/48/86/db/pursat-riverside-hotel.jpg?w=1200&h=-1&s=1', room: '' }
 };
 const ROOM_PHOTOS = {
   standard: 'photo-1611892440504-42a792e24d32',
@@ -593,7 +593,7 @@ function handleImageFallback(image) {
   }
 }
 function handleImageQuality(image) {
-  if (!image.hasAttribute('data-province-photo') && image.naturalWidth && image.naturalWidth < 480) handleImageFallback(image);
+  // Small hotel images are valid. Only image-loading errors should trigger fallback.
 }
 function todayISO() { const n = new Date(), d = new Date(n.getTime() - n.getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10) }
 function addDaysISO(iso, days) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10) }
@@ -870,7 +870,7 @@ function hotelCard(h, surface = 'hotels') {
   const room = availableRoomForHotel(h) || state.rooms.filter(r => r.hotelId === h.id).sort((a, b) => a.price - b.price)[0];
   const stats = reviewStats(h.id), rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
   const expanded = state.detailHotelId === h.id && state.detailSurface === surface;
-  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
+  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
 }
 function renderNotice() { const n = $('#roomsNotice'); if (!state.search) { n.hidden = true; n.innerHTML = ''; return } const province = provinceById(state.search.provinceId); n.hidden = false; n.innerHTML = `${t('form.province')}: <strong>${state.search.provinceId === 'all' ? t('filters.all') : escapeHtml(state.lang === 'km' ? province?.nameKh : province?.nameEn) || t('filters.all')}</strong> · ${formatDate(state.search.checkIn)} → ${formatDate(state.search.checkOut)} · ${state.search.guests} ${t('common.guests')} <button class="btn btn-sm btn-ghost" type="button" data-clear-search style="margin-left:.5rem">${state.lang === 'km' ? 'សម្អាតការស្វែងរក' : 'Clear search'}</button>` }
 function renderExpandedHotelCard(surface) {
@@ -917,7 +917,7 @@ function renderFavorites() {
   empty.hidden = hotels.length > 0;
 }
 function renderHomeHotels() { const hotels = state.hotels.filter(h => h.status === 'approved'); $('#trendingHotels').innerHTML = hotels.slice().sort((a, b) => reviewStats(b.id).average - reviewStats(a.id).average).slice(0, 3).map(h => hotelCard(h, 'trending')).join(''); $('#newHotels').innerHTML = hotels.slice(-3).reverse().map(h => hotelCard(h, 'new')).join(''); renderExpandedHotelCard('trending'); renderExpandedHotelCard('new') }
-function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
+function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
 function renderHotelDetail(id, target) {
   const h = hotelById(id);
   if (!h) return;
@@ -939,7 +939,7 @@ function renderHotelDetail(id, target) {
   detail.innerHTML = `
     <article class="hotel-detail">
       <div class="hotel-detail-hero">
-        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
+        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">
       </div>
       <div class="hotel-detail-content">
         <header class="hotel-detail-header">
