@@ -182,13 +182,18 @@ JOIN LATERAL (VALUES
 ON template.template_slot = ((slot.slot - 1) % 5) + 1
 ON CONFLICT (id) DO NOTHING;
 
+UPDATE rooms SET room_number = '';
+
 WITH numbered_rooms AS (
-  SELECT id, 100 + row_number() OVER (PARTITION BY hotel_id ORDER BY id) AS room_number
+  SELECT id,
+         row_number() OVER (PARTITION BY hotel_id ORDER BY seq) AS room_index
   FROM rooms
-  WHERE room_number = ''
 )
 UPDATE rooms r
-SET room_number = numbered_rooms.room_number::text
+SET room_number = CASE
+  WHEN numbered_rooms.room_index <= 9 THEN (100 + numbered_rooms.room_index)::text
+  ELSE (190 + numbered_rooms.room_index)::text
+END
 FROM numbered_rooms
 WHERE r.id = numbered_rooms.id;
 

@@ -3,7 +3,7 @@
 'use strict';
 
 // === State ===
-const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', bookings: 'khmerstay_bookings', email: 'khmerstay_last_email', lang: 'khmerstay_lang', theme: 'khmerstay_theme', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews' };
+const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', bookings: 'khmerstay_bookings', email: 'khmerstay_last_email', lang: 'khmerstay_lang', theme: 'khmerstay_theme', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
 const MS_DAY = 86400000;
 const KHR_RATE = 4050;
 const ROOM_TYPES = ['Single', 'Double', 'Deluxe', 'Suite', 'Family'];
@@ -110,9 +110,10 @@ const I18N = {
     'regions.All': 'All', 'regions.Central': 'Central', 'regions.Northwest': 'Northwest', 'regions.Northeast': 'Northeast', 'regions.West': 'West', 'regions.South': 'South', 'regions.Southeast': 'Southeast', 'regions.Southwest': 'Southwest', 'regions.North': 'North',
     'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com or KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Free Wi-Fi, Breakfast', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
     'empty.hotels': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.', 'empty.bookings': 'No bookings found for this email yet.', 'empty.admin': 'No bookings yet.',
-    'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
+    'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.password': 'Password must be at least 6 characters.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
     'toast.saved': 'Review saved. Thank you!', 'toast.favoriteAdded': 'Added to favorites.', 'toast.favoriteRemoved': 'Removed from favorites.', 'toast.reviewRequired': 'Please provide a rating and review.', 'toast.reviewDuplicate': 'You have already reviewed this hotel.', 'toast.storage': 'Storage is unavailable — changes may not persist.', 'toast.roomsStorage': 'Storage is unavailable — rooms will not persist.', 'toast.bookingsStorage': 'Storage is unavailable — bookings will not persist.', 'toast.roomDeleted': 'Room deleted.', 'toast.roomSaved': 'Room saved.', 'toast.bookingUpdated': 'Booking updated.', 'toast.bookingCancelled': 'Booking cancelled.', 'toast.comingSoon': 'Coming with back-end', 'toast.roomValidation': 'Complete room name, price, capacity and units.',
-    'login.title': 'Sign in', 'login.user': 'Guest', 'login.partner': 'Partner', 'login.admin': 'Admin', 'login.email': 'Email', 'login.password': 'Password', 'login.submit': 'Sign in', 'login.logout': 'Logout', 'login.continueGuest': 'Continue as Guest', 'login.continueEmail': 'Continue with email', 'login.fillDemoPartner': 'Fill Demo Partner', 'login.fillDemoAdmin': 'Fill Demo Admin', 'login.ownerLink': 'Are you a hotel owner? List your property', 'login.wrongCredentials': 'The email or password is incorrect.', 'login.signedInAs': 'Signed in as', 'login.adminOnly': 'Sign in with the platform admin account to view this dashboard.', 'login.partnerOnly': 'Sign in with a hotel partner account to access partner tools.', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'Partner password', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'Admin password', 'login.userHint': 'Enter your email to save favorites and access your bookings. No password is needed.',
+    'login.title': 'Sign in', 'login.user': 'Guest', 'login.partner': 'Partner', 'login.admin': 'Admin', 'login.email': 'Email', 'login.password': 'Password', 'login.passwordPlaceholder': 'At least 6 characters', 'login.showPassword': 'Show password', 'login.hidePassword': 'Hide password', 'login.submit': 'Sign in', 'login.logout': 'Logout', 'login.continueGuest': 'Continue as Guest', 'login.continueEmail': 'Continue with email', 'login.fillDemoPartner': 'Fill Demo Partner', 'login.fillDemoAdmin': 'Fill Demo Admin', 'login.ownerLink': 'Are you a hotel owner? List your property', 'login.wrongCredentials': 'The email or password is incorrect.', 'login.wrongPassword': 'The password is incorrect for this email.', 'login.signedInAs': 'Signed in as', 'login.adminOnly': 'Sign in with the platform admin account to view this dashboard.', 'login.partnerOnly': 'Sign in with a hotel partner account to access partner tools.', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'Partner password', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'Admin password', 'login.userHint': 'Enter your email and password to save favorites and access your bookings.',
+    'profile.changePhoto': 'Change Photo', 'profile.myBookings': 'My Bookings', 'profile.signOut': 'Sign out', 'profile.imageError': 'Please choose a local image smaller than 2 MB.',
     'role.guest': 'Guest', 'role.user': 'Guest', 'role.partner': 'Partner', 'role.admin': 'Admin', 'role.signedInAs': 'Signed in as',
     'header.login': 'Sign In', 'header.logout': 'Logout',
     'gate.partnerTitle': 'Hotel Partner Login', 'gate.partnerText': 'This page is for hotel partners only.', 'gate.adminTitle': 'Admin Login', 'gate.adminText': 'This page is for platform admins only.', 'gate.backHome': 'Back to Home',
@@ -162,9 +163,10 @@ const I18N = {
     'regions.All': 'ទាំងអស់', 'regions.Central': 'កណ្តាល', 'regions.Northwest': 'ពាយ័ព្យ', 'regions.Northeast': 'ឦសាន', 'regions.West': 'ខាងលិច', 'regions.South': 'ខាងត្បូង', 'regions.Southeast': 'អាគ្នេយ៍', 'regions.Southwest': 'និរតី', 'regions.North': 'ខាងជើង',
     'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com ឬ KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Wi-Fi ឥតគិតថ្លៃ, អាហារពេលព្រឹក', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ប្រណីត', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
     'empty.hotels': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។', 'empty.bookings': 'មិនមានការកក់សម្រាប់អ៊ីមែលនេះទេ។', 'empty.admin': 'មិនទាន់មានការកក់ទេ។',
-    'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
+    'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.password': 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
     'toast.saved': 'បានរក្សាទុកការវាយតម្លៃ។ សូមអរគុណ!', 'toast.favoriteAdded': 'បានបន្ថែមទៅចំណូលចិត្ត។', 'toast.favoriteRemoved': 'បានលុបចេញពីចំណូលចិត្ត។', 'toast.reviewRequired': 'សូមផ្តល់ពិន្ទុ និងមតិយោបល់។', 'toast.reviewDuplicate': 'អ្នកបានវាយតម្លៃសណ្ឋាគារនេះរួចហើយ។', 'toast.storage': 'មិនអាចប្រើឃ្លាំងទិន្នន័យបានទេ — ការផ្លាស់ប្តូរអាចមិនត្រូវបានរក្សាទុក។', 'toast.roomsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.bookingsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.roomDeleted': 'បានលុបបន្ទប់។', 'toast.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'toast.bookingUpdated': 'បានកែប្រែការកក់។', 'toast.bookingCancelled': 'បានលុបចោលការកក់។', 'toast.comingSoon': 'នឹងមានជាមួយផ្នែក Backend', 'toast.roomValidation': 'សូមបំពេញឈ្មោះបន្ទប់ តម្លៃ ចំណុះ និងចំនួនបន្ទប់។',
-    'login.title': 'ចូលប្រើ', 'login.user': 'ភ្ញៀវ', 'login.partner': 'ដៃគូ', 'login.admin': 'អ្នកគ្រប់គ្រង', 'login.email': 'អ៊ីមែល', 'login.password': 'ពាក្យសម្ងាត់', 'login.submit': 'ចូលប្រើ', 'login.logout': 'ចាកចេញ', 'login.continueGuest': 'បន្តជាភ្ញៀវ', 'login.continueEmail': 'បន្តដោយប្រើអ៊ីមែល', 'login.fillDemoPartner': 'បំពេញគណនីដៃគូសាកល្បង', 'login.fillDemoAdmin': 'បំពេញគណនីអ្នកគ្រប់គ្រងសាកល្បង', 'login.ownerLink': 'តើអ្នកជាម្ចាស់សណ្ឋាគារមែនទេ? ចុះបញ្ជីអចលនទ្រព្យរបស់អ្នក', 'login.wrongCredentials': 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។', 'login.signedInAs': 'បានចូលជា', 'login.adminOnly': 'ចូលដោយប្រើគណនីអ្នកគ្រប់គ្រង ដើម្បីមើលផ្ទាំងនេះ។', 'login.partnerOnly': 'ចូលដោយប្រើគណនីដៃគូសណ្ឋាគារ ដើម្បីប្រើឧបករណ៍ដៃគូ។', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'ពាក្យសម្ងាត់ដៃគូ', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង', 'login.userHint': 'បញ្ចូលអ៊ីមែលដើម្បីរក្សាទុកចំណូលចិត្ត និងមើលការកក់។ មិនចាំបាច់ប្រើពាក្យសម្ងាត់ទេ។',
+    'login.title': 'ចូលប្រើ', 'login.user': 'ភ្ញៀវ', 'login.partner': 'ដៃគូ', 'login.admin': 'អ្នកគ្រប់គ្រង', 'login.email': 'អ៊ីមែល', 'login.password': 'ពាក្យសម្ងាត់', 'login.passwordPlaceholder': 'យ៉ាងតិច ៦ តួអក្សរ', 'login.showPassword': 'បង្ហាញពាក្យសម្ងាត់', 'login.hidePassword': 'លាក់ពាក្យសម្ងាត់', 'login.submit': 'ចូលប្រើ', 'login.logout': 'ចាកចេញ', 'login.continueGuest': 'បន្តជាភ្ញៀវ', 'login.continueEmail': 'បន្តដោយប្រើអ៊ីមែល', 'login.fillDemoPartner': 'បំពេញគណនីដៃគូសាកល្បង', 'login.fillDemoAdmin': 'បំពេញគណនីអ្នកគ្រប់គ្រងសាកល្បង', 'login.ownerLink': 'តើអ្នកជាម្ចាស់សណ្ឋាគារមែនទេ? ចុះបញ្ជីអចលនទ្រព្យរបស់អ្នក', 'login.wrongCredentials': 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។', 'login.wrongPassword': 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវសម្រាប់អ៊ីមែលនេះទេ។', 'login.signedInAs': 'បានចូលជា', 'login.adminOnly': 'ចូលដោយប្រើគណនីអ្នកគ្រប់គ្រង ដើម្បីមើលផ្ទាំងនេះ។', 'login.partnerOnly': 'ចូលដោយប្រើគណនីដៃគូសណ្ឋាគារ ដើម្បីប្រើឧបករណ៍ដៃគូ។', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'ពាក្យសម្ងាត់ដៃគូ', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង', 'login.userHint': 'បញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់ ដើម្បីរក្សាទុកចំណូលចិត្ត និងមើលការកក់។',
+    'profile.changePhoto': 'ប្ដូររូបថត', 'profile.myBookings': 'ការកក់របស់ខ្ញុំ', 'profile.signOut': 'ចាកចេញ', 'profile.imageError': 'សូមជ្រើសរើសរូបភាពក្នុងម៉ាស៊ីនដែលតូចជាង ២ MB។',
     'role.guest': 'ភ្ញៀវ', 'role.user': 'ភ្ញៀវ', 'role.partner': 'ដៃគូ', 'role.admin': 'អ្នកគ្រប់គ្រង', 'role.signedInAs': 'បានចូលជា',
     'header.login': 'ចូលប្រើ', 'header.logout': 'ចាកចេញ',
     'gate.partnerTitle': 'ចូលសម្រាប់ដៃគូសណ្ឋាគារ', 'gate.partnerText': 'ទំព័រនេះសម្រាប់តែដៃគូសណ្ឋាគារប៉ុណ្ណោះ។', 'gate.adminTitle': 'ចូលសម្រាប់អ្នកគ្រប់គ្រង', 'gate.adminText': 'ទំព័រនេះសម្រាប់តែអ្នកគ្រប់គ្រងប្រព័ន្ធប៉ុណ្ណោះ។', 'gate.backHome': 'ត្រឡប់ទៅទំព័រដើម',
@@ -265,33 +267,33 @@ const DEFAULT_HOTELS = [
 ].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status })).concat(EXTRA_PROVINCE_HOTELS);
 
 const HOTEL_PHOTOS = {
-  h1: { cover: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/821606495.jpg?k=ce62cb4cb2d3738a8023c5d2de7444e0aeb5a6b0beab3352facceb09abcf205b&o=', room: '' },
-  h2: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/28669410.jpg?k=c9253d06695bfb5a291ad8397699258eacc750f043df5df23a57865dcdb8f11d&o=', room: '' },
-  h3: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyJ8IoMw07ug0wcLmyqVPXrtVHZY7f-cvahaNw0VNgLgOA5Fkw3qMOAVvg&s=10', room: '' },
-  h4: { cover: 'https://img.oyster.com/production/Asia/Cambodia/Siem%20Reap%20Province/Siem%20Reap/Sokha%20Angkor%20Resort/Feature%20Image/siem_reap_hotels_sokha_angkor_resort_feature_image_2e2e5252af.webp', room: '' },
-  h5: { cover: 'https://www.mekongdolphintours.com/userfiles/thumb/R.jpg', room: '' },
-  h6: { cover: 'https://pix10.agoda.net/hotelImages/79097210/0/6fce1fb94687fcdeb1e241aa4d546e6d.jpeg?va=1&ce=3&s=702x392', room: '' },
+  h1: { cover: './assets/images/hotels/h1.jpg', room: '' },
+  h2: { cover: './assets/images/hotels/h2.jpg', room: '' },
+  h3: { cover: './assets/images/hotels/h3.jpg', room: '' },
+  h4: { cover: './assets/images/hotels/h4.jpg', room: '' },
+  h5: { cover: './assets/images/hotels/h5.jpg', room: '' },
+  h6: { cover: './assets/images/hotels/h6.jpg', room: '' },
   h7: { cover: './assets/images/hotels/h7.jpg', room: '' },
-  h8: { cover: 'https://pix8.agoda.net/hotelImages/99441363/0/6607dd08b8935a8a6836e629e1650322.jpg?ce=4&s=1024x768', room: '' },
-  h9: { cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIhaxHpQ0srnjKGYD1UVqKRVbIJEVCCKhSUXr_N6dQEZ__KLSEdyEmCU&s=10', room: '' },
-  h10: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/d2/cb/e5/caption.jpg?w=1200&h=-1&s=1', room: '' },
-  h11: { cover: 'https://images.trvl-media.com/lodging/19000000/18810000/18806100/18806025/faf8e685.jpg?impolicy=fcrop&w=357&h=201&p=1&q=medium', room: '' },
+  h8: { cover: './assets/images/hotels/h8.jpg', room: '' },
+  h9: { cover: './assets/images/hotels/h9.jpg', room: '' },
+  h10: { cover: './assets/images/hotels/h10.jpg', room: '' },
+  h11: { cover: './assets/images/hotels/h11.jpg', room: '' },
   h12: { cover: './assets/images/hotels/h12.jpg', room: '' },
   h13: { cover: './assets/images/hotels/h13.jpg', room: '' },
-  h14: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max500/606751898.jpg?k=308a22aa06b998e3cd6886d424f1db2edbdc39f7384b1efe5e4817025e018050&o=&hp=1', room: '' },
+  h14: { cover: './assets/images/hotels/h14.jpg', room: '' },
   h15: { cover: './assets/images/hotels/h15.jpg', room: '' },
   h16: { cover: './assets/images/hotels/h16.jpg', room: '' },
-  h17: { cover: 'https://media-cdn.tripadvisor.com/media/photo-s/1c/1c/1f/6e/hotel-building.jpg', room: '' },
+  h17: { cover: './assets/images/hotels/h17.jpg', room: '' },
   h18: { cover: './assets/images/hotels/h18.jpg', room: '' },
   h19: { cover: './assets/images/hotels/h19.jpg', room: '' },
   h20: { cover: './assets/images/hotels/h20.jpg', room: '' },
   h21: { cover: './assets/images/hotels/h21.jpg', room: '' },
   h22: { cover: './assets/images/hotels/h22.jpg', room: '' },
-  h23: { cover: 'https://www.cambotours.com/userfiles/hotels/g-mekong-hotel.jpg', room: '' },
-  h24: { cover: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/265453060.jpg?k=13c2bfc0ee28c160ebe80bf1becc6c5079e994a94d9f78d43186d86fd55ed9da&o=', room: '' },
+  h23: { cover: './assets/images/hotels/h23.jpg', room: '' },
+  h24: { cover: './assets/images/hotels/h24.jpg', room: '' },
   h25: { cover: './assets/images/hotels/h25.jpg', room: '' },
   h26: { cover: './assets/images/hotels/h26.jpg', room: '' },
-  h27: { cover: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/48/86/db/pursat-riverside-hotel.jpg?w=1200&h=-1&s=1', room: '' }
+  h27: { cover: './assets/images/hotels/h27.jpg', room: '' }
 };
 const ROOM_PHOTOS = {
   standard: 'photo-1611892440504-42a792e24d32',
@@ -390,12 +392,13 @@ const ROOM_IMAGE_OVERRIDES = {
 function addRoomPresentation(rooms) {
   const hotelCounts = {};
   return rooms.map(room => {
-    hotelCounts[room.hotelId] = (hotelCounts[room.hotelId] || 0) + 1;
+    const roomIndex = hotelCounts[room.hotelId] || 0;
+    hotelCounts[room.hotelId] = roomIndex + 1;
     const defaultImageUrl = uniqueRoomImageUrl(room.id, room.price);
     const overrideImageUrl = ROOM_IMAGE_OVERRIDES[room.id];
     return {
       ...room,
-      roomNumber: room.roomNumber || String(100 + hotelCounts[room.hotelId]),
+      roomNumber: String(roomIndex < 9 ? 101 + roomIndex : 200 + roomIndex - 9),
       imageUrl: !room.imageUrl || room.imageUrl.includes('picsum') || (overrideImageUrl && room.imageUrl !== overrideImageUrl)
         ? overrideImageUrl || defaultImageUrl
         : room.imageUrl
@@ -593,7 +596,7 @@ function handleImageFallback(image) {
   }
 }
 function handleImageQuality(image) {
-  // Small hotel images are valid. Only image-loading errors should trigger fallback.
+  if (!image.hasAttribute('data-province-photo') && image.naturalWidth && image.naturalWidth < 480) handleImageFallback(image);
 }
 function todayISO() { const n = new Date(), d = new Date(n.getTime() - n.getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10) }
 function addDaysISO(iso, days) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10) }
@@ -613,7 +616,7 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
+function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function saveFavorites() { try { localStorage.setItem(KEYS.favorites, JSON.stringify(state.favorites)) } catch (e) { toast(t('toast.storage'), 'error') } }
@@ -651,7 +654,44 @@ function setLanguage(lang) {
 function setTheme(theme) { state.theme = theme === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; $('#themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙'; $('#themeToggle').setAttribute('aria-label', t(state.theme === 'dark' ? 'nav.switchLight' : 'nav.switchDark')); try { localStorage.setItem(KEYS.theme, state.theme) } catch (e) { toast(t('toast.storage'), 'error') } }
 function safeGetEmail() { try { return localStorage.getItem(KEYS.email) || '' } catch (e) { return '' } }
 function safeSetEmail(v) { try { localStorage.setItem(KEYS.email, v) } catch (e) { } }
-function getAuthEmail(role) { try { return (localStorage.getItem(AUTH_KEYS[role]) || '').trim().toLowerCase() } catch (e) { return '' } }
+function readUserSession() {
+  try {
+    const session = JSON.parse(localStorage.getItem(KEYS.session) || 'null');
+    return session && typeof session === 'object' ? session : {};
+  } catch (e) { return {} }
+}
+function saveUserSession(email, profilePhoto = '') {
+  const current = readUserSession();
+  const session = { email: email.trim().toLowerCase(), profilePhoto: profilePhoto || current.profilePhoto || '', signedIn: true };
+  localStorage.setItem(KEYS.session, JSON.stringify(session));
+  return session;
+}
+function loadUsers() {
+  try {
+    const users = JSON.parse(localStorage.getItem(KEYS.users) || '{}');
+    return users && typeof users === 'object' && !Array.isArray(users) ? users : {};
+  } catch (e) { return {} }
+}
+function saveUsers(users) {
+  try {
+    localStorage.setItem(KEYS.users, JSON.stringify(users));
+    return true;
+  } catch (e) { return false }
+}
+async function hashPassword(password) {
+  const bytes = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+function getAuthEmail(role) {
+  try {
+    if (role === 'user') {
+      const session = readUserSession();
+      if (session.signedIn && session.email) return session.email.trim().toLowerCase();
+    }
+    return (localStorage.getItem(AUTH_KEYS[role]) || '').trim().toLowerCase();
+  } catch (e) { return '' }
+}
 function isGuest() { return !isUser() && !isPartner() && !isAdmin() }
 function isUser() { return !!getAuthEmail('user') }
 function isPartner() { return !!getAuthEmail('partner') }
@@ -661,21 +701,65 @@ function hasPartnerAccess() { return isPartner() || isAdmin() }
 function saveAuthEmail(role, email) {
   try {
     localStorage.setItem(AUTH_KEYS[role], email);
+    if (role === 'user') saveUserSession(email);
     Object.keys(AUTH_KEYS).filter(otherRole => otherRole !== role).forEach(otherRole => localStorage.removeItem(AUTH_KEYS[otherRole]));
     return true;
   } catch (e) { toast(t('toast.storage'), 'error'); return false }
 }
-function clearAuthEmail(role) { try { localStorage.removeItem(AUTH_KEYS[role]); return true } catch (e) { toast(t('toast.storage'), 'error'); return false } }
+function clearAuthEmail(role) {
+  try {
+    localStorage.removeItem(AUTH_KEYS[role]);
+    if (role === 'user') localStorage.removeItem(KEYS.session);
+    return true;
+  } catch (e) { toast(t('toast.storage'), 'error'); return false }
+}
+function profileInitials(email) {
+  const local = String(email || '').split('@')[0].replace(/[^a-z0-9]/gi, ' ').trim();
+  if (!local) return 'P';
+  const words = local.split(/\s+/).filter(Boolean);
+  return words.length > 1 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : words[0][0].toUpperCase();
+}
+function renderProfileMenu(email) {
+  const session = readUserSession();
+  const photo = session.profilePhoto || '';
+  const initial = profileInitials(email);
+  $('#profileEmail').textContent = email;
+  $('#profileAvatarInitial').textContent = initial;
+  $('#profileAvatarInitial').hidden = !!photo;
+  $('#profileAvatarImage').hidden = !photo;
+  if (photo) $('#profileAvatarImage').src = photo;
+  else $('#profileAvatarImage').removeAttribute('src');
+  $('#profileAvatar').setAttribute('aria-label', email);
+  closeProfileDropdown();
+}
+function closeProfileDropdown() {
+  $('#profileDropdown').hidden = true;
+  $('#profileAvatar').setAttribute('aria-expanded', 'false');
+}
+function saveProfilePhoto(dataUrl) {
+  const email = getAuthEmail('user');
+  if (!email) return false;
+  try {
+    saveUserSession(email, dataUrl);
+    syncAuthUI();
+    return true;
+  } catch (e) {
+    toast(t('toast.storage'), 'error');
+    return false;
+  }
+}
 function syncAuthUI() {
   const role = currentRole(), email = role === 'guest' ? '' : getAuthEmail(role);
   const icons = { user: '👤', partner: '🏨', admin: '🛡️' };
   $('#siteHeader').classList.toggle('is-authenticated', role !== 'guest');
   $('#loginOpen').hidden = role !== 'guest';
-  $('#userSignedIn').hidden = role === 'guest';
+  $('#profileMenu').hidden = role !== 'user';
+  $('#userSignedIn').hidden = role === 'guest' || role === 'user';
   $('#userSignedIn').textContent = role === 'guest' ? '' : `${icons[role]} ${t(`role.${role}`)} · ${email}`;
   $('#userSignedIn').setAttribute('aria-label', role === 'guest' ? '' : `${t('role.signedInAs')} ${t(`role.${role}`)} ${email}`);
-  $('#userLogout').hidden = role === 'guest';
+  $('#userLogout').hidden = role === 'guest' || role === 'user';
   $('#userLogout').textContent = t('header.logout');
+  if (role === 'user') renderProfileMenu(email);
   $('#partnerToolbarLabel').textContent = role === 'admin' ? t('nav.adminPartner') : t('login.partner');
   $$('[data-role-nav]').forEach(link => { link.hidden = !link.dataset.roleNav.split(/\s+/).includes(role) });
   $('#partnerNavBadge').hidden = !isPartner();
@@ -702,7 +786,7 @@ function fillDemoRole(role) {
   const error = form.querySelector('[data-auth-error]');
   error.hidden = true;
 }
-function submitAuthForm(form) {
+async function submitAuthForm(form) {
   let role = form.dataset.authRole;
   const emailInput = form.elements.email;
   const email = emailInput.value.trim().toLowerCase();
@@ -711,6 +795,23 @@ function submitAuthForm(form) {
   let valid = false;
   if (role === 'user') {
     if (!isEmail(email)) { showAuthError(error, 'validation.email'); return }
+    if (password.length < 6) { showAuthError(error, 'validation.password'); return }
+    let passwordHash;
+    try {
+      passwordHash = await hashPassword(password);
+    } catch (e) {
+      showAuthError(error, 'auth.storageError');
+      return;
+    }
+    const users = loadUsers();
+    if (users[email] && users[email] !== passwordHash) {
+      showAuthError(error, 'login.wrongPassword');
+      return;
+    }
+    if (!users[email]) {
+      users[email] = passwordHash;
+      if (!saveUsers(users)) { showAuthError(error, 'auth.storageError'); return }
+    }
     if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
     safeSetEmail(email);
     valid = true;
@@ -870,7 +971,7 @@ function hotelCard(h, surface = 'hotels') {
   const room = availableRoomForHotel(h) || state.rooms.filter(r => r.hotelId === h.id).sort((a, b) => a.price - b.price)[0];
   const stats = reviewStats(h.id), rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
   const expanded = state.detailHotelId === h.id && state.detailSurface === surface;
-  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
+  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-province-badge">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><div class="hotel-price"><strong>${money(room ? room.price : h.priceFrom)}</strong><span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-view-hotel="${escapeHtml(h.id)}" aria-expanded="${expanded}">${t(expanded ? 'hotel.hideRooms' : 'hotel.viewRooms')}</button></div></div></article>`;
 }
 function renderNotice() { const n = $('#roomsNotice'); if (!state.search) { n.hidden = true; n.innerHTML = ''; return } const province = provinceById(state.search.provinceId); n.hidden = false; n.innerHTML = `${t('form.province')}: <strong>${state.search.provinceId === 'all' ? t('filters.all') : escapeHtml(state.lang === 'km' ? province?.nameKh : province?.nameEn) || t('filters.all')}</strong> · ${formatDate(state.search.checkIn)} → ${formatDate(state.search.checkOut)} · ${state.search.guests} ${t('common.guests')} <button class="btn btn-sm btn-ghost" type="button" data-clear-search style="margin-left:.5rem">${state.lang === 'km' ? 'សម្អាតការស្វែងរក' : 'Clear search'}</button>` }
 function renderExpandedHotelCard(surface) {
@@ -917,7 +1018,7 @@ function renderFavorites() {
   empty.hidden = hotels.length > 0;
 }
 function renderHomeHotels() { const hotels = state.hotels.filter(h => h.status === 'approved'); $('#trendingHotels').innerHTML = hotels.slice().sort((a, b) => reviewStats(b.id).average - reviewStats(a.id).average).slice(0, 3).map(h => hotelCard(h, 'trending')).join(''); $('#newHotels').innerHTML = hotels.slice(-3).reverse().map(h => hotelCard(h, 'new')).join(''); renderExpandedHotelCard('trending'); renderExpandedHotelCard('new') }
-function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
+function roomCard(r) { const h = hotelById(r.hotelId), p = provinceById(r.provinceId); return `<article class="room-card"><div class="room-media"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="${escapeHtml(r.name)} at ${escapeHtml(h.name)}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${favoriteButton(h.id, true)}</div><div class="room-body"><h3>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</h3><p class="hotel-location">${escapeHtml(h.name)} · ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</p><div class="amenities">${r.amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div><strong>${money(r.price)}</strong> <span>${t('hotel.night')}</span></div><button class="btn btn-navy btn-sm" type="button" data-book="${r.id}">${t('hotel.bookNow')}</button></div></div></article>` }
 function renderHotelDetail(id, target) {
   const h = hotelById(id);
   if (!h) return;
@@ -939,7 +1040,7 @@ function renderHotelDetail(id, target) {
   detail.innerHTML = `
     <article class="hotel-detail">
       <div class="hotel-detail-hero">
-        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="handleImageFallback(this)">
+        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
       </div>
       <div class="hotel-detail-content">
         <header class="hotel-detail-header">
@@ -1252,8 +1353,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#loginOpen').addEventListener('click', () => openModal('#loginModal'));
   $('#userSignedIn').addEventListener('click', () => navigate(currentRole() === 'partner' ? 'partner' : currentRole() === 'admin' ? 'admin' : 'my'));
   $('#userLogout').addEventListener('click', () => { if (!isGuest()) logoutRole(currentRole()) });
+  $('#profilePhotoInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 2 * 1024 * 1024) {
+      toast(t('profile.imageError'), 'error');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (saveProfilePhoto(reader.result)) closeProfileDropdown();
+      e.target.value = '';
+    };
+    reader.onerror = () => {
+      toast(t('profile.imageError'), 'error');
+      e.target.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') $$('.modal.is-open').forEach(m => m.id === 'hotelDetailModal' ? closeHotelDetail() : closeModal('#' + m.id));
+    if (e.key === 'Escape') {
+      closeProfileDropdown();
+      $$('.modal.is-open').forEach(m => m.id === 'hotelDetailModal' ? closeHotelDetail() : closeModal('#' + m.id));
+    }
     const province = e.target instanceof Element ? e.target.closest('[data-province][role="button"]') : null;
     if (province && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); province.click() }
   });
@@ -1294,6 +1417,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.addEventListener('click', e => {
     const target = e.target;
+    if (!target.closest('#profileMenu')) closeProfileDropdown();
+    const passwordToggle = target.closest('[data-password-toggle]');
+    if (passwordToggle) {
+      const input = $('#' + passwordToggle.dataset.passwordToggle);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      passwordToggle.setAttribute('aria-label', t(show ? 'login.hidePassword' : 'login.showPassword'));
+      passwordToggle.dataset.i18nAria = show ? 'login.hidePassword' : 'login.showPassword';
+      return;
+    }
+    if (target.closest('#profileAvatar')) {
+      const dropdown = $('#profileDropdown');
+      const open = dropdown.hidden;
+      dropdown.hidden = !open;
+      $('#profileAvatar').setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (target.closest('#changePhoto')) {
+      $('#profilePhotoInput').click();
+      return;
+    }
+    if (target.closest('#profileBookings')) {
+      closeProfileDropdown();
+      navigate('my');
+      return;
+    }
+    if (target.closest('#profileSignOut')) {
+      closeProfileDropdown();
+      logoutRole('user');
+      return;
+    }
     const copyCode = target.closest('[data-copy-code]');
     if (copyCode) { copyBookingCode(copyCode.dataset.copyCode); return }
     const printReceipt = target.closest('[data-print-receipt]');
