@@ -26,10 +26,12 @@ const API = (() => {
     if (typeof toast === 'function') toast(lang === 'km' ? km : en, type);
   };
 
-  async function request(path, { method = 'GET', body } = {}) {
+  async function request(path, { method = 'GET', body, headers = {} } = {}) {
+    const requestHeaders = { ...headers };
+    if (body) requestHeaders['Content-Type'] = 'application/json';
     const res = await fetch(BASE + path, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: Object.keys(requestHeaders).length ? requestHeaders : undefined,
       body: body ? JSON.stringify(body) : undefined
     });
     const data = await res.json().catch(() => ({}));
@@ -89,11 +91,20 @@ const API = (() => {
 
     // Bookings
     async createBooking(booking) {
-      const saved = await sync(() => request('/bookings', { method: 'POST', body: booking }));
-      if (saved && (saved.id !== booking.id || saved.bookingCode !== booking.bookingCode)) {
-        Object.assign(booking, saved);          // server picked different codes
+      if (!online) return;
+      const saved = await request('/bookings', { method: 'POST', body: booking });
+      if (saved) {
+        Object.assign(booking, saved);
         if (typeof saveBookings === 'function') saveBookings();
       }
+    },
+    async confirmBookingPayment(id, adminKey) {
+      if (!online) return null;
+      return request(`/bookings/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: { status: 'confirmed' },
+        headers: { 'X-Admin-Payment-Key': adminKey }
+      });
     },
     updateBooking: b => sync(() => request(`/bookings/${encodeURIComponent(b.id)}`, {
       method: 'PATCH',
