@@ -74,13 +74,24 @@ CREATE TABLE IF NOT EXISTS bookings (
   request       TEXT NOT NULL DEFAULT '',
   nights        INTEGER NOT NULL CHECK (nights >= 1),
   total         INTEGER NOT NULL CHECK (total >= 0),
-  status        TEXT NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
+  payment_amount NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK (payment_amount >= 0),
+  payment_currency TEXT NOT NULL DEFAULT 'USD' CHECK (payment_currency IN ('USD', 'KHR')),
+  payment_reference TEXT NOT NULL DEFAULT '',
+  status        TEXT NOT NULL DEFAULT 'confirmed',
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK (check_out > check_in)
 );
 ALTER TABLE bookings ADD COLUMN IF NOT EXISTS room_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_amount NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK (payment_amount >= 0);
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_currency TEXT NOT NULL DEFAULT 'USD' CHECK (payment_currency IN ('USD', 'KHR'));
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_reference TEXT NOT NULL DEFAULT '';
+ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_status_check;
+ALTER TABLE bookings ADD CONSTRAINT bookings_status_check
+  CHECK (status IN ('pending_payment', 'confirmed', 'cancelled'));
 CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(email);
 CREATE INDEX IF NOT EXISTS idx_bookings_room_dates ON bookings(room_id, check_in, check_out);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_bookings_payment_reference
+  ON bookings(payment_reference) WHERE payment_reference <> '';
 
 CREATE TABLE IF NOT EXISTS reviews (
   seq        BIGINT GENERATED ALWAYS AS IDENTITY,
