@@ -24,6 +24,7 @@ router.post('/auth/login', wrap(auth.login));
 
 router.get('/admin/partners', requireAuth, requireRole('admin'), wrap(admin.listPartners));
 router.post('/admin/partners', requireAuth, requireRole('admin'), wrap(admin.createPartner));
+router.patch('/admin/partners/:id/status', requireAuth, requireRole('admin'), wrap(admin.updatePartnerStatus));
 router.patch('/admin/hotels/:id/status', requireAuth, requireRole('admin'), wrap(admin.updateHotelStatus));
 
 router.get('/partner/hotels', requireAuth, requireRole('partner'), wrap(partner.listHotels));

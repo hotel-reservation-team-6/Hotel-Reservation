@@ -18,9 +18,39 @@ CREATE TABLE IF NOT EXISTS users (
   name          TEXT NOT NULL,
   email         TEXT NOT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
-  role          TEXT NOT NULL CHECK (role IN ('guest', 'partner', 'admin')),
+  role          TEXT NOT NULL DEFAULT 'guest'
+                CHECK (role IN ('guest', 'partner', 'admin')),
+  status        TEXT NOT NULL DEFAULT 'approved'
+                CHECK (status IN ('pending', 'approved', 'rejected', 'suspended')),
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE users ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'approved'
+  CHECK (status IN ('pending', 'approved', 'rejected', 'suspended'));
+ALTER TABLE users ALTER COLUMN role SET DEFAULT 'guest';
+ALTER TABLE users ALTER COLUMN status SET DEFAULT 'approved';
+UPDATE users SET status='pending' WHERE role='partner' AND status='approved';
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('guest', 'partner', 'admin'));
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_status_check;
+ALTER TABLE users ADD CONSTRAINT users_status_check
+  CHECK (status IN ('pending', 'approved', 'rejected', 'suspended'));
+
+CREATE OR REPLACE FUNCTION set_partner_user_status()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.role = 'partner'
+     AND NEW.status = 'approved'
+     AND COALESCE(current_setting('app.allow_partner_approved', true), '') <> 'true'
+  THEN
+    NEW.status := 'pending';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS trg_set_partner_user_status ON users;
+CREATE TRIGGER trg_set_partner_user_status
+BEFORE INSERT ON users
+FOR EACH ROW EXECUTE FUNCTION set_partner_user_status();
 
 CREATE TABLE IF NOT EXISTS hotels (
   seq         BIGINT GENERATED ALWAYS AS IDENTITY,

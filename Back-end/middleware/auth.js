@@ -18,6 +18,9 @@ function requireRole(...roles) {
     if (!req.user || !roles.includes(req.user.role)) {
       return next(new HttpError(403, 'You do not have permission for this action.'));
     }
+    if (req.user.role === 'partner' && req.user.status !== 'approved') {
+      return next(new HttpError(403, 'Your partner account is pending admin approval. Please wait until an admin approves it.'));
+    }
     next();
   };
 }
