@@ -17,8 +17,13 @@
   --shadow: 0 18px 40px rgba(11, 33, 64, .09);
   --shadow-sm: 0 6px 18px rgba(11, 33, 64, .08);
   --transition: 220ms cubic-bezier(.4, 0, .2, 1);
-  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font: "Battambang", "Noto Sans Khmer", "Khmer OS", sans-serif;
   --font-display: Georgia, "Times New Roman", serif
+}
+
+html[lang="en"] {
+  --font: "Alegreya", Georgia, serif;
+  --font-display: "Alegreya", Georgia, serif
 }
 
 * {
