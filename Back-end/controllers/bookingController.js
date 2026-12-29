@@ -125,7 +125,7 @@ exports.create = async (req, res) => {
        FROM rooms r
        JOIN hotels h ON h.id = r.hotel_id
        JOIN provinces p ON p.id = r.province_id
-       WHERE r.id = $1
+       WHERE r.id = $1 AND r.available=true
        FOR UPDATE OF r`,
       [b.roomId]
     );

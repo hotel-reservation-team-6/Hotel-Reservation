@@ -113,7 +113,7 @@ const I18N = {
     'empty.hotels': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.', 'empty.bookings': 'No bookings found for this email yet.', 'empty.admin': 'No bookings yet.',
     'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.password': 'Password must be at least 6 characters.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
     'toast.saved': 'Review saved. Thank you!', 'toast.favoriteAdded': 'Added to favorites.', 'toast.favoriteRemoved': 'Removed from favorites.', 'toast.reviewRequired': 'Please provide a rating and review.', 'toast.reviewDuplicate': 'You have already reviewed this hotel.', 'toast.storage': 'Storage is unavailable — changes may not persist.', 'toast.roomsStorage': 'Storage is unavailable — rooms will not persist.', 'toast.bookingsStorage': 'Storage is unavailable — bookings will not persist.', 'toast.roomDeleted': 'Room deleted.', 'toast.roomSaved': 'Room saved.', 'toast.bookingUpdated': 'Booking updated.', 'toast.bookingCancelled': 'Booking cancelled.', 'toast.comingSoon': 'Coming with back-end', 'toast.roomValidation': 'Complete room name, price, capacity and units.',
-    'login.title': 'Sign in', 'login.user': 'Guest', 'login.partner': 'Partner', 'login.admin': 'Admin', 'login.email': 'Email', 'login.password': 'Password', 'login.passwordPlaceholder': 'At least 6 characters', 'login.showPassword': 'Show password', 'login.hidePassword': 'Hide password', 'login.submit': 'Sign in', 'login.logout': 'Logout', 'login.continueGuest': 'Continue as Guest', 'login.continueEmail': 'Continue with email', 'login.fillDemoPartner': 'Fill Demo Partner', 'login.fillDemoAdmin': 'Fill Demo Admin', 'login.ownerLink': 'Are you a hotel owner? List your property', 'login.wrongCredentials': 'The email or password is incorrect.', 'login.wrongPassword': 'The password is incorrect for this email.', 'login.signedInAs': 'Signed in as', 'login.adminOnly': 'Sign in with the platform admin account to view this dashboard.', 'login.partnerOnly': 'Sign in with a hotel partner account to access partner tools.', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'Partner password', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'Admin password', 'login.userHint': 'Enter your email and password to save favorites and access your bookings.',
+    'login.title': 'Sign in', 'login.user': 'Guest', 'login.partner': 'Partner', 'login.admin': 'Admin', 'login.email': 'Email', 'login.password': 'Password', 'login.passwordPlaceholder': 'At least 6 characters', 'login.showPassword': 'Show password', 'login.hidePassword': 'Hide password', 'login.submit': 'Sign in', 'login.logout': 'Logout', 'login.continueGuest': 'Continue as Guest', 'login.continueEmail': 'Continue with email', 'login.fillDemoPartner': 'Fill Demo Partner', 'login.fillDemoAdmin': 'Fill Demo Admin', 'login.ownerLink': 'Are you a hotel owner? List your property', 'login.wrongCredentials': 'The email or password is incorrect.', 'login.wrongPassword': 'The password is incorrect for this email.', 'login.pendingApproval': 'Your partner account is pending admin approval. Please wait until an admin approves it.', 'login.signedInAs': 'Signed in as', 'login.adminOnly': 'Sign in with the platform admin account to view this dashboard.', 'login.partnerOnly': 'Sign in with a hotel partner account to access partner tools.', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'Partner password', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'Admin password', 'login.userHint': 'Enter your email and password to save favorites and access your bookings.',
     'profile.changePhoto': 'Change Photo', 'profile.myBookings': 'My Bookings', 'profile.signOut': 'Sign out', 'profile.imageError': 'Please choose a local image smaller than 2 MB.',
     'role.guest': 'Guest', 'role.user': 'Guest', 'role.partner': 'Partner', 'role.admin': 'Admin', 'role.signedInAs': 'Signed in as',
     'header.login': 'Sign In', 'header.logout': 'Logout',
@@ -130,7 +130,7 @@ const I18N = {
     'partner.bookingsPlaceholder': 'Hotel booking management will appear here once a partner property is registered.',
     'review.verifiedOnly': 'Only guests who have booked this property can leave a review.',
     'admin.shortcut': 'Open admin sign-in',
-    'partner.demoNotice': 'Partner tools are a demonstration; property registration is not yet available.',
+    'partner.demoNotice': 'Submit new hotels for admin approval, manage your rooms and prices, and track guest bookings for your properties.',
     'partner.activeProperty': 'Active Property', 'partner.propertySummary': 'Property Summary', 'partner.partnerName': 'Partner Name', 'partner.totalRooms': 'Total Rooms', 'partner.manageRooms': 'Manage Rooms', 'partner.addHotel': '+ Add Hotel', 'partner.addHotelTitle': 'Add Hotel / Property', 'partner.addRoom': '+ Add Room', 'partner.editRoom': 'Edit Room', 'partner.roomNumber': 'Room Number', 'partner.roomName': 'Room Name', 'partner.roomType': 'Room Type', 'partner.priceUsd': 'Price USD / night', 'partner.maxGuests': 'Max Guests', 'partner.available': 'Available', 'partner.availability': 'Availability', 'partner.availableNow': 'Available', 'partner.unavailable': 'Unavailable', 'partner.toggleAvailability': 'Toggle Availability', 'partner.noRooms': 'No rooms have been added for this property yet.', 'partner.noProperties': 'No partner properties are available.', 'partner.hotelBookings': 'Hotel Bookings', 'partner.bookingsSubtitle': 'Demo bookings matching the active hotel property.', 'partner.bookingCode': 'Booking Code', 'partner.guest': 'Guest', 'partner.dates': 'Dates', 'partner.bookingTotal': 'Total', 'partner.noBookings': 'No demo bookings match this hotel yet.', 'partner.saveRoom': 'Save Room', 'partner.saveHotel': 'Save Hotel', 'partner.imageUrl': 'Image URL (optional)', 'partner.description': 'Description (optional)', 'partner.hotelSaved': 'Hotel saved pending admin approval.', 'partner.roomNumberRequired': 'Enter a room number.', 'partner.roomNameRequired': 'Enter a room name.', 'partner.priceRequired': 'Enter a valid nightly price.', 'partner.capacityRequired': 'Enter at least 1 guest.', 'partner.roomSaved': 'Room saved.', 'partner.roomDeleted': 'Room deleted.',
     'partner.managementTitle': 'Hotels & Partners', 'partner.managementSubtitle': 'Manage partner profiles, property details, and review status.', 'partner.addPartner': '+ Add Partner', 'partner.totalPartners': 'Total Partners', 'partner.approved': 'Approved', 'partner.pendingReview': 'Pending Review', 'partner.searchPlaceholder': 'Search partner, email, or hotel', 'partner.allProvinces': 'All Provinces', 'partner.allStatuses': 'All Statuses', 'partner.pending': 'Pending', 'partner.partner': 'Partner', 'partner.hotelProperty': 'Hotel / Property', 'partner.location': 'Location', 'partner.rooms': 'Rooms', 'partner.status': 'Status', 'partner.actions': 'Actions', 'partner.approve': 'Approve', 'partner.setPending': 'Set Pending', 'partner.delete': 'Delete', 'partner.addPartnerTitle': 'Add Partner', 'partner.fullName': 'Partner Full Name', 'partner.emailAddress': 'Email Address', 'partner.hotelName': 'Hotel / Property Name', 'partner.province': 'Province', 'partner.address': 'Street / Area Address', 'partner.initialRooms': 'Initial Rooms Count', 'partner.statusLabel': 'Status', 'partner.cancel': 'Cancel', 'partner.save': 'Save Partner', 'partner.selectProvince': 'Select province', 'partner.empty': 'No partners match these filters.', 'partner.saved': 'Partner saved.', 'partner.deleted': 'Partner deleted.', 'partner.nameRequired': 'Enter the partner full name.', 'partner.emailRequired': 'Enter a valid email address.', 'partner.hotelRequired': 'Enter the hotel or property name.', 'partner.provinceRequired': 'Select a province.', 'partner.addressRequired': 'Enter a street or area address.', 'partner.roomsRequired': 'Enter at least 1 room.',
     'demo.badge': 'Demo mode · bookings are stored in this browser',
@@ -169,7 +169,7 @@ const I18N = {
     'empty.hotels': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។', 'empty.bookings': 'មិនមានការកក់សម្រាប់អ៊ីមែលនេះទេ។', 'empty.admin': 'មិនទាន់មានការកក់ទេ។',
     'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.password': 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
     'toast.saved': 'បានរក្សាទុកការវាយតម្លៃ។ សូមអរគុណ!', 'toast.favoriteAdded': 'បានបន្ថែមទៅចំណូលចិត្ត។', 'toast.favoriteRemoved': 'បានលុបចេញពីចំណូលចិត្ត។', 'toast.reviewRequired': 'សូមផ្តល់ពិន្ទុ និងមតិយោបល់។', 'toast.reviewDuplicate': 'អ្នកបានវាយតម្លៃសណ្ឋាគារនេះរួចហើយ។', 'toast.storage': 'មិនអាចប្រើឃ្លាំងទិន្នន័យបានទេ — ការផ្លាស់ប្តូរអាចមិនត្រូវបានរក្សាទុក។', 'toast.roomsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.bookingsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.roomDeleted': 'បានលុបបន្ទប់។', 'toast.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'toast.bookingUpdated': 'បានកែប្រែការកក់។', 'toast.bookingCancelled': 'បានលុបចោលការកក់។', 'toast.comingSoon': 'នឹងមានជាមួយផ្នែក Backend', 'toast.roomValidation': 'សូមបំពេញឈ្មោះបន្ទប់ តម្លៃ ចំណុះ និងចំនួនបន្ទប់។',
-    'login.title': 'ចូលប្រើ', 'login.user': 'ភ្ញៀវ', 'login.partner': 'ដៃគូ', 'login.admin': 'អ្នកគ្រប់គ្រង', 'login.email': 'អ៊ីមែល', 'login.password': 'ពាក្យសម្ងាត់', 'login.passwordPlaceholder': 'យ៉ាងតិច ៦ តួអក្សរ', 'login.showPassword': 'បង្ហាញពាក្យសម្ងាត់', 'login.hidePassword': 'លាក់ពាក្យសម្ងាត់', 'login.submit': 'ចូលប្រើ', 'login.logout': 'ចាកចេញ', 'login.continueGuest': 'បន្តជាភ្ញៀវ', 'login.continueEmail': 'បន្តដោយប្រើអ៊ីមែល', 'login.fillDemoPartner': 'បំពេញគណនីដៃគូសាកល្បង', 'login.fillDemoAdmin': 'បំពេញគណនីអ្នកគ្រប់គ្រងសាកល្បង', 'login.ownerLink': 'តើអ្នកជាម្ចាស់សណ្ឋាគារមែនទេ? ចុះបញ្ជីអចលនទ្រព្យរបស់អ្នក', 'login.wrongCredentials': 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។', 'login.wrongPassword': 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវសម្រាប់អ៊ីមែលនេះទេ។', 'login.signedInAs': 'បានចូលជា', 'login.adminOnly': 'ចូលដោយប្រើគណនីអ្នកគ្រប់គ្រង ដើម្បីមើលផ្ទាំងនេះ។', 'login.partnerOnly': 'ចូលដោយប្រើគណនីដៃគូសណ្ឋាគារ ដើម្បីប្រើឧបករណ៍ដៃគូ។', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'ពាក្យសម្ងាត់ដៃគូ', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង', 'login.userHint': 'បញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់ ដើម្បីរក្សាទុកចំណូលចិត្ត និងមើលការកក់។',
+    'login.title': 'ចូលប្រើ', 'login.user': 'ភ្ញៀវ', 'login.partner': 'ដៃគូ', 'login.admin': 'អ្នកគ្រប់គ្រង', 'login.email': 'អ៊ីមែល', 'login.password': 'ពាក្យសម្ងាត់', 'login.passwordPlaceholder': 'យ៉ាងតិច ៦ តួអក្សរ', 'login.showPassword': 'បង្ហាញពាក្យសម្ងាត់', 'login.hidePassword': 'លាក់ពាក្យសម្ងាត់', 'login.submit': 'ចូលប្រើ', 'login.logout': 'ចាកចេញ', 'login.continueGuest': 'បន្តជាភ្ញៀវ', 'login.continueEmail': 'បន្តដោយប្រើអ៊ីមែល', 'login.fillDemoPartner': 'បំពេញគណនីដៃគូសាកល្បង', 'login.fillDemoAdmin': 'បំពេញគណនីអ្នកគ្រប់គ្រងសាកល្បង', 'login.ownerLink': 'តើអ្នកជាម្ចាស់សណ្ឋាគារមែនទេ? ចុះបញ្ជីអចលនទ្រព្យរបស់អ្នក', 'login.wrongCredentials': 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។', 'login.wrongPassword': 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវសម្រាប់អ៊ីមែលនេះទេ។', 'login.pendingApproval': 'គណនីដៃគូរបស់អ្នកកំពុងរង់ចាំការអនុម័តពី Admin។ សូមរង់ចាំការអនុម័តជាមុនសិន។', 'login.signedInAs': 'បានចូលជា', 'login.adminOnly': 'ចូលដោយប្រើគណនីអ្នកគ្រប់គ្រង ដើម្បីមើលផ្ទាំងនេះ។', 'login.partnerOnly': 'ចូលដោយប្រើគណនីដៃគូសណ្ឋាគារ ដើម្បីប្រើឧបករណ៍ដៃគូ។', 'login.userEmail': 'you@example.com', 'login.partnerEmail': 'partner@homestay.com', 'login.partnerPassword': 'ពាក្យសម្ងាត់ដៃគូ', 'login.adminEmail': 'admin@homestay.com', 'login.adminPassword': 'ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង', 'login.userHint': 'បញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់ ដើម្បីរក្សាទុកចំណូលចិត្ត និងមើលការកក់។',
     'profile.changePhoto': 'ប្ដូររូបថត', 'profile.myBookings': 'ការកក់របស់ខ្ញុំ', 'profile.signOut': 'ចាកចេញ', 'profile.imageError': 'សូមជ្រើសរើសរូបភាពក្នុងម៉ាស៊ីនដែលតូចជាង ២ MB។',
     'role.guest': 'ភ្ញៀវ', 'role.user': 'ភ្ញៀវ', 'role.partner': 'ដៃគូ', 'role.admin': 'អ្នកគ្រប់គ្រង', 'role.signedInAs': 'បានចូលជា',
     'header.login': 'ចូលប្រើ', 'header.logout': 'ចាកចេញ',
@@ -186,7 +186,7 @@ const I18N = {
     'partner.bookingsPlaceholder': 'ឧបករណ៍គ្រប់គ្រងការកក់សណ្ឋាគារនឹងបង្ហាញនៅពេលបានចុះបញ្ជីអចលនទ្រព្យដៃគូ។',
     'review.verifiedOnly': 'មានតែភ្ញៀវដែលបានកក់អចលនទ្រព្យនេះប៉ុណ្ណោះដែលអាចសរសេរការវាយតម្លៃបាន។',
     'admin.shortcut': 'បើកការចូលអ្នកគ្រប់គ្រង',
-    'partner.demoNotice': 'ឧបករណ៍ដៃគូនេះជាការបង្ហាញសាកល្បង។ មិនទាន់អាចចុះបញ្ជីអចលនទ្រព្យបានទេ។',
+    'partner.demoNotice': 'ដាក់ស្នើសណ្ឋាគារថ្មីដើម្បីឱ្យ Admin អនុម័ត គ្រប់គ្រងបន្ទប់ និងតម្លៃ ព្រមទាំងតាមដានការកក់របស់ភ្ញៀវ។',
     'partner.activeProperty': 'អចលនទ្រព្យសកម្ម', 'partner.propertySummary': 'សង្ខេបអចលនទ្រព្យ', 'partner.partnerName': 'ឈ្មោះដៃគូ', 'partner.totalRooms': 'បន្ទប់សរុប', 'partner.manageRooms': 'គ្រប់គ្រងបន្ទប់', 'partner.addHotel': '+ បន្ថែមសណ្ឋាគារ', 'partner.addHotelTitle': 'បន្ថែមសណ្ឋាគារ / អចលនទ្រព្យ', 'partner.addRoom': '+ បន្ថែមបន្ទប់', 'partner.editRoom': 'កែប្រែបន្ទប់', 'partner.roomNumber': 'លេខបន្ទប់', 'partner.roomName': 'ឈ្មោះបន្ទប់', 'partner.roomType': 'ប្រភេទបន្ទប់', 'partner.priceUsd': 'តម្លៃ USD / យប់', 'partner.maxGuests': 'ភ្ញៀវអតិបរមា', 'partner.available': 'អាចកក់', 'partner.availability': 'ភាពទំនេរ', 'partner.availableNow': 'អាចកក់', 'partner.unavailable': 'មិនទំនេរ', 'partner.toggleAvailability': 'ប្តូរភាពទំនេរ', 'partner.noRooms': 'មិនទាន់មានបន្ទប់សម្រាប់អចលនទ្រព្យនេះទេ។', 'partner.noProperties': 'មិនមានអចលនទ្រព្យដៃគូទេ។', 'partner.hotelBookings': 'ការកក់សណ្ឋាគារ', 'partner.bookingsSubtitle': 'ការកក់សាកល្បងដែលត្រូវនឹងអចលនទ្រព្យសកម្ម។', 'partner.bookingCode': 'លេខកូដការកក់', 'partner.guest': 'ភ្ញៀវ', 'partner.dates': 'កាលបរិច្ឆេទ', 'partner.bookingTotal': 'សរុប', 'partner.noBookings': 'មិនទាន់មានការកក់សាកល្បងសម្រាប់សណ្ឋាគារនេះទេ។', 'partner.saveRoom': 'រក្សាទុកបន្ទប់', 'partner.saveHotel': 'រក្សាទុកសណ្ឋាគារ', 'partner.imageUrl': 'URL រូបភាព (ស្រេចចិត្ត)', 'partner.description': 'ការពិពណ៌នា (ស្រេចចិត្ត)', 'partner.hotelSaved': 'បានរក្សាទុកសណ្ឋាគាររង់ចាំអ្នកគ្រប់គ្រងអនុម័ត។', 'partner.roomNumberRequired': 'បញ្ចូលលេខបន្ទប់។', 'partner.roomNameRequired': 'បញ្ចូលឈ្មោះបន្ទប់។', 'partner.priceRequired': 'បញ្ចូលតម្លៃរាល់យប់ត្រឹមត្រូវ។', 'partner.capacityRequired': 'បញ្ចូលយ៉ាងតិច ១ ភ្ញៀវ។', 'partner.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'partner.roomDeleted': 'បានលុបបន្ទប់។',
     'partner.managementTitle': 'សណ្ឋាគារ និងដៃគូ', 'partner.managementSubtitle': 'គ្រប់គ្រងព័ត៌មានដៃគូ អចលនទ្រព្យ និងស្ថានភាពពិនិត្យ។', 'partner.addPartner': '+ បន្ថែមដៃគូ', 'partner.totalPartners': 'ដៃគូសរុប', 'partner.approved': 'បានអនុម័ត', 'partner.pendingReview': 'រង់ចាំពិនិត្យ', 'partner.searchPlaceholder': 'ស្វែងរកដៃគូ អ៊ីមែល ឬសណ្ឋាគារ', 'partner.allProvinces': 'ខេត្តទាំងអស់', 'partner.allStatuses': 'ស្ថានភាពទាំងអស់', 'partner.pending': 'រង់ចាំ', 'partner.partner': 'ដៃគូ', 'partner.hotelProperty': 'សណ្ឋាគារ / អចលនទ្រព្យ', 'partner.location': 'ទីតាំង', 'partner.rooms': 'បន្ទប់', 'partner.status': 'ស្ថានភាព', 'partner.actions': 'សកម្មភាព', 'partner.approve': 'អនុម័ត', 'partner.setPending': 'កំណត់រង់ចាំ', 'partner.delete': 'លុប', 'partner.addPartnerTitle': 'បន្ថែមដៃគូ', 'partner.fullName': 'ឈ្មោះពេញលេញដៃគូ', 'partner.emailAddress': 'អាសយដ្ឋានអ៊ីមែល', 'partner.hotelName': 'ឈ្មោះសណ្ឋាគារ / អចលនទ្រព្យ', 'partner.province': 'ខេត្ត', 'partner.address': 'ផ្លូវ / តំបន់', 'partner.initialRooms': 'ចំនួនបន្ទប់ដំបូង', 'partner.statusLabel': 'ស្ថានភាព', 'partner.cancel': 'បោះបង់', 'partner.save': 'រក្សាទុកដៃគូ', 'partner.selectProvince': 'ជ្រើសរើសខេត្ត', 'partner.empty': 'មិនមានដៃគូដែលត្រូវនឹងតម្រងទេ។', 'partner.saved': 'បានរក្សាទុកដៃគូ។', 'partner.deleted': 'បានលុបដៃគូ។', 'partner.nameRequired': 'បញ្ចូលឈ្មោះពេញលេញដៃគូ។', 'partner.emailRequired': 'បញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។', 'partner.hotelRequired': 'បញ្ចូលឈ្មោះសណ្ឋាគារ ឬអចលនទ្រព្យ។', 'partner.provinceRequired': 'ជ្រើសរើសខេត្ត។', 'partner.addressRequired': 'បញ្ចូលផ្លូវ ឬតំបន់។', 'partner.roomsRequired': 'បញ្ចូលយ៉ាងតិច ១ បន្ទប់។',
     'demo.badge': 'របៀបសាកល្បង · ការកក់ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ',
@@ -209,10 +209,18 @@ const I18N = {
   }
   function partnerIdentityName(email) {
     if (email === DEMO_PARTNER_ACCOUNTS[0].email) return 'Demo Partner';
+    try {
+      const apiUser = JSON.parse(localStorage.getItem('khmerstay_api_user') || '{}');
+      if (apiUser.email === email && apiUser.name) return apiUser.name;
+    } catch (e) { }
     const partner = state.partners.find(item =>
       item.role === 'partner'
       && String(item.email || '').toLowerCase() === email);
     return partner?.partnerName || email.split('@')[0] || 'Partner';
+  }
+  function saveApiUser(user) {
+    try { localStorage.setItem('khmerstay_api_user', JSON.stringify(user || {})) } catch (e) { return false }
+    return true;
   }
   function openPartnerHotelModal() {
     $('#partnerHotelForm').reset();
@@ -253,6 +261,16 @@ const I18N = {
     };
     state.partners.push(partner);
     savePartners();
+    if (API.isOnline()) {
+      API.createPartnerHotel({ name, provinceId, address, description, imageUrl }).then(saved => {
+        if (saved?.id) {
+          partner.hotelId = saved.id;
+          partner.status = saved.status || 'pending';
+          savePartners();
+          renderPartnerProperties();
+        }
+      }).catch(() => toast(t('toast.bookingFailed'), 'error'));
+    }
     state.activePartnerId = partner.id;
     closeModal('#partnerHotelModal');
     renderPartnerProperties();
@@ -851,6 +869,21 @@ function getAuthEmail(role) {
     return (localStorage.getItem(AUTH_KEYS[role]) || '').trim().toLowerCase();
   } catch (e) { return '' }
 }
+function pendingLocalPartner(email) {
+  if (email === DEMO_PARTNER_ACCOUNTS[0].email) return null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEYS.partners) || '[]');
+    return Array.isArray(saved)
+      ? saved.find(partner =>
+        partner?.status === 'pending'
+        && String(partner.email || '').toLowerCase() === email
+        && String(partner.password || '').length > 0
+        && (partner.role === 'partner' || partner.demo === true))
+      : null;
+  } catch (e) {
+    return null;
+  }
+}
 function isGuest() { return !isUser() && !isPartner() && !isAdmin() }
 function isUser() { return !!getAuthEmail('user') }
 function isPartner() { return !!getAuthEmail('partner') }
@@ -985,6 +1018,30 @@ async function submitAuthForm(form) {
     safeSetEmail(email);
     valid = true;
   } else if (role === 'partner') {
+    if (pendingLocalPartner(email)) {
+      showAuthError(error, 'login.pendingApproval');
+      return;
+    }
+    let apiUser = null;
+    if (API.isOnline()) {
+      try {
+        const result = await API.authLogin({ email, password });
+        apiUser = result.user;
+        API.setToken(result.token);
+      } catch (apiError) {
+        if (apiError.status !== 401) {
+          showAuthError(error, 'toast.bookingFailed');
+          return;
+        }
+      }
+    }
+    if (apiUser) {
+      role = apiUser.role;
+      if (role !== 'partner') { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail('partner', apiUser.email)) { showAuthError(error, 'auth.storageError'); return }
+      saveApiUser(apiUser);
+      valid = true;
+    } else {
     const defaultPartner = DEMO_PARTNER_ACCOUNTS.find(account => account.email === email && account.password === password);
     const savedPartner = state.partners.find(partner =>
       partner.role === 'partner'
@@ -993,10 +1050,29 @@ async function submitAuthForm(form) {
     if (!defaultPartner && !savedPartner) { showAuthError(error, 'login.wrongCredentials'); return }
     if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
     valid = true;
+    }
   } else if (role === 'admin') {
-    if (email !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) { showAuthError(error, 'login.wrongCredentials'); return }
-    if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
-    valid = true;
+    let apiUser = null;
+    if (API.isOnline()) {
+      try {
+        const result = await API.authLogin({ email, password });
+        apiUser = result.user;
+        API.setToken(result.token);
+      } catch (apiError) {
+        if (apiError.status !== 401) { showAuthError(error, 'toast.bookingFailed'); return }
+      }
+    }
+    if (apiUser) {
+      role = apiUser.role;
+      if (role !== 'admin') { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail('admin', apiUser.email)) { showAuthError(error, 'auth.storageError'); return }
+      saveApiUser(apiUser);
+      valid = true;
+    } else {
+      if (email !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
+      valid = true;
+    }
   }
   if (!valid) {
     error.textContent = t('login.wrongCredentials');
@@ -1019,6 +1095,8 @@ function logoutRole(role) {
   if (role === 'current') role = currentRole();
   if (!AUTH_KEYS[role]) return;
   if (!clearAuthEmail(role)) return;
+  API.clearToken();
+  try { localStorage.removeItem('khmerstay_api_user') } catch (e) { }
   if (role === 'user' || !isUser()) {
     $('#myEmail').value = isUser() ? getAuthEmail('user') : '';
     renderMyBookings();
@@ -1528,7 +1606,31 @@ function activePartner() {
   state.activePartnerId = selected?.id || null;
   return selected || null;
 }
-function renderPartnerProperties() {
+async function renderPartnerProperties() {
+  if (API.isOnline()) {
+    try {
+      const apiHotels = await API.partnerHotels();
+      const email = getAuthEmail('partner');
+      const name = partnerIdentityName(email);
+      (Array.isArray(apiHotels) ? apiHotels : []).forEach(hotel => {
+        if (state.partners.some(partner => partner.hotelId === hotel.id)) return;
+        state.partners.push({
+          id: `api-hotel-${hotel.id}`,
+          hotelId: hotel.id,
+          partnerName: name,
+          email,
+          ownedByEmail: email,
+          hotelName: hotel.name,
+          provinceId: hotel.provinceId,
+          address: hotel.address || '',
+          rooms: 0,
+          status: hotel.status || 'pending',
+          demo: true
+        });
+      });
+      savePartners();
+    } catch (error) { }
+  }
   const partner = activePartner();
   const email = getAuthEmail('partner');
   const owned = state.partners.filter(item => item.ownedByEmail === email || (item.demo && String(item.email || '').toLowerCase() === email));
@@ -1553,11 +1655,17 @@ function renderPartnerProperties() {
   $('#partnerRoomsBody').innerHTML = addedRooms.map(room => `<tr><td><strong>${escapeHtml(room.roomNumber)}</strong></td><td>${escapeHtml(room.name)}</td><td>${escapeHtml(roomTypeLabel(room.type))}</td><td>${formatUsd(room.price)}</td><td>${room.capacity}</td><td><span class="partner-availability ${room.available ? 'is-available' : 'is-unavailable'}">${room.available ? t('partner.availableNow') : t('partner.unavailable')}</span></td><td><div class="partner-room-actions"><button class="btn btn-sm btn-ghost" type="button" data-partner-room-edit="${escapeHtml(room.id)}">${t('common.edit')}</button><button class="btn btn-sm btn-ghost" type="button" data-partner-room-toggle="${escapeHtml(room.id)}">${t('partner.toggleAvailability')}</button><button class="btn btn-sm btn-danger" type="button" data-partner-room-delete="${escapeHtml(room.id)}">${t('partner.delete')}</button></div></td></tr>`).join('');
   $('#partnerRoomsEmpty').hidden = addedRooms.length > 0;
 }
-function renderPartnerBookings() {
+async function renderPartnerBookings() {
   const partner = activePartner();
   const name = partner?.hotelName || '';
   $('#partnerBookingsProperty').textContent = name;
-  const bookings = partner ? state.bookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : [];
+  let bookings = partner ? state.bookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : [];
+  if (API.isOnline()) {
+    try {
+      const apiBookings = await API.partnerBookings();
+      bookings = Array.isArray(apiBookings) ? apiBookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : bookings;
+    } catch (error) { }
+  }
   $('#partnerBookingsBody').innerHTML = bookings.map(booking => `<tr><td><strong>${escapeHtml(booking.bookingCode || booking.id)}</strong></td><td>${escapeHtml(booking.guestName)}</td><td>${formatDate(booking.checkIn)} → ${formatDate(booking.checkOut)}</td><td>${booking.guests}</td><td>${money(booking.total)}</td><td><span class="partner-status partner-status-${booking.status === 'confirmed' ? 'approved' : 'pending'}">${booking.status === 'confirmed' ? t('partner.approved') : t('partner.pending')}</span></td></tr>`).join('');
   $('#partnerBookingsEmpty').hidden = bookings.length > 0;
 }
@@ -1598,6 +1706,18 @@ function onPartnerRoomSubmit(e) {
   if (index >= 0) state.partnerRooms[index] = room;
   else state.partnerRooms.push(room);
   savePartnerRooms();
+  if (API.isOnline()) {
+    const apiRoom = { hotelId: partner.hotelId, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, available: data.available };
+    const apiCall = id ? API.updatePartnerRoom(id, apiRoom) : API.createPartnerRoom(apiRoom);
+    apiCall.then(saved => {
+      if (saved?.id) {
+        const local = state.partnerRooms.find(item => item.id === (id || room.id));
+        if (local) local.id = saved.id;
+        savePartnerRooms();
+        renderPartnerProperties();
+      }
+    }).catch(() => toast(t('toast.bookingFailed'), 'error'));
+  }
   closeModal('#partnerRoomModal');
   renderPartnerProperties();
   toast(t('partner.roomSaved'), 'success');
@@ -1607,6 +1727,7 @@ function togglePartnerRoomAvailability(id) {
   if (!room) return;
   room.available = room.available === false;
   savePartnerRooms();
+  if (API.isOnline()) API.updatePartnerRoom(id, { roomNumber: room.roomNumber, name: room.name, type: room.type, price: room.price, capacity: room.capacity, available: room.available }).catch(() => toast(t('toast.bookingFailed'), 'error'));
   renderPartnerProperties();
 }
 function deletePartnerRoom(id) {
@@ -1615,11 +1736,15 @@ function deletePartnerRoom(id) {
   openConfirm(`${t('partner.delete')} ${room.name}?`, room.roomNumber, () => {
     state.partnerRooms = state.partnerRooms.filter(item => item.id !== id);
     savePartnerRooms();
+    if (API.isOnline()) API.deletePartnerRoom(id).catch(() => toast(t('toast.bookingFailed'), 'error'));
     renderPartnerProperties();
     toast(t('partner.roomDeleted'), 'success');
   });
 }
-function renderPartnerManagement() {
+async function renderPartnerManagement() {
+  if (API.isOnline()) {
+    try { await API.adminPartners() } catch (error) { }
+  }
   const approved = state.partners.filter(partner => partner.status === 'approved').length;
   const pending = state.partners.length - approved;
   $('#partnerKpiTotal').textContent = state.partners.length;
@@ -1652,7 +1777,7 @@ function openPartnerModal() {
   $('#partnerStatus').value = 'approved';
   openModal('#partnerModal');
 }
-function onPartnerSubmit(e) {
+async function onPartnerSubmit(e) {
   e.preventDefault();
   const data = { name: $('#partnerName').value.trim(), email: $('#partnerEmailInput').value.trim().toLowerCase(), password: $('#partnerPassword').value || 'partner123', hotelName: $('#partnerHotelName').value.trim(), provinceId: $('#partnerProvince').value, address: $('#partnerAddress').value.trim(), rooms: Number($('#partnerRooms').value), status: $('#partnerStatus').value };
   const errors = [];
@@ -1667,15 +1792,26 @@ function onPartnerSubmit(e) {
   if (errors.length) return;
   state.partners.push({ id: `partner-${Date.now()}`, partnerName: data.name, email: data.email, password: data.password, role: 'partner', hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, rooms: data.rooms, status: data.status, demo: true });
   savePartners();
+  if (API.isOnline()) {
+    try {
+      const saved = await API.createAdminPartner({ name: data.name, email: data.email, password: data.password, hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, status: data.status });
+      const local = state.partners[state.partners.length - 1];
+      if (saved?.hotel?.id) local.hotelId = saved.hotel.id;
+      savePartners();
+    } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  }
   closeModal('#partnerModal');
   renderPartnerManagement();
   toast(t('partner.saved'), 'success');
 }
-function togglePartnerStatus(id) {
+async function togglePartnerStatus(id) {
   const partner = state.partners.find(item => item.id === id);
   if (!partner) return;
   partner.status = partner.status === 'approved' ? 'pending' : 'approved';
   savePartners();
+  if (API.isOnline() && partner.hotelId) {
+    try { await API.updateAdminHotelStatus(partner.hotelId, partner.status) } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  }
   renderPartnerManagement();
 }
 function deletePartner(id) {
