@@ -51,8 +51,8 @@ If the server or database is offline, the site still works in *demo mode* using 
 | Role | Email | Password |
 |------|-------|----------|
 | Guest | any valid email | none |
-| Partner | partner@khmerstay.com | partner123 |
-| Admin | admin@khmerstay.com | admin123 |
+| Partner | partner@homestay.com | partner123 |
+| Admin | admin@homestay.com | admin123 |
 
 ## API
 
