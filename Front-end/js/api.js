@@ -20,6 +20,18 @@ const API = (() => {
   const BASE = isLocalDev ? 'http://localhost:3000/api' : '/api';
 
   let online = false;
+  const TOKEN_KEY = 'khmerstay_token';
+  const getToken = () => {
+    try { return localStorage.getItem(TOKEN_KEY) || '' } catch (e) { return '' }
+  };
+  const setToken = token => {
+    try { localStorage.setItem(TOKEN_KEY, token || '') } catch (e) { return false }
+    return true;
+  };
+  const clearToken = () => {
+    try { localStorage.removeItem(TOKEN_KEY) } catch (e) { return false }
+    return true;
+  };
 
   const say = (en, km, type) => {
     const lang = localStorage.getItem('khmerstay_lang') === 'en' ? 'en' : 'km';
@@ -28,6 +40,8 @@ const API = (() => {
 
   async function request(path, { method = 'GET', body, headers = {} } = {}) {
     const requestHeaders = { ...headers };
+    const token = getToken();
+    if (token && !requestHeaders.Authorization) requestHeaders.Authorization = `Bearer ${token}`;
     if (body) requestHeaders['Content-Type'] = 'application/json';
     const res = await fetch(BASE + path, {
       method,
@@ -88,6 +102,27 @@ const API = (() => {
   return {
     bootstrap,
     isOnline: () => online,
+    getToken,
+    setToken,
+    clearToken,
+
+    authLogin: credentials => request('/auth/login', { method: 'POST', body: credentials }),
+    authRegister: account => request('/auth/register', { method: 'POST', body: account }),
+
+    adminPartners: () => request('/admin/partners'),
+    createAdminPartner: partner => request('/admin/partners', { method: 'POST', body: partner }),
+    updateAdminHotelStatus: (id, status) => request(`/admin/hotels/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH', body: { status }
+    }),
+
+    partnerHotels: () => request('/partner/hotels'),
+    createPartnerHotel: hotel => request('/partner/hotels', { method: 'POST', body: hotel }),
+    createPartnerRoom: room => request('/partner/rooms', { method: 'POST', body: room }),
+    updatePartnerRoom: (id, room) => request(`/partner/rooms/${encodeURIComponent(id)}`, {
+      method: 'PUT', body: room
+    }),
+    deletePartnerRoom: id => request(`/partner/rooms/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    partnerBookings: () => request('/partner/bookings'),
 
     // Bookings
     async createBooking(booking) {

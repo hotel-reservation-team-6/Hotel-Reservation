@@ -209,10 +209,18 @@ const I18N = {
   }
   function partnerIdentityName(email) {
     if (email === DEMO_PARTNER_ACCOUNTS[0].email) return 'Demo Partner';
+    try {
+      const apiUser = JSON.parse(localStorage.getItem('khmerstay_api_user') || '{}');
+      if (apiUser.email === email && apiUser.name) return apiUser.name;
+    } catch (e) { }
     const partner = state.partners.find(item =>
       item.role === 'partner'
       && String(item.email || '').toLowerCase() === email);
     return partner?.partnerName || email.split('@')[0] || 'Partner';
+  }
+  function saveApiUser(user) {
+    try { localStorage.setItem('khmerstay_api_user', JSON.stringify(user || {})) } catch (e) { return false }
+    return true;
   }
   function openPartnerHotelModal() {
     $('#partnerHotelForm').reset();
@@ -253,6 +261,16 @@ const I18N = {
     };
     state.partners.push(partner);
     savePartners();
+    if (API.isOnline()) {
+      API.createPartnerHotel({ name, provinceId, address, description, imageUrl }).then(saved => {
+        if (saved?.id) {
+          partner.hotelId = saved.id;
+          partner.status = saved.status || 'pending';
+          savePartners();
+          renderPartnerProperties();
+        }
+      }).catch(() => toast(t('toast.bookingFailed'), 'error'));
+    }
     state.activePartnerId = partner.id;
     closeModal('#partnerHotelModal');
     renderPartnerProperties();
@@ -985,6 +1003,26 @@ async function submitAuthForm(form) {
     safeSetEmail(email);
     valid = true;
   } else if (role === 'partner') {
+    let apiUser = null;
+    if (API.isOnline()) {
+      try {
+        const result = await API.authLogin({ email, password });
+        apiUser = result.user;
+        API.setToken(result.token);
+      } catch (apiError) {
+        if (apiError.status !== 401) {
+          showAuthError(error, 'toast.bookingFailed');
+          return;
+        }
+      }
+    }
+    if (apiUser) {
+      role = apiUser.role;
+      if (role !== 'partner') { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail('partner', apiUser.email)) { showAuthError(error, 'auth.storageError'); return }
+      saveApiUser(apiUser);
+      valid = true;
+    } else {
     const defaultPartner = DEMO_PARTNER_ACCOUNTS.find(account => account.email === email && account.password === password);
     const savedPartner = state.partners.find(partner =>
       partner.role === 'partner'
@@ -993,10 +1031,29 @@ async function submitAuthForm(form) {
     if (!defaultPartner && !savedPartner) { showAuthError(error, 'login.wrongCredentials'); return }
     if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
     valid = true;
+    }
   } else if (role === 'admin') {
-    if (email !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) { showAuthError(error, 'login.wrongCredentials'); return }
-    if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
-    valid = true;
+    let apiUser = null;
+    if (API.isOnline()) {
+      try {
+        const result = await API.authLogin({ email, password });
+        apiUser = result.user;
+        API.setToken(result.token);
+      } catch (apiError) {
+        if (apiError.status !== 401) { showAuthError(error, 'toast.bookingFailed'); return }
+      }
+    }
+    if (apiUser) {
+      role = apiUser.role;
+      if (role !== 'admin') { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail('admin', apiUser.email)) { showAuthError(error, 'auth.storageError'); return }
+      saveApiUser(apiUser);
+      valid = true;
+    } else {
+      if (email !== DEMO_ADMIN.email || password !== DEMO_ADMIN.password) { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
+      valid = true;
+    }
   }
   if (!valid) {
     error.textContent = t('login.wrongCredentials');
@@ -1019,6 +1076,8 @@ function logoutRole(role) {
   if (role === 'current') role = currentRole();
   if (!AUTH_KEYS[role]) return;
   if (!clearAuthEmail(role)) return;
+  API.clearToken();
+  try { localStorage.removeItem('khmerstay_api_user') } catch (e) { }
   if (role === 'user' || !isUser()) {
     $('#myEmail').value = isUser() ? getAuthEmail('user') : '';
     renderMyBookings();
@@ -1528,7 +1587,31 @@ function activePartner() {
   state.activePartnerId = selected?.id || null;
   return selected || null;
 }
-function renderPartnerProperties() {
+async function renderPartnerProperties() {
+  if (API.isOnline()) {
+    try {
+      const apiHotels = await API.partnerHotels();
+      const email = getAuthEmail('partner');
+      const name = partnerIdentityName(email);
+      (Array.isArray(apiHotels) ? apiHotels : []).forEach(hotel => {
+        if (state.partners.some(partner => partner.hotelId === hotel.id)) return;
+        state.partners.push({
+          id: `api-hotel-${hotel.id}`,
+          hotelId: hotel.id,
+          partnerName: name,
+          email,
+          ownedByEmail: email,
+          hotelName: hotel.name,
+          provinceId: hotel.provinceId,
+          address: hotel.address || '',
+          rooms: 0,
+          status: hotel.status || 'pending',
+          demo: true
+        });
+      });
+      savePartners();
+    } catch (error) { }
+  }
   const partner = activePartner();
   const email = getAuthEmail('partner');
   const owned = state.partners.filter(item => item.ownedByEmail === email || (item.demo && String(item.email || '').toLowerCase() === email));
@@ -1553,11 +1636,17 @@ function renderPartnerProperties() {
   $('#partnerRoomsBody').innerHTML = addedRooms.map(room => `<tr><td><strong>${escapeHtml(room.roomNumber)}</strong></td><td>${escapeHtml(room.name)}</td><td>${escapeHtml(roomTypeLabel(room.type))}</td><td>${formatUsd(room.price)}</td><td>${room.capacity}</td><td><span class="partner-availability ${room.available ? 'is-available' : 'is-unavailable'}">${room.available ? t('partner.availableNow') : t('partner.unavailable')}</span></td><td><div class="partner-room-actions"><button class="btn btn-sm btn-ghost" type="button" data-partner-room-edit="${escapeHtml(room.id)}">${t('common.edit')}</button><button class="btn btn-sm btn-ghost" type="button" data-partner-room-toggle="${escapeHtml(room.id)}">${t('partner.toggleAvailability')}</button><button class="btn btn-sm btn-danger" type="button" data-partner-room-delete="${escapeHtml(room.id)}">${t('partner.delete')}</button></div></td></tr>`).join('');
   $('#partnerRoomsEmpty').hidden = addedRooms.length > 0;
 }
-function renderPartnerBookings() {
+async function renderPartnerBookings() {
   const partner = activePartner();
   const name = partner?.hotelName || '';
   $('#partnerBookingsProperty').textContent = name;
-  const bookings = partner ? state.bookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : [];
+  let bookings = partner ? state.bookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : [];
+  if (API.isOnline()) {
+    try {
+      const apiBookings = await API.partnerBookings();
+      bookings = Array.isArray(apiBookings) ? apiBookings.filter(booking => String(booking.hotelName || '').trim().toLowerCase() === name.trim().toLowerCase()) : bookings;
+    } catch (error) { }
+  }
   $('#partnerBookingsBody').innerHTML = bookings.map(booking => `<tr><td><strong>${escapeHtml(booking.bookingCode || booking.id)}</strong></td><td>${escapeHtml(booking.guestName)}</td><td>${formatDate(booking.checkIn)} → ${formatDate(booking.checkOut)}</td><td>${booking.guests}</td><td>${money(booking.total)}</td><td><span class="partner-status partner-status-${booking.status === 'confirmed' ? 'approved' : 'pending'}">${booking.status === 'confirmed' ? t('partner.approved') : t('partner.pending')}</span></td></tr>`).join('');
   $('#partnerBookingsEmpty').hidden = bookings.length > 0;
 }
@@ -1598,6 +1687,18 @@ function onPartnerRoomSubmit(e) {
   if (index >= 0) state.partnerRooms[index] = room;
   else state.partnerRooms.push(room);
   savePartnerRooms();
+  if (API.isOnline()) {
+    const apiRoom = { hotelId: partner.hotelId, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, available: data.available };
+    const apiCall = id ? API.updatePartnerRoom(id, apiRoom) : API.createPartnerRoom(apiRoom);
+    apiCall.then(saved => {
+      if (saved?.id) {
+        const local = state.partnerRooms.find(item => item.id === (id || room.id));
+        if (local) local.id = saved.id;
+        savePartnerRooms();
+        renderPartnerProperties();
+      }
+    }).catch(() => toast(t('toast.bookingFailed'), 'error'));
+  }
   closeModal('#partnerRoomModal');
   renderPartnerProperties();
   toast(t('partner.roomSaved'), 'success');
@@ -1607,6 +1708,7 @@ function togglePartnerRoomAvailability(id) {
   if (!room) return;
   room.available = room.available === false;
   savePartnerRooms();
+  if (API.isOnline()) API.updatePartnerRoom(id, { roomNumber: room.roomNumber, name: room.name, type: room.type, price: room.price, capacity: room.capacity, available: room.available }).catch(() => toast(t('toast.bookingFailed'), 'error'));
   renderPartnerProperties();
 }
 function deletePartnerRoom(id) {
@@ -1615,11 +1717,15 @@ function deletePartnerRoom(id) {
   openConfirm(`${t('partner.delete')} ${room.name}?`, room.roomNumber, () => {
     state.partnerRooms = state.partnerRooms.filter(item => item.id !== id);
     savePartnerRooms();
+    if (API.isOnline()) API.deletePartnerRoom(id).catch(() => toast(t('toast.bookingFailed'), 'error'));
     renderPartnerProperties();
     toast(t('partner.roomDeleted'), 'success');
   });
 }
-function renderPartnerManagement() {
+async function renderPartnerManagement() {
+  if (API.isOnline()) {
+    try { await API.adminPartners() } catch (error) { }
+  }
   const approved = state.partners.filter(partner => partner.status === 'approved').length;
   const pending = state.partners.length - approved;
   $('#partnerKpiTotal').textContent = state.partners.length;
@@ -1652,7 +1758,7 @@ function openPartnerModal() {
   $('#partnerStatus').value = 'approved';
   openModal('#partnerModal');
 }
-function onPartnerSubmit(e) {
+async function onPartnerSubmit(e) {
   e.preventDefault();
   const data = { name: $('#partnerName').value.trim(), email: $('#partnerEmailInput').value.trim().toLowerCase(), password: $('#partnerPassword').value || 'partner123', hotelName: $('#partnerHotelName').value.trim(), provinceId: $('#partnerProvince').value, address: $('#partnerAddress').value.trim(), rooms: Number($('#partnerRooms').value), status: $('#partnerStatus').value };
   const errors = [];
@@ -1667,15 +1773,26 @@ function onPartnerSubmit(e) {
   if (errors.length) return;
   state.partners.push({ id: `partner-${Date.now()}`, partnerName: data.name, email: data.email, password: data.password, role: 'partner', hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, rooms: data.rooms, status: data.status, demo: true });
   savePartners();
+  if (API.isOnline()) {
+    try {
+      const saved = await API.createAdminPartner({ name: data.name, email: data.email, password: data.password, hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, status: data.status });
+      const local = state.partners[state.partners.length - 1];
+      if (saved?.hotel?.id) local.hotelId = saved.hotel.id;
+      savePartners();
+    } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  }
   closeModal('#partnerModal');
   renderPartnerManagement();
   toast(t('partner.saved'), 'success');
 }
-function togglePartnerStatus(id) {
+async function togglePartnerStatus(id) {
   const partner = state.partners.find(item => item.id === id);
   if (!partner) return;
   partner.status = partner.status === 'approved' ? 'pending' : 'approved';
   savePartners();
+  if (API.isOnline() && partner.hotelId) {
+    try { await API.updateAdminHotelStatus(partner.hotelId, partner.status) } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  }
   renderPartnerManagement();
 }
 function deletePartner(id) {
