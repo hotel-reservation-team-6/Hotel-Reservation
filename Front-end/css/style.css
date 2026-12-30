@@ -3520,11 +3520,31 @@ td.actions {
 .site-header .header-tool:hover,
 .site-header .header-tool:focus-visible {
   border-color: rgba(243, 209, 108, .6);
-  background: rgba(255, 255, 255, .1)
+  background: rgba(255, 255, 255, .1);
+  transform: translateY(-1px)
+}
+
+.site-header #loginOpen,
+.site-header #languageToggle {
+  height: 38px;
+  min-height: 38px;
+  padding: .45rem .9rem
 }
 
 .site-header #loginOpen {
-  border-color: rgba(255, 255, 255, .28)
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: none
+}
+
+.site-header #languageToggle {
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: none
+}
+
+.site-header #languageToggle:hover,
+.site-header #languageToggle:focus-visible {
+  border-color: rgba(243, 209, 108, .6);
+  outline: none
 }
 
 .site-header .nav-toggle {
@@ -4439,14 +4459,14 @@ td.actions {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem
+  gap: 8px
 }
 
 
 .language-flag {
   display: block;
-  width: 30px;
-  height: 20px;
+  width: 19px;
+  height: 13px;
   flex: 0 0 auto;
   object-fit: cover;
   border-radius: 2px;
