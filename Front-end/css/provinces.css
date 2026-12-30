@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700;800&family=Battambang:wght@400;700&display=swap');
 
 :root {
   color-scheme: light;
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: 'Alegreya', 'Battambang', 'Segoe UI', sans-serif;
   color: #17243b;
   background: #f5f8fc;
   font-synthesis: none;
@@ -54,7 +54,7 @@ a {
 .province-heading h1 {
   margin: 0;
   color: #122443;
-  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-family: 'Alegreya', 'Battambang', 'Segoe UI', sans-serif;
   font-size: clamp(2.1rem, 5vw, 3.65rem);
   font-weight: 800;
   letter-spacing: -0.055em;
@@ -214,7 +214,7 @@ a {
   display: block;
   margin: 0;
   color: #172c4a;
-  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-family: 'Alegreya', 'Battambang', 'Segoe UI', sans-serif;
   font-size: 1.1rem;
   font-weight: 750;
   letter-spacing: -0.025em;
@@ -295,7 +295,7 @@ a {
 .province-dialog-content h2 {
   margin: 0;
   color: #172c4a;
-  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-family: 'Alegreya', 'Battambang', 'Segoe UI', sans-serif;
   font-size: 1.7rem;
   letter-spacing: -0.04em;
 }

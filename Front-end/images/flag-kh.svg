@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+<rect width="720" height="480" fill="#0000ff"/>
+<rect y="120" width="720" height="240" fill="#ff0000"/>
+<g fill="#fff" stroke="#14265a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<!-- stepped Angkor Wat base -->
+<path d="M198 367v-17h15v-17h15v-17h17v-17h18v-17h18v-18h158v18h18v17h18v17h17v17h15v17h15v17z"/>
+<path d="M213 350h294M228 333h264M245 316h230M263 299h194M281 281h158M300 264h120" fill="none"/>
+<!-- main temple building -->
+<path d="M247 281v-31h14v-14h18v-13h23v-13h116v13h23v13h18v14h14v31z"/>
+<path d="M261 250h198M279 236h162M302 223h116M247 270h226" fill="none"/>
+<!-- central entrance -->
+<path d="M344 281v-45q16-28 32 0v45z"/>
+<path d="M351 281v-43q9-18 18 0v43" fill="none"/>
+<!-- colonnade -->
+<path d="M274 251v29m12-38v38m13-51v51m14-51v51m14-51v51m14-51v51m56-51v51m14-51v51m14-51v51m13-51v51m12-38v38m12-29v29" fill="none"/>
+<!-- central tower silhouette, three stepped lotus spires -->
+<path d="M337 236v-14l-8-6 9-6-7-7 10-6-7-7 11-7-7-7 12-7-7-8 13-7-6-8 10-8-5-9 12-12 3-13 3 13 12 12-5 9 10 8-6 8 13 7-7 8 12 7-7 7 11 7-7 7 10 6-7 7 9 6-8 6v14z"/>
+<path d="M339 222h42m-36-12h30m-36-13h42m-34-14h26m-33-14h40m-31-15h22m-28-14h34m-24-14h14m-18-13h22m-15-12h8" fill="none"/>
+<path d="M345 222v-10m8 10v-24m8 24v-36m8 36v-36m8 36v-24m8 24v-10" fill="none"/>
+<!-- left tower -->
+<path d="M239 251v-13l-7-5 8-6-6-6 9-6-6-6 10-6-6-7 11-7-5-8 10-9 3-10 3 10 10 9-5 8 11 7-6 7 10 6-6 6 9 6-6 6 8 6-7 5v13z"/>
+<path d="M241 238h36m-31-12h26m-31-13h36m-27-14h18m-22-14h26m-18-12h10" fill="none"/>
+<path d="M248 238v-14m8 14v-27m8 27v-39m8 39v-27m7 27v-14" fill="none"/>
+<!-- right tower -->
+<path d="M443 251v-13l-7-5 8-6-6-6 9-6-6-6 10-6-6-7 11-7-5-8 10-9 3-10 3 10 10 9-5 8 11 7-6 7 10 6-6 6 9 6-6 6 8 6-7 5v13z"/>
+<path d="M445 238h36m-31-12h26m-31-13h36m-27-14h18m-22-14h26m-18-12h10" fill="none"/>
+<path d="M452 238v-14m8 14v-27m8 27v-39m8 39v-27m7 27v-14" fill="none"/>
+<!-- small roof details -->
+<path d="M230 250l9-11 9 11m233 0 9-11 9 11m-167-22 9-12 9 12m56 0 9-12 9 12" fill="none"/>
+</g>
+</svg>
