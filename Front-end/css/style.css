@@ -1504,6 +1504,7 @@ td.actions {
 .site-header .main-nav {
   flex: 1 1 auto;
   min-width: 0;
+  justify-self: end;
   justify-content: flex-end;
   gap: .1rem;
 }
@@ -1518,6 +1519,13 @@ td.actions {
   flex-shrink: 0;
   flex-wrap: nowrap;
   margin-left: auto;
+}
+
+.language-flag {
+  width: 1.55rem;
+  height: 1rem;
+  object-fit: cover;
+  display: block
 }
 
 .site-header .header-tool {

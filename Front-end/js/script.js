@@ -3,7 +3,7 @@
 'use strict';
 
 // === State ===
-const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', bookings: 'khmerstay_bookings', email: 'khmerstay_last_email', lang: 'khmerstay_lang', theme: 'khmerstay_theme', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
+const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', bookings: 'khmerstay_bookings', email: 'khmerstay_last_email', lang: 'khmerstay_lang', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
 const MS_DAY = 86400000;
 const KHR_RATE = 4050;
 const ROOM_TYPES = ['Single', 'Double', 'Deluxe', 'Suite', 'Family'];
@@ -481,7 +481,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
 ].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
-const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
+const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const HERO_SLIDES = [
   { url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=88', alt: 'Luxury Cambodia hotel at sunset' },
   { url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=88', alt: 'Modern luxury hotel room in Cambodia' },
@@ -616,7 +616,7 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
+function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function saveFavorites() { try { localStorage.setItem(KEYS.favorites, JSON.stringify(state.favorites)) } catch (e) { toast(t('toast.storage'), 'error') } }
@@ -629,9 +629,9 @@ function setLanguage(lang) {
   $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder) });
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-i18n-title]').forEach(el => el.setAttribute('title', t(el.dataset.i18nTitle)));
-  $('#languageToggle').textContent = state.lang === 'km' ? 'English' : 'ខ្មែរ';
+  $('#languageFlag').src = state.lang === 'km' ? 'images/flag-kh.svg' : 'images/flag-en.svg';
+  $('#languageCode').textContent = state.lang === 'km' ? 'KH' : 'EN';
   $('#languageToggle').setAttribute('aria-label', state.lang === 'km' ? 'ប្តូរភាសា' : 'Switch language');
-  $('#themeToggle').setAttribute('aria-label', t(state.theme === 'dark' ? 'nav.switchLight' : 'nav.switchDark'));
   $('#demoModeBadge').textContent = t('demo.badge');
   $('#demoModeBadge').hidden = API.isOnline();
   $('#searchProvince').setAttribute('aria-label', t('form.province'));
@@ -651,7 +651,6 @@ function setLanguage(lang) {
   if (state.detailHotelId) { renderHotelDetail(state.detailHotelId); syncReviewAccess() }
   syncAuthUI()
 }
-function setTheme(theme) { state.theme = theme === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; $('#themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙'; $('#themeToggle').setAttribute('aria-label', t(state.theme === 'dark' ? 'nav.switchLight' : 'nav.switchDark')); try { localStorage.setItem(KEYS.theme, state.theme) } catch (e) { toast(t('toast.storage'), 'error') } }
 function safeGetEmail() { try { return localStorage.getItem(KEYS.email) || '' } catch (e) { return '' } }
 function safeSetEmail(v) { try { localStorage.setItem(KEYS.email, v) } catch (e) { } }
 function readUserSession() {
@@ -895,7 +894,7 @@ function navigate(name) { if (location.hash === `#${name}`) showPage(name); else
 function handleHash() { const name = (location.hash || '#home').replace('#', ''); showPage(PAGES.includes(name) ? name : 'home') }
 function closeNav() { $('#mainNav').classList.remove('is-open'); $('#navToggle').setAttribute('aria-expanded', 'false') }
 function initDateInputs() { const today = todayISO();[['#searchCheckIn', '#searchCheckOut'], ['#bookingCheckIn', '#bookingCheckOut'], ['#editCheckIn', '#editCheckOut']].forEach(([a, b]) => { const x = $(a), y = $(b); if (!x || !y) return; x.min = today; y.min = addDaysISO(today, 1); x.addEventListener('change', () => { y.min = addDaysISO(x.value || today, 1); if (y.value && y.value <= x.value) y.value = ''; if (a === '#bookingCheckIn') renderSummary() }); y.addEventListener('change', () => { if (a === '#bookingCheckIn') renderSummary() }) }) }
-function init() { loadData(); setTheme(state.theme); populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail(); syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
+function init() { loadData(); document.documentElement.dataset.theme = 'light'; populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail(); syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
 
 // === Hero Slideshow ===
 let heroTimer = null;
@@ -1349,7 +1348,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#navToggle').addEventListener('click', () => { const open = $('#mainNav').classList.toggle('is-open'); $('#navToggle').setAttribute('aria-expanded', String(open)) });
   $('#mainNav').addEventListener('click', e => { if (e.target.closest('a.nav-link')) closeNav() });
   $('#languageToggle').addEventListener('click', () => setLanguage(state.lang === 'km' ? 'en' : 'km'));
-  $('#themeToggle').addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
   $('#loginOpen').addEventListener('click', () => openModal('#loginModal'));
   $('#userSignedIn').addEventListener('click', () => navigate(currentRole() === 'partner' ? 'partner' : currentRole() === 'admin' ? 'admin' : 'my'));
   $('#userLogout').addEventListener('click', () => { if (!isGuest()) logoutRole(currentRole()) });
