@@ -3,11 +3,7 @@
 'use strict';
 
 // === State ===
-<<<<<<< HEAD
-const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', bookings: 'khmerstay_bookings', email: 'khmerstay_last_email', lang: 'khmerstay_lang', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
-=======
-const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', partnerRooms: 'khmerstay_partner_rooms', bookings: 'khmerstay_bookings', partners: 'khmerstay_demo_partners', latestReceipt: 'khmerstay_latest_receipt', email: 'khmerstay_last_email', lang: 'khmerstay_lang', theme: 'khmerstay_theme', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
->>>>>>> 398350abf08e460eb517e6436b2014413586846b
+const KEYS = { provinces: 'khmerstay_provinces', hotels: 'khmerstay_hotels', rooms: 'khmerstay_rooms', partnerRooms: 'khmerstay_partner_rooms', bookings: 'khmerstay_bookings', partners: 'khmerstay_demo_partners', latestReceipt: 'khmerstay_latest_receipt', email: 'khmerstay_last_email', lang: 'khmerstay_lang', favorites: 'khmerstay_favorites', reviews: 'khmerstay_reviews', users: 'users', session: 'khmerstay_session' };
 const MS_DAY = 86400000;
 const KHR_RATE = 4050;
 const ROOM_TYPES = ['Single', 'Double', 'Deluxe', 'Suite', 'Family'];
@@ -17,7 +13,6 @@ const REGIONS = ['Central', 'Northwest', 'Northeast', 'West', 'South', 'Southeas
 const I18N = {
   en: {
     'nav.home': 'Home', 'nav.mainLabel': 'Main navigation', 'nav.toggleLabel': 'Toggle navigation',
-    'nav.switchDark': 'Switch to dark mode', 'nav.switchLight': 'Switch to light mode',
     'nav.provinces': 'Provinces',
     'nav.hotels': 'Hotels', 'nav.favorites': 'Favorites', 'nav.bookings': 'My Bookings', 'nav.partner': 'Partner', 'nav.admin': 'Admin',
     'home.welcome': 'Welcome to Home Stay',
@@ -129,7 +124,7 @@ const I18N = {
     'nav.adminOverview': 'Admin Overview', 'nav.adminBookings': 'All Bookings', 'nav.adminHotels': 'Hotels & Partners', 'nav.adminRooms': 'Rooms Inventory', 'nav.adminPartner': 'Partner view',
     'auth.roleLabel': 'Sign-in role', 'auth.localOnly': 'Demo authentication is stored in this browser and is not a production security system.',
     'auth.storageError': 'Could not save your sign-in in this browser. Check local storage and try again.',
-    'partner.propertiesPlaceholder': 'Add, edit, and manage room availability for your selected property.',
+    'partner.propertiesPlaceholder': 'Your property and room management tools will appear here. This front-end demo does not yet support property registration.',
     'partner.demoBadge': 'Demo Preview', 'partner.addProperty': 'Add Property', 'partner.addPropertyText': 'Create and publish a hotel listing.', 'partner.manageRooms': 'Manage Rooms', 'partner.manageRoomsText': 'Update room types, capacity, and inventory.', 'partner.pricingAvailability': 'Pricing & Availability', 'partner.pricingAvailabilityText': 'Control nightly rates and available dates.',
     'partner.bookingsPlaceholder': 'Hotel booking management will appear here once a partner property is registered.',
     'review.verifiedOnly': 'Only guests who have booked this property can leave a review.',
@@ -152,7 +147,6 @@ const I18N = {
   },
   km: {
     'nav.home': 'ទំព័រដើម', 'nav.mainLabel': 'ម៉ឺនុយចម្បង', 'nav.toggleLabel': 'បើក ឬបិទម៉ឺនុយ',
-    'nav.switchDark': 'ប្តូរទៅរបៀបងងឹត', 'nav.switchLight': 'ប្តូរទៅរបៀបភ្លឺ',
     'nav.provinces': 'ខេត្ត', 'nav.hotels': 'សណ្ឋាគារ', 'nav.favorites': 'ចំណូលចិត្ត', 'nav.bookings': 'ការកក់របស់ខ្ញុំ', 'nav.partner': 'ដៃគូ', 'nav.admin': 'អ្នកគ្រប់គ្រង',
     'home.welcome': 'សូមស្វាគមន៍មកកាន់ Home Stay', 'home.title': 'ស្វែងរកកន្លែងស្នាក់នៅគ្រប់ទីកន្លែងក្នុងប្រទេសកម្ពុជា។', 'home.discover': 'ស្វែងយល់ពីកម្ពុជា', 'home.popular': 'ខេត្តពេញនិយម', 'home.trendingEyebrow': 'ជម្រើសពេញនិយម', 'home.trending': 'កំពុងពេញនិយមនៅកម្ពុជា', 'home.newEyebrow': 'ទើបបន្ថែមថ្មី', 'home.new': 'ថ្មីនៅ Home Stay',
     'home.subtitle': 'ពីភ្នំពេញដល់រតនគិរី — ប្រៀបធៀប និងកក់សណ្ឋាគារនៅទូទាំងខេត្តទាំង ២៥។', 'home.feature1': '២៥ ខេត្ត ក្នុងវេទិកាតែមួយ', 'home.feature1Text': 'ស្វែងរកកន្លែងស្នាក់នៅទូទាំងកម្ពុជាពីទីក្រុងធំៗដល់តំបន់ឆ្នេរស្ងប់ស្ងាត់។', 'home.feature2': 'ប្រៀបធៀបកន្លែងស្នាក់នៅក្នុងស្រុក', 'home.feature2Text': 'ស្វែងយល់ពីបញ្ជីសាកល្បង Home Stay ការវាយតម្លៃ និងជម្រើសបន្ទប់។', 'home.feature3': 'ព័ត៌មានការកក់នៅកន្លែងតែមួយ', 'home.feature3Text': 'ពិនិត្យព័ត៌មានការកក់ និងគ្រប់គ្រងការស្នាក់នៅក្នុងផ្នែកភ្ញៀវរបស់អ្នក។',
@@ -185,7 +179,7 @@ const I18N = {
     'nav.adminOverview': 'ទិដ្ឋភាពទូទៅអ្នកគ្រប់គ្រង', 'nav.adminBookings': 'ការកក់ទាំងអស់', 'nav.adminHotels': 'សណ្ឋាគារ និងដៃគូ', 'nav.adminRooms': 'បញ្ជីបន្ទប់', 'nav.adminPartner': 'ទិដ្ឋភាពដៃគូ',
     'auth.roleLabel': 'តួនាទីចូលប្រើ', 'auth.localOnly': 'ការផ្ទៀងផ្ទាត់គណនីសាកល្បងត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ ហើយមិនមែនជាប្រព័ន្ធសុវត្ថិភាពសម្រាប់ប្រើប្រាស់ពិតទេ។',
     'auth.storageError': 'មិនអាចរក្សាទុកការចូលប្រើក្នុងកម្មវិធីរុករកបានទេ។ សូមពិនិត្យឃ្លាំងទិន្នន័យ ហើយព្យាយាមម្តងទៀត។',
-    'partner.propertiesPlaceholder': 'បន្ថែម កែប្រែ និងគ្រប់គ្រងភាពទំនេររបស់បន្ទប់សម្រាប់សណ្ឋាគារដែលអ្នកបានជ្រើសរើស។',
+    'partner.propertiesPlaceholder': 'ឧបករណ៍គ្រប់គ្រងអចលនទ្រព្យ និងបន្ទប់នឹងបង្ហាញនៅទីនេះ។ ការសាកល្បងនេះមិនទាន់គាំទ្រការចុះបញ្ជីសណ្ឋាគារទេ។',
     'partner.demoBadge': 'ការបង្ហាញសាកល្បង', 'partner.addProperty': 'បន្ថែមអចលនទ្រព្យ', 'partner.addPropertyText': 'បង្កើត និងបង្ហាញបញ្ជីសណ្ឋាគារ។', 'partner.manageRooms': 'គ្រប់គ្រងបន្ទប់', 'partner.manageRoomsText': 'កែប្រែប្រភេទបន្ទប់ ចំណុះ និងស្តុក។', 'partner.pricingAvailability': 'តម្លៃ និងភាពទំនេរ', 'partner.pricingAvailabilityText': 'គ្រប់គ្រងតម្លៃរាល់យប់ និងកាលបរិច្ឆេទទំនេរ។',
     'partner.bookingsPlaceholder': 'ឧបករណ៍គ្រប់គ្រងការកក់សណ្ឋាគារនឹងបង្ហាញនៅពេលបានចុះបញ្ជីអចលនទ្រព្យដៃគូ។',
     'review.verifiedOnly': 'មានតែភ្ញៀវដែលបានកក់អចលនទ្រព្យនេះប៉ុណ្ណោះដែលអាចសរសេរការវាយតម្លៃបាន។',
@@ -569,11 +563,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
   ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
 ].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
-<<<<<<< HEAD
-const state = { provinces: [], hotels: [], rooms: [], bookings: [], favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
-=======
-const state = { provinces: [], hotels: [], rooms: [], partnerRooms: [], bookings: [], partners: [], activePartnerId: null, editPartnerRoomId: null, favorites: [], reviews: [], lang: 'km', theme: 'light', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
->>>>>>> 398350abf08e460eb517e6436b2014413586846b
+const state = { provinces: [], hotels: [], rooms: [], partnerRooms: [], bookings: [], partners: [], activePartnerId: null, editPartnerRoomId: null, favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
 const HERO_SLIDES = [
   { url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=88', alt: 'Luxury Cambodia hotel at sunset' },
   { url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=88', alt: 'Modern luxury hotel room in Cambodia' },
@@ -710,11 +700,7 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-<<<<<<< HEAD
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
-=======
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); loadPartners(); loadPartnerRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km'; state.theme = localStorage.getItem(KEYS.theme) === 'dark' ? 'dark' : 'light' } catch (e) { state.lang = 'km'; state.theme = 'light' } }
->>>>>>> 398350abf08e460eb517e6436b2014413586846b
+function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); loadPartners(); loadPartnerRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function loadPartners() {
@@ -816,8 +802,10 @@ function setLanguage(lang) {
   $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder) });
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-i18n-title]').forEach(el => el.setAttribute('title', t(el.dataset.i18nTitle)));
-  $('#languageFlag').src = state.lang === 'km' ? 'images/flag-kh.svg' : 'images/flag-en.svg';
-  $('#languageCode').textContent = state.lang === 'km' ? 'KH' : 'EN';
+  $('#languageFlag').src = state.lang === 'km' ? 'https://i.pinimg.com/736x/ca/39/77/ca3977938d563ec954c73d9a31607d40.jpg' : 'images/flag-gb.svg';
+  $('#languageFlag').alt = state.lang === 'km' ? 'Cambodia flag' : 'United Kingdom flag';
+  $('#languageFlag').hidden = false;
+  $('#languageLabel').textContent = state.lang === 'km' ? 'KH' : 'EN';
   $('#languageToggle').setAttribute('aria-label', state.lang === 'km' ? 'ប្តូរភាសា' : 'Switch language');
   $('#demoModeBadge').textContent = t('demo.badge');
   $('#demoModeBadge').hidden = API.isOnline();
@@ -1162,7 +1150,7 @@ function navigate(name) { if (location.hash === `#${name}`) showPage(name); else
 function handleHash() { const name = (location.hash || '#home').replace('#', ''); showPage(PAGES.includes(name) ? name : 'home') }
 function closeNav() { $('#mainNav').classList.remove('is-open'); $('#navToggle').setAttribute('aria-expanded', 'false') }
 function initDateInputs() { const today = todayISO();[['#searchCheckIn', '#searchCheckOut'], ['#bookingCheckIn', '#bookingCheckOut'], ['#editCheckIn', '#editCheckOut']].forEach(([a, b]) => { const x = $(a), y = $(b); if (!x || !y) return; x.min = today; y.min = addDaysISO(today, 1); x.addEventListener('change', () => { y.min = addDaysISO(x.value || today, 1); if (y.value && y.value <= x.value) y.value = ''; if (a === '#bookingCheckIn') renderSummary() }); y.addEventListener('change', () => { if (a === '#bookingCheckIn') renderSummary() }) }) }
-function init() { loadData(); document.documentElement.dataset.theme = 'light'; populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail(); syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
+function init() { loadData(); populateSelects(); setLanguage(state.lang); initDateInputs(); initPriceFilter(); renderPopular(); renderHomeHotels(); renderProvinces(); renderHotels(); populateRoomSelects(); $('#myEmail').value = isUser() ? getAuthEmail('user') : safeGetEmail(); syncAuthUI(); $('#year').textContent = new Date().getFullYear(); handleHash(); window.addEventListener('hashchange', handleHash); window.addEventListener('scroll', () => $('#siteHeader').classList.toggle('scrolled', window.scrollY > 8), { passive: true }) }
 
 // === Hero Slideshow ===
 let heroTimer = null;
