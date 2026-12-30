@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Cambodia's 25 provinces and find your next hotel stay.">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Explore Cambodia | StayEasy</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="./css/provinces.css">
+  <script src="./js/provinces.js" defer></script>
+</head>
+<body>
+  <main class="province-page">
+    <section class="province-section" aria-labelledby="province-title">
+      <header class="province-heading">
+        <p class="province-eyebrow">Discover Cambodia</p>
+        <h1 id="province-title">Find your next <span>stay</span></h1>
+        <p class="province-intro">From temple towns and riverside escapes to quiet beaches, explore all 25 provinces of Cambodia.</p>
+      </header>
+
+      <nav class="province-filters" aria-label="Filter provinces by region">
+        <div class="province-filter-list" id="provinceFilters" role="group" aria-label="Regions"></div>
+      </nav>
+
+      <div class="province-results">
+        <p class="province-result-count" id="provinceResultCount" aria-live="polite"></p>
+        <div class="province-grid" id="provinceGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="province-dialog" id="provinceDialog" aria-labelledby="provinceDialogTitle">
+    <button class="province-dialog-close" type="button" aria-label="Close details" data-close-dialog>&times;</button>
+    <img class="province-dialog-image" id="provinceDialogImage" alt="">
+    <div class="province-dialog-content">
+      <span class="province-region-badge" id="provinceDialogRegion"></span>
+      <h2 id="provinceDialogTitle"></h2>
+      <p id="provinceDialogDescription"></p>
+      <p class="province-dialog-hotels"><strong id="provinceDialogCount"></strong> hotels available</p>
+      <a class="province-button" id="provinceHotelLink" href="./index.html#hotels">Explore hotel listings <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </dialog>
+</body>
+</html>

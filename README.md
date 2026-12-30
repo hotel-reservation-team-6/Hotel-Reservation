@@ -36,8 +36,9 @@ Hotel-Booking/
    ```
    cd Back-end
    copy .env.example .env     # Mac/Linux: cp .env.example .env  -> then put your DB password inside
+   # Set ADMIN_PAYMENT_KEY in .env to a long random secret before approving payments
    npm install
-   npm run db:init            # creates tables + sample data (safe to run again)
+   npm run db:init            # creates tables + sample data and applies schema updates
    npm start
    ```
 4. Open **http://localhost:3000**
@@ -50,8 +51,8 @@ If the server or database is offline, the site still works in *demo mode* using 
 | Role | Email | Password |
 |------|-------|----------|
 | Guest | any valid email | none |
-| Partner | partner@khmerstay.com | partner123 |
-| Admin | admin@khmerstay.com | admin123 |
+| Partner | partner@homestay.com | partner123 |
+| Admin | admin@homestay.com | admin123 |
 
 ## API
 
@@ -60,8 +61,8 @@ If the server or database is offline, the site still works in *demo mode* using 
 | GET | `/api/health` | Check server + database |
 | GET | `/api/data` | Provinces, hotels, rooms, bookings, reviews |
 | GET | `/api/bookings?email=` | List bookings (all, or one guest) |
-| POST | `/api/bookings` | Create a booking (blocks double-booking) |
-| PATCH | `/api/bookings/:id` | Edit dates/guests, or `{ "status": "cancelled" }` |
+| POST | `/api/bookings` | Create a payment-pending booking after a 20% deposit reference is submitted |
+| PATCH | `/api/bookings/:id` | Edit/cancel a booking, or confirm a payment with the Admin payment key |
 | POST / PUT / DELETE | `/api/rooms` , `/api/rooms/:id` | Manage rooms (admin) |
 | POST | `/api/reviews` | Add a review (only guests who booked that hotel) |
 
@@ -70,5 +71,7 @@ If the server or database is offline, the site still works in *demo mode* using 
 - The demo catalogue includes at least one sample hotel in every province. Room numbers and unique room-photo URLs are stored with each room; room records can be edited in the admin panel.
 - After updating an existing database, run `npm run db:init` from `Back-end/` to add the new room fields and load the expanded sample catalogue.
 - Prices, nights and totals are always calculated on the **server**, never trusted from the browser.
+- Guests pay at least 20% through the ABA QR, submit the transaction reference, and wait while Admin checks the actual transfer amount and reference in ABA. The QR itself does not verify payment automatically.
+- To approve a payment while the API is online, configure `ADMIN_PAYMENT_KEY` in the back-end `.env` and enter that same key in the Admin bookings panel. Never commit or share the real key.
 - Favourites, language, dark-mode and the signed-in email stay in the browser (per-user settings).
-- **Not done yet — real login security.** The Partner/Admin login only exists in the browser (the passwords are inside `script.js`), and the API itself does not check who is calling. Anyone who knows the API can create rooms or list all bookings. Add server-side authentication (users table, hashed passwords, tokens) before real use.
+- **Not done yet — full login security.** The Partner/Admin login only exists in the browser (the passwords are inside `script.js`), and most API endpoints do not check who is calling. Payment approval has a separate server key, but add server-side authentication (users table, hashed passwords, tokens) before real use.

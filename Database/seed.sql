@@ -34,6 +34,12 @@ INSERT INTO provinces (id, name_kh, name_en, region, description, emoji) VALUES
   ('pu', 'ពោធិ៍សាត់', 'Pursat', 'West', 'Cardamom foothills shelter forests and waterfalls', '🌲')
 ON CONFLICT (id) DO NOTHING;
 
+-- Demo RBAC users (passwords: admin123 / partner123)
+INSERT INTO users (name, email, password_hash, role) VALUES
+  ('Platform Admin', 'admin@homestay.com', '$2b$12$IS8v6ftZkTeySePZ70hoDOMI3tVhpHYZyjhvSzkIcPFi4RUhkkTeG', 'admin'),
+  ('Demo Partner', 'partner@homestay.com', '$2b$12$WXCG3ryjjPjFGD/iUJFgcemz7qMm1QCO6mN36dNHpCehwQEpqC70m', 'partner')
+ON CONFLICT (email) DO NOTHING;
+
 -- Hotels
 INSERT INTO hotels (id, province_id, name, description, star_rating, price_from, emoji, address, phone, status) VALUES
   ('h1', 'pp', 'Aurora Phnom Penh', 'Elegant comfort beside the Tonle Sap riverfront.', 5, 58, '🌆', '12 Riverside Avenue, Phnom Penh', '+855 23 000 001', 'approved'),
