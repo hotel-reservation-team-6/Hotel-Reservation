@@ -884,13 +884,17 @@ function getAuthEmail(role) {
 }
 function pendingLocalPartner(email) {
   if (email === DEMO_PARTNER_ACCOUNTS[0].email) return null;
+  const fromState = state.partners.find(partner =>
+    String(partner?.status || '').toLowerCase() === 'pending'
+    && String(partner.email || '').trim().toLowerCase() === email
+    && (partner.role === 'partner' || partner.demo === true));
+  if (fromState) return fromState;
   try {
     const saved = JSON.parse(localStorage.getItem(KEYS.partners) || '[]');
     return Array.isArray(saved)
       ? saved.find(partner =>
-        partner?.status === 'pending'
-        && String(partner.email || '').toLowerCase() === email
-        && String(partner.password || '').length > 0
+        String(partner?.status || '').toLowerCase() === 'pending'
+        && String(partner.email || '').trim().toLowerCase() === email
         && (partner.role === 'partner' || partner.demo === true))
       : null;
   } catch (e) {
@@ -1061,7 +1065,12 @@ async function submitAuthForm(form) {
       valid = true;
     } else {
       const savedForEmail = state.partners.find(partner =>
-        partner.role === 'partner' && String(partner.email || '').toLowerCase() === email);
+        (partner.role === 'partner' || partner.demo === true)
+        && String(partner.email || '').trim().toLowerCase() === email);
+      if (savedForEmail && String(savedForEmail.status || '').toLowerCase() === 'pending') {
+        showAuthError(error, 'login.pendingApproval');
+        return;
+      }
       const defaultPartner = !savedForEmail
         ? DEMO_PARTNER_ACCOUNTS.find(account => account.email === email && account.password === password)
         : null;
