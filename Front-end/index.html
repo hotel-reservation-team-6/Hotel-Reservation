@@ -94,9 +94,9 @@
       </div></div>
       <div class="container">
         <div class="features">
-          <article class="feature"><span class="feature-icon">🗺️</span><h3 data-i18n="home.feature1">25 provinces, one platform</h3><p data-i18n="home.feature1Text">Explore stays across Cambodia from major cities to quiet coastal towns.</p></article>
-          <article class="feature"><span class="feature-icon">🏨</span><h3 data-i18n="home.feature2">Verified local hotels</h3><p data-i18n="home.feature2Text">Compare approved Home Stay properties, ratings and room options.</p></article>
-          <article class="feature"><span class="feature-icon">✨</span><h3 data-i18n="home.feature3">Booking details in one place</h3><p data-i18n="home.feature3Text">Review your reservation details and manage bookings from your guest area.</p></article>
+          <article class="feature"><span class="feature-icon"><img src="images/icons/map.svg" alt="" aria-hidden="true"></span><h3 data-i18n="home.feature1">25 provinces, one platform</h3><p data-i18n="home.feature1Text">Explore stays across Cambodia from major cities to quiet coastal towns.</p></article>
+          <article class="feature"><span class="feature-icon"><img src="images/icons/hotel.svg" alt="" aria-hidden="true"></span><h3 data-i18n="home.feature2">Verified local hotels</h3><p data-i18n="home.feature2Text">Compare approved Home Stay properties, ratings and room options.</p></article>
+          <article class="feature"><span class="feature-icon"><img src="images/icons/sparkle.svg" alt="" aria-hidden="true"></span><h3 data-i18n="home.feature3">Booking details in one place</h3><p data-i18n="home.feature3Text">Review your reservation details and manage bookings from your guest area.</p></article>
         </div>
         <section class="popular-section"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.discover">Discover Cambodia</p><h2 data-i18n="home.popular">Popular provinces</h2></div></header><div class="province-grid" id="popularProvinces"></div></section>
         <section class="home-discovery"><header class="section-head"><div><p class="eyebrow navy" data-i18n="home.trendingEyebrow">Guest favorites</p><h2 data-i18n="home.trending">Trending in Cambodia</h2></div></header><div class="hotel-grid" id="trendingHotels"></div></section>
@@ -173,7 +173,7 @@
     </div></section>
     <section id="page-partner" class="page"><div class="container section-pad">
       <div id="partnerLoginGate" class="protected-page-message">
-        <div class="gate-lock" aria-hidden="true">🔒</div><h2 data-i18n="gate.partnerTitle">Hotel Partner Login</h2><p data-i18n="gate.partnerText">This page is for hotel partners only.</p>
+        <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h2 data-i18n="gate.partnerTitle">Hotel Partner Login</h2><p data-i18n="gate.partnerText">This page is for hotel partners only.</p>
         <div class="region-filter partner-auth-tabs" id="partnerAuthTabs" role="tablist" aria-label="Partner authentication">
           <button type="button" class="active" id="partnerTabLogin" data-partner-tab="login" role="tab" aria-selected="true" data-i18n="login.submit">Sign in</button>
           <button type="button" id="partnerTabRegister" data-partner-tab="register" role="tab" aria-selected="false" data-i18n="partner.registerTab">Register</button>
@@ -220,7 +220,7 @@
     <section id="page-admin" class="page"><div class="container section-pad">
       <header class="section-head"><div><p class="eyebrow navy" data-i18n="pages.adminEyebrow">Dashboard</p><h2 data-i18n="pages.adminTitle">Admin panel</h2></div></header>
       <div id="adminLoginGate" class="protected-page-message">
-        <div class="gate-lock" aria-hidden="true"><img src="images/icons/lock.svg" alt=""></div><h2 data-i18n="gate.adminTitle">Admin Login</h2><p data-i18n="gate.adminText">This page is for platform admins only.</p>
+        <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h2 data-i18n="gate.adminTitle">Admin Login</h2><p data-i18n="gate.adminText">This page is for platform admins only.</p>
         <form class="card login-form" data-auth-form data-auth-role="admin" novalidate><label class="field"><span data-i18n="login.email">Email</span><input type="email" name="email" autocomplete="username" placeholder="admin@homestay.com" data-i18n-placeholder="login.adminEmail"></label><label class="field"><span data-i18n="login.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-placeholder="login.adminPassword"></label><p class="form-error" data-auth-error role="alert" hidden></p><button class="btn btn-ghost btn-block" type="button" data-fill-demo-role="admin" data-i18n="login.fillDemoAdmin">Fill Demo Admin</button><button class="btn btn-navy" type="submit" data-i18n="login.submit">Sign in</button></form>
         <div class="gate-navigation">
           <a class="btn btn-ghost" href="#home" data-page="home" data-i18n="gate.backHome">Back to Home</a>
