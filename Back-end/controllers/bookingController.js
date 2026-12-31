@@ -97,8 +97,10 @@ exports.create = async (req, res) => {
   const name = String(b.guestName || b.name || '').trim();
   const email = String(b.email || '').trim().toLowerCase();
   const phone = String(b.phone || '').trim();
-  const paymentAmount = Number(b.paymentAmount);
-  const paymentCurrency = String(b.paymentCurrency || '').toUpperCase();
+  // The current booking form uses pay-at-hotel. Payment deposits are optional
+  // until the UI provides a verified deposit flow.
+  const paymentAmount = b.paymentAmount === undefined ? 0 : Number(b.paymentAmount);
+  const paymentCurrency = String(b.paymentCurrency || 'USD').toUpperCase();
   const paymentReference = String(b.paymentReference || '').trim();
 
   if (!b.roomId) errors.push('Please choose a room.');
@@ -110,10 +112,10 @@ exports.create = async (req, res) => {
   if (!isDate(b.checkOut)) errors.push('Check-out date is not valid.');
   else if (isDate(b.checkIn) && b.checkOut <= b.checkIn) errors.push('Check-out must be after check-in.');
   if (!Number.isInteger(guests) || guests < 1) errors.push('Guests must be at least 1.');
-  if (!Number.isFinite(paymentAmount) || paymentAmount <= 0) errors.push('Payment amount must be greater than zero.');
+  if (!Number.isFinite(paymentAmount) || paymentAmount < 0) errors.push('Payment amount cannot be negative.');
   if (!['USD', 'KHR'].includes(paymentCurrency)) errors.push('Payment currency must be USD or KHR.');
   if (paymentCurrency === 'KHR' && !Number.isInteger(paymentAmount)) errors.push('KHR payment amount must be a whole number.');
-  if (paymentReference.length < 4 || paymentReference.length > 100) errors.push('ABA transaction reference must be 4 to 100 characters.');
+  if (paymentReference && (paymentReference.length < 4 || paymentReference.length > 100)) errors.push('ABA transaction reference must be 4 to 100 characters.');
   if (errors.length) throw new HttpError(400, errors.join(' '));
 
   const booking = await inTransaction(async client => {
@@ -143,10 +145,12 @@ exports.create = async (req, res) => {
     // Price, nights and total are always calculated on the server
     const nights = nightsBetween(b.checkIn, b.checkOut);
     const total = nights * room.price;
-    const minimumPayment = minimumPaymentAmount(total, paymentCurrency);
-    const maximumPayment = paymentCurrency === 'KHR' ? total * KHR_RATE : total;
-    if (paymentAmount < minimumPayment || paymentAmount > maximumPayment) {
-      throw new HttpError(400, 'Payment must be at least 20% and no more than the booking total.');
+    if (paymentReference) {
+      const minimumPayment = minimumPaymentAmount(total, paymentCurrency);
+      const maximumPayment = paymentCurrency === 'KHR' ? total * KHR_RATE : total;
+      if (paymentAmount < minimumPayment || paymentAmount > maximumPayment) {
+        throw new HttpError(400, 'Payment must be at least 20% and no more than the booking total.');
+      }
     }
     const { rowCount: duplicateReference } = await client.query(
       `SELECT 1 FROM bookings WHERE payment_reference = $1 LIMIT 1`,
@@ -158,7 +162,7 @@ exports.create = async (req, res) => {
         (id, booking_code, room_id, hotel_id, province_id, room_name, room_number, room_type, hotel_name, province_name,
          icon, rate, guest_name, email, phone, check_in, check_out, guests, request, nights, total,
          payment_amount, payment_currency, payment_reference, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,'pending_payment')`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,'confirmed')`,
       [id, code, room.id, room.hotel_id, room.province_id, room.name, room.room_number, room.type, room.hotel_name,
        room.province_name, room.hotel_emoji, room.price, name, email, phone, b.checkIn, b.checkOut,
        guests, String(b.request || '').trim().slice(0, 500), nights, total, paymentAmount, paymentCurrency, paymentReference]
