@@ -129,9 +129,14 @@ const I18N = {
     'partner.bookingsPlaceholder': 'Hotel booking management will appear here once a partner property is registered.',
     'review.verifiedOnly': 'Only guests who have booked this property can leave a review.',
     'admin.shortcut': 'Open admin sign-in',
+    'common.undo': 'Undo', 'toast.restored': 'Item restored.',
+    'admin.resetDemoData': 'Reset Demo Data', 'admin.demoDataReset': 'Default hotels and rooms restored.',
     'partner.demoNotice': 'Submit new hotels for admin approval, manage your rooms and prices, and track guest bookings for your properties.',
     'partner.activeProperty': 'Active Property', 'partner.propertySummary': 'Property Summary', 'partner.partnerName': 'Partner Name', 'partner.totalRooms': 'Total Rooms', 'partner.manageRooms': 'Manage Rooms', 'partner.addHotel': '+ Add Hotel', 'partner.addHotelTitle': 'Add Hotel / Property', 'partner.addRoom': '+ Add Room', 'partner.editRoom': 'Edit Room', 'partner.roomNumber': 'Room Number', 'partner.roomName': 'Room Name', 'partner.roomType': 'Room Type', 'partner.priceUsd': 'Price USD / night', 'partner.maxGuests': 'Max Guests', 'partner.available': 'Available', 'partner.availability': 'Availability', 'partner.availableNow': 'Available', 'partner.unavailable': 'Unavailable', 'partner.toggleAvailability': 'Toggle Availability', 'partner.noRooms': 'No rooms have been added for this property yet.', 'partner.noProperties': 'No partner properties are available.', 'partner.hotelBookings': 'Hotel Bookings', 'partner.bookingsSubtitle': 'Demo bookings matching the active hotel property.', 'partner.bookingCode': 'Booking Code', 'partner.guest': 'Guest', 'partner.dates': 'Dates', 'partner.bookingTotal': 'Total', 'partner.noBookings': 'No demo bookings match this hotel yet.', 'partner.saveRoom': 'Save Room', 'partner.saveHotel': 'Save Hotel', 'partner.imageUrl': 'Image URL (optional)', 'partner.description': 'Description (optional)', 'partner.hotelSaved': 'Hotel saved pending admin approval.', 'partner.roomNumberRequired': 'Enter a room number.', 'partner.roomNameRequired': 'Enter a room name.', 'partner.priceRequired': 'Enter a valid nightly price.', 'partner.capacityRequired': 'Enter at least 1 guest.', 'partner.roomSaved': 'Room saved.', 'partner.roomDeleted': 'Room deleted.',
     'partner.managementTitle': 'Hotels & Partners', 'partner.managementSubtitle': 'Manage partner profiles, property details, and review status.', 'partner.addPartner': '+ Add Partner', 'partner.totalPartners': 'Total Partners', 'partner.approved': 'Approved', 'partner.pendingReview': 'Pending Review', 'partner.searchPlaceholder': 'Search partner, email, or hotel', 'partner.allProvinces': 'All Provinces', 'partner.allStatuses': 'All Statuses', 'partner.pending': 'Pending', 'partner.partner': 'Partner', 'partner.hotelProperty': 'Hotel / Property', 'partner.location': 'Location', 'partner.rooms': 'Rooms', 'partner.status': 'Status', 'partner.actions': 'Actions', 'partner.approve': 'Approve', 'partner.setPending': 'Set Pending', 'partner.delete': 'Delete', 'partner.addPartnerTitle': 'Add Partner', 'partner.fullName': 'Partner Full Name', 'partner.emailAddress': 'Email Address', 'partner.hotelName': 'Hotel / Property Name', 'partner.province': 'Province', 'partner.address': 'Street / Area Address', 'partner.initialRooms': 'Initial Rooms Count', 'partner.statusLabel': 'Status', 'partner.cancel': 'Cancel', 'partner.save': 'Save Partner', 'partner.selectProvince': 'Select province', 'partner.empty': 'No partners match these filters.', 'partner.saved': 'Partner saved.', 'partner.deleted': 'Partner deleted.', 'partner.nameRequired': 'Enter the partner full name.', 'partner.emailRequired': 'Enter a valid email address.', 'partner.hotelRequired': 'Enter the hotel or property name.', 'partner.provinceRequired': 'Select a province.', 'partner.addressRequired': 'Enter a street or area address.', 'partner.roomsRequired': 'Enter at least 1 room.',
+    'partner.registerToggle': 'New hotel partner? Register your account', 'partner.loginToggle': 'Already registered? Back to Sign in', 'partner.registerTitle': 'Partner Sign-Up', 'partner.registerHint': 'Set your own password. Your partner account stays pending until Admin approves it.', 'partner.registerSubmit': 'Register Partner Account', 'partner.registerPending': 'Registration submitted! Your partner account is pending admin approval.', 'partner.registerDuplicate': 'An account with this email already exists.',
+    'partner.uniquePasswordLabel': 'Unique Partner Password', 'partner.uniquePasswordPlaceholder': 'At least 6 characters (or leave blank)', 'partner.generatePassword': 'Generate', 'partner.uniquePasswordHint': 'Set a unique password (min 6 chars) or leave blank to auto-generate one.', 'partner.tempPasswordNotice': 'Temporary password for',
+    'partner.changePasswordTitle': 'Change Password', 'partner.changePasswordHint': 'Update your partner account password (minimum 6 characters).', 'partner.currentPassword': 'Current Password', 'partner.newPassword': 'New Password', 'partner.confirmPassword': 'Confirm New Password', 'partner.updatePassword': 'Update Password', 'partner.passwordUpdated': 'Password updated successfully.', 'partner.passwordMismatch': 'New password and confirmation do not match.', 'partner.passwordSame': 'New password must be different from current password.', 'partner.currentPasswordRequired': 'Enter your current password.', 'partner.currentPasswordWrong': 'Current password is incorrect.',
     'demo.badge': 'Demo mode · bookings are stored in this browser',
     'demo.bookingLabel': 'Demo booking',
     'demo.bookingTitle': 'Demo booking saved',
@@ -184,9 +189,14 @@ const I18N = {
     'partner.bookingsPlaceholder': 'ឧបករណ៍គ្រប់គ្រងការកក់សណ្ឋាគារនឹងបង្ហាញនៅពេលបានចុះបញ្ជីអចលនទ្រព្យដៃគូ។',
     'review.verifiedOnly': 'មានតែភ្ញៀវដែលបានកក់អចលនទ្រព្យនេះប៉ុណ្ណោះដែលអាចសរសេរការវាយតម្លៃបាន។',
     'admin.shortcut': 'បើកការចូលអ្នកគ្រប់គ្រង',
+    'common.undo': 'មិនធ្វើវិញ', 'toast.restored': 'បានស្តារទិន្នន័យឡើងវិញ។',
+    'admin.resetDemoData': 'កំណត់ទិន្នន័យសាកល្បងឡើងវិញ', 'admin.demoDataReset': 'បានស្តារសណ្ឋាគារ និងបន្ទប់ដើមឡើងវិញ។',
     'partner.demoNotice': 'ដាក់ស្នើសណ្ឋាគារថ្មីដើម្បីឱ្យ Admin អនុម័ត គ្រប់គ្រងបន្ទប់ និងតម្លៃ ព្រមទាំងតាមដានការកក់របស់ភ្ញៀវ។',
     'partner.activeProperty': 'អចលនទ្រព្យសកម្ម', 'partner.propertySummary': 'សង្ខេបអចលនទ្រព្យ', 'partner.partnerName': 'ឈ្មោះដៃគូ', 'partner.totalRooms': 'បន្ទប់សរុប', 'partner.manageRooms': 'គ្រប់គ្រងបន្ទប់', 'partner.addHotel': '+ បន្ថែមសណ្ឋាគារ', 'partner.addHotelTitle': 'បន្ថែមសណ្ឋាគារ / អចលនទ្រព្យ', 'partner.addRoom': '+ បន្ថែមបន្ទប់', 'partner.editRoom': 'កែប្រែបន្ទប់', 'partner.roomNumber': 'លេខបន្ទប់', 'partner.roomName': 'ឈ្មោះបន្ទប់', 'partner.roomType': 'ប្រភេទបន្ទប់', 'partner.priceUsd': 'តម្លៃ USD / យប់', 'partner.maxGuests': 'ភ្ញៀវអតិបរមា', 'partner.available': 'អាចកក់', 'partner.availability': 'ភាពទំនេរ', 'partner.availableNow': 'អាចកក់', 'partner.unavailable': 'មិនទំនេរ', 'partner.toggleAvailability': 'ប្តូរភាពទំនេរ', 'partner.noRooms': 'មិនទាន់មានបន្ទប់សម្រាប់អចលនទ្រព្យនេះទេ។', 'partner.noProperties': 'មិនមានអចលនទ្រព្យដៃគូទេ។', 'partner.hotelBookings': 'ការកក់សណ្ឋាគារ', 'partner.bookingsSubtitle': 'ការកក់សាកល្បងដែលត្រូវនឹងអចលនទ្រព្យសកម្ម។', 'partner.bookingCode': 'លេខកូដការកក់', 'partner.guest': 'ភ្ញៀវ', 'partner.dates': 'កាលបរិច្ឆេទ', 'partner.bookingTotal': 'សរុប', 'partner.noBookings': 'មិនទាន់មានការកក់សាកល្បងសម្រាប់សណ្ឋាគារនេះទេ។', 'partner.saveRoom': 'រក្សាទុកបន្ទប់', 'partner.saveHotel': 'រក្សាទុកសណ្ឋាគារ', 'partner.imageUrl': 'URL រូបភាព (ស្រេចចិត្ត)', 'partner.description': 'ការពិពណ៌នា (ស្រេចចិត្ត)', 'partner.hotelSaved': 'បានរក្សាទុកសណ្ឋាគាររង់ចាំអ្នកគ្រប់គ្រងអនុម័ត។', 'partner.roomNumberRequired': 'បញ្ចូលលេខបន្ទប់។', 'partner.roomNameRequired': 'បញ្ចូលឈ្មោះបន្ទប់។', 'partner.priceRequired': 'បញ្ចូលតម្លៃរាល់យប់ត្រឹមត្រូវ។', 'partner.capacityRequired': 'បញ្ចូលយ៉ាងតិច ១ ភ្ញៀវ។', 'partner.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'partner.roomDeleted': 'បានលុបបន្ទប់។',
     'partner.managementTitle': 'សណ្ឋាគារ និងដៃគូ', 'partner.managementSubtitle': 'គ្រប់គ្រងព័ត៌មានដៃគូ អចលនទ្រព្យ និងស្ថានភាពពិនិត្យ។', 'partner.addPartner': '+ បន្ថែមដៃគូ', 'partner.totalPartners': 'ដៃគូសរុប', 'partner.approved': 'បានអនុម័ត', 'partner.pendingReview': 'រង់ចាំពិនិត្យ', 'partner.searchPlaceholder': 'ស្វែងរកដៃគូ អ៊ីមែល ឬសណ្ឋាគារ', 'partner.allProvinces': 'ខេត្តទាំងអស់', 'partner.allStatuses': 'ស្ថានភាពទាំងអស់', 'partner.pending': 'រង់ចាំ', 'partner.partner': 'ដៃគូ', 'partner.hotelProperty': 'សណ្ឋាគារ / អចលនទ្រព្យ', 'partner.location': 'ទីតាំង', 'partner.rooms': 'បន្ទប់', 'partner.status': 'ស្ថានភាព', 'partner.actions': 'សកម្មភាព', 'partner.approve': 'អនុម័ត', 'partner.setPending': 'កំណត់រង់ចាំ', 'partner.delete': 'លុប', 'partner.addPartnerTitle': 'បន្ថែមដៃគូ', 'partner.fullName': 'ឈ្មោះពេញលេញដៃគូ', 'partner.emailAddress': 'អាសយដ្ឋានអ៊ីមែល', 'partner.hotelName': 'ឈ្មោះសណ្ឋាគារ / អចលនទ្រព្យ', 'partner.province': 'ខេត្ត', 'partner.address': 'ផ្លូវ / តំបន់', 'partner.initialRooms': 'ចំនួនបន្ទប់ដំបូង', 'partner.statusLabel': 'ស្ថានភាព', 'partner.cancel': 'បោះបង់', 'partner.save': 'រក្សាទុកដៃគូ', 'partner.selectProvince': 'ជ្រើសរើសខេត្ត', 'partner.empty': 'មិនមានដៃគូដែលត្រូវនឹងតម្រងទេ។', 'partner.saved': 'បានរក្សាទុកដៃគូ។', 'partner.deleted': 'បានលុបដៃគូ។', 'partner.nameRequired': 'បញ្ចូលឈ្មោះពេញលេញដៃគូ។', 'partner.emailRequired': 'បញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។', 'partner.hotelRequired': 'បញ្ចូលឈ្មោះសណ្ឋាគារ ឬអចលនទ្រព្យ។', 'partner.provinceRequired': 'ជ្រើសរើសខេត្ត។', 'partner.addressRequired': 'បញ្ចូលផ្លូវ ឬតំបន់។', 'partner.roomsRequired': 'បញ្ចូលយ៉ាងតិច ១ បន្ទប់។',
+    'partner.registerToggle': 'ជាដៃគូសណ្ឋាគារថ្មី? ចុះឈ្មោះគណនី', 'partner.loginToggle': 'បានចុះឈ្មោះរួចហើយ? ត្រឡប់ទៅចូលប្រើ', 'partner.registerTitle': 'ចុះឈ្មោះដៃគូ', 'partner.registerHint': 'កំណត់ពាក្យសម្ងាត់ផ្ទាល់ខ្លួនរបស់អ្នក។ គណនីដៃគូនឹងរង់ចាំការអនុម័តពី Admin ជាមុនសិន។', 'partner.registerSubmit': 'ចុះឈ្មោះគណនីដៃគូ', 'partner.registerPending': 'បានផ្ញើការចុះឈ្មោះ! គណនីដៃគូរបស់អ្នកកំពុងរង់ចាំការអនុម័តពី Admin។', 'partner.registerDuplicate': 'មានគណនីប្រើអ៊ីមែលនេះរួចហើយ។',
+    'partner.uniquePasswordLabel': 'ពាក្យសម្ងាត់ផ្ទាល់ខ្លួនរបស់ដៃគូ', 'partner.uniquePasswordPlaceholder': 'យ៉ាងតិច ៦ តួអក្សរ (ឬទុកទទេ)', 'partner.generatePassword': 'បង្កើត', 'partner.uniquePasswordHint': 'កំណត់ពាក្យសម្ងាត់ផ្ទាល់ខ្លួន (យ៉ាងតិច ៦ តួអក្សរ) ឬទុកទទេដើម្បីបង្កើតដោយស្វ័យប្រវត្តិ។', 'partner.tempPasswordNotice': 'ពាក្យសម្ងាត់បណ្ដោះអាសន្នសម្រាប់',
+    'partner.changePasswordTitle': 'ផ្លាស់ប្តូរពាក្យសម្ងាត់', 'partner.changePasswordHint': 'ធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់គណនីដៃគូរបស់អ្នក (យ៉ាងតិច ៦ តួអក្សរ)។', 'partner.currentPassword': 'ពាក្យសម្ងាត់បច្ចុប្បន្ន', 'partner.newPassword': 'ពាក្យសម្ងាត់ថ្មី', 'partner.confirmPassword': 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី', 'partner.updatePassword': 'ធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់', 'partner.passwordUpdated': 'បានធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់ដោយជោគជ័យ។', 'partner.passwordMismatch': 'ពាក្យសម្ងាត់ថ្មី និងការបញ្ជាក់មិនដូចគ្នាទេ។', 'partner.passwordSame': 'ពាក្យសម្ងាត់ថ្មីត្រូវតែខុសពីពាក្យសម្ងាត់បច្ចុប្បន្ន។', 'partner.currentPasswordRequired': 'បញ្ចូលពាក្យសម្ងាត់បច្ចុប្បន្នរបស់អ្នក។', 'partner.currentPasswordWrong': 'ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវទេ។',
     'demo.badge': 'របៀបសាកល្បង · ការកក់ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ',
     'demo.bookingLabel': 'ការកក់សាកល្បង', 'demo.bookingTitle': 'បានរក្សាទុកការកក់សាកល្បង',
     'demo.bookingText': 'ការកក់នេះត្រូវបានរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។ មិនមានការកក់សណ្ឋាគារពិតប្រាកដទេ។',
@@ -564,6 +574,7 @@ const DEFAULT_ROOMS = addRoomPresentation([
 ].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
 const state = { provinces: [], hotels: [], rooms: [], partnerRooms: [], bookings: [], partners: [], activePartnerId: null, editPartnerRoomId: null, favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null };
+let lastDeleted = null;
 const HERO_SLIDES = [
   { url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=88', alt: 'Luxury Cambodia hotel at sunset' },
   { url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=88', alt: 'Modern luxury hotel room in Cambodia' },
@@ -701,7 +712,7 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); loadPartners(); loadPartnerRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
+function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } const defaultHotelById = new Map(DEFAULT_HOTELS.map(h => [h.id, h])); state.hotels = state.hotels.map(h => { const def = defaultHotelById.get(h.id); return def ? { ...def, ...h, provinceId: h.provinceId || def.provinceId, status: h.status || def.status || 'approved' } : h }); try { localStorage.setItem(KEYS.hotels, JSON.stringify(state.hotels)) } catch (e) { } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); loadPartners(); loadPartnerRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function loadPartners() {
@@ -709,7 +720,7 @@ function loadPartners() {
   let saved = [];
   try { const parsed = JSON.parse(localStorage.getItem(KEYS.partners) || '[]'); saved = Array.isArray(parsed) ? parsed : [] } catch (e) { saved = [] }
   const normalizedSaved = saved.map(partner => partner.demo
-    ? { ...partner, role: 'partner', password: partner.password || 'partner123' }
+    ? { ...partner, role: 'partner', password: partner.password || '' }
     : partner);
   const savedById = new Map(normalizedSaved.map(partner => [partner.id, partner]));
   state.partners = defaults.map(partner => savedById.get(partner.id) || partner).concat(normalizedSaved.filter(partner => !defaults.some(item => item.id === partner.id)));
@@ -968,6 +979,7 @@ function syncAuthUI() {
   $('#adminNavBadge').hidden = !isAdmin();
   $('#partnerLoginGate').hidden = hasPartnerAccess();
   $('#partnerContent').hidden = !hasPartnerAccess();
+  if ($('#partnerPasswordSection')) $('#partnerPasswordSection').hidden = !isPartner();
   $('#adminLoginGate').hidden = isAdmin();
   $('#adminContent').hidden = !isAdmin();
   renderFavorites();
@@ -1029,6 +1041,10 @@ async function submitAuthForm(form) {
         apiUser = result.user;
         API.setToken(result.token);
       } catch (apiError) {
+        if (apiError.status === 403) {
+          showAuthError(error, 'login.pendingApproval');
+          return;
+        }
         if (apiError.status !== 401) {
           showAuthError(error, 'toast.bookingFailed');
           return;
@@ -1042,14 +1058,15 @@ async function submitAuthForm(form) {
       saveApiUser(apiUser);
       valid = true;
     } else {
-    const defaultPartner = DEMO_PARTNER_ACCOUNTS.find(account => account.email === email && account.password === password);
-    const savedPartner = state.partners.find(partner =>
-      partner.role === 'partner'
-      && String(partner.email || '').toLowerCase() === email
-      && String(partner.password || '') === password);
-    if (!defaultPartner && !savedPartner) { showAuthError(error, 'login.wrongCredentials'); return }
-    if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
-    valid = true;
+      const savedForEmail = state.partners.find(partner =>
+        partner.role === 'partner' && String(partner.email || '').toLowerCase() === email);
+      const defaultPartner = !savedForEmail
+        ? DEMO_PARTNER_ACCOUNTS.find(account => account.email === email && account.password === password)
+        : null;
+      const savedPartner = savedForEmail && String(savedForEmail.password || '') === password ? savedForEmail : null;
+      if (!defaultPartner && !savedPartner) { showAuthError(error, 'login.wrongCredentials'); return }
+      if (!saveAuthEmail(role, email)) { showAuthError(error, 'auth.storageError'); return }
+      valid = true;
     }
   } else if (role === 'admin') {
     let apiUser = null;
@@ -1127,6 +1144,7 @@ function showPage(name) {
   $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.route ? a.dataset.route === name : a.dataset.page === page));
   $('#partnerLoginGate').hidden = hasPartnerAccess();
   $('#partnerContent').hidden = !hasPartnerAccess();
+  if ($('#partnerPasswordSection')) $('#partnerPasswordSection').hidden = !isPartner();
   $('#adminLoginGate').hidden = isAdmin();
   $('#adminContent').hidden = !isAdmin();
   $$('[data-partner-panel]').forEach(panel => { panel.hidden = panel.dataset.partnerPanel !== (route.panel || 'dashboard') });
@@ -1215,11 +1233,14 @@ function renderProvinces() { const region = state.region; const list = region ==
 function populateSelects() { const searchValue = $('#searchProvince').value, filterValue = $('#filterProvince').value, allLabel = t('filters.all'); const provinceOptions = `<option value="all">${allLabel}</option>` + state.provinces.map(p => `<option value="${p.id}">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</option>`).join(''); $('#searchProvince').innerHTML = provinceOptions; $('#filterProvince').innerHTML = provinceOptions; if (state.provinces.some(p => p.id === searchValue) || searchValue === 'all') $('#searchProvince').value = searchValue; if (state.provinces.some(p => p.id === filterValue) || filterValue === 'all') $('#filterProvince').value = filterValue; $$('#searchGuests option').forEach((option, index) => { option.textContent = state.lang === 'km' ? `${index + 1} នាក់` : `${index + 1} ${index ? 'guests' : 'guest'}` }) }
 function populatePartnerProvinceOptions() {
   const filterValue = $('#partnerProvinceFilter').value, modalValue = $('#partnerProvince').value;
+  const regValue = $('#partnerRegProvince') ? $('#partnerRegProvince').value : '';
   const options = state.provinces.map(p => `<option value="${p.id}">${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</option>`).join('');
   $('#partnerProvinceFilter').innerHTML = `<option value="all">${t('partner.allProvinces')}</option>${options}`;
   $('#partnerProvince').innerHTML = `<option value="">${t('partner.selectProvince')}</option>${options}`;
+  if ($('#partnerRegProvince')) $('#partnerRegProvince').innerHTML = `<option value="">${t('partner.selectProvince')}</option>${options}`;
   if (state.provinces.some(p => p.id === filterValue) || filterValue === 'all') $('#partnerProvinceFilter').value = filterValue || 'all';
   if (state.provinces.some(p => p.id === modalValue)) $('#partnerProvince').value = modalValue;
+  if ($('#partnerRegProvince') && state.provinces.some(p => p.id === regValue)) $('#partnerRegProvince').value = regValue;
 }
 
 // === Hotels & Filters ===
@@ -1509,6 +1530,7 @@ async function copyBookingCode(code) {
 const BOOKING_FIELD_MAP = { room: 'bookingRoom', name: 'bookingName', email: 'bookingEmail', phone: 'bookingPhone', checkIn: 'bookingCheckIn', checkOut: 'bookingCheckOut', guests: 'bookingGuests' };
 const EDIT_FIELD_MAP = { checkIn: 'editCheckIn', checkOut: 'editCheckOut', guests: 'editGuests' };
 const PARTNER_FIELD_MAP = { name: 'partnerName', email: 'partnerEmailInput', password: 'partnerPassword', hotelName: 'partnerHotelName', provinceId: 'partnerProvince', address: 'partnerAddress', rooms: 'partnerRooms' };
+const PARTNER_REG_FIELD_MAP = { name: 'partnerRegName', email: 'partnerRegEmail', password: 'partnerRegPassword', hotelName: 'partnerRegHotelName', provinceId: 'partnerRegProvince', address: 'partnerRegAddress' };
 const PARTNER_HOTEL_FIELD_MAP = { hotelName: 'partnerHotelNameInput', provinceId: 'partnerHotelProvince', address: 'partnerHotelAddress' };
 const PARTNER_ROOM_FIELD_MAP = { roomNumber: 'partnerRoomNumber', name: 'partnerRoomName', price: 'partnerRoomPrice', capacity: 'partnerRoomCapacity' };
 function validateBooking(data, options = {}) { const errors = [], r = roomById(data.roomId), ignoreId = options.ignoreId || null, today = todayISO(); if (!r) errors.push({ field: 'room', message: t('validation.room') }); if (!data.name || data.name.trim().length < 3) errors.push({ field: 'name', message: t('validation.name') }); if (!isEmail(data.email)) errors.push({ field: 'email', message: t('validation.email') }); if (!isPhone(data.phone)) errors.push({ field: 'phone', message: t('validation.phone') }); if (!data.checkIn) errors.push({ field: 'checkIn', message: t('validation.selectCheckin') }); else if (data.checkIn < today) errors.push({ field: 'checkIn', message: t('validation.past') }); if (!data.checkOut) errors.push({ field: 'checkOut', message: t('validation.selectCheckout') }); else if (data.checkIn && data.checkOut <= data.checkIn) errors.push({ field: 'checkOut', message: t('validation.checkout') }); const guests = Number(data.guests); if (!Number.isInteger(guests) || guests < 1) errors.push({ field: 'guests', message: t('validation.guests') }); else if (r && guests > r.capacity) errors.push({ field: 'guests', message: state.lang === 'km' ? `${r.name} អាចទទួលភ្ញៀវបានរហូតដល់ ${r.capacity} នាក់។` : `${r.name} sleeps up to ${r.capacity} guests.` }); if (r && data.checkIn && data.checkOut && data.checkOut > data.checkIn && hasConflict(r.id, data.checkIn, data.checkOut, ignoreId)) errors.push({ field: 'room', message: t('validation.conflict') }); return errors }
@@ -1588,7 +1610,25 @@ function openReceipt(id) {
 function openBookingView(id) { openReceipt(id) }
 function openBookingEdit(id) { const b = state.bookings.find(x => x.id === id), r = roomById(b?.roomId); if (!b || !r) return; state.editBookingId = b.id; $('#editTitle').textContent = t('edit.title'); $('#editRoomName').value = `${b.hotelName} — ${b.roomName}`; $('#editCheckIn').min = todayISO(); $('#editCheckIn').value = b.checkIn; $('#editCheckOut').min = addDaysISO(b.checkIn, 1); $('#editCheckOut').value = b.checkOut; fillGuestOptions($('#editGuests'), r.capacity, b.guests); $('#editRequest').value = b.request || ''; $('#editErrors').hidden = true; clearFieldErrors($('#bookingModal')); openModal('#bookingModal') }
 function onEditSubmit(e) { e.preventDefault(); const b = state.bookings.find(x => x.id === state.editBookingId); if (!b) return; const data = { roomId: b.roomId, name: b.guestName, email: b.email, phone: b.phone, checkIn: $('#editCheckIn').value, checkOut: $('#editCheckOut').value, guests: $('#editGuests').value }; const errors = validateBooking(data, { ignoreId: b.id }); showErrors($('#editErrors'), errors, EDIT_FIELD_MAP, $('#editForm')); if (errors.length) return; b.checkIn = data.checkIn; b.checkOut = data.checkOut; b.guests = Number(data.guests); b.request = $('#editRequest').value.trim(); b.nights = nightsBetween(data.checkIn, data.checkOut); b.total = b.nights * b.rate; saveBookings(); API.updateBooking(b); closeModal('#bookingModal'); renderMyBookings(); renderHotels(); renderAdmin(); toast(`${state.lang === 'km' ? 'ការកក់' : 'Booking'} ${b.bookingCode || b.id} ${t('toast.bookingUpdated')}`, 'success') }
-function requestCancel(id) { const b = state.bookings.find(x => x.id === id); if (!b) return; openConfirm(`${state.lang === 'km' ? 'លុបចោលការកក់' : 'Cancel booking'} ${b.bookingCode || b.id}?`, `${b.hotelName} · ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)}. ${state.lang === 'km' ? 'មិនអាចត្រឡប់វិញបានទេ។' : 'This cannot be undone.'}`, () => { b.status = 'cancelled'; saveBookings(); API.cancelBooking(b.id); renderMyBookings(); renderHotels(); renderAdmin(); toast(`${state.lang === 'km' ? 'ការកក់' : 'Booking'} ${b.bookingCode || b.id} ${t('toast.bookingCancelled')}`, 'success') }, state.lang === 'km' ? 'បាទ/ចាស លុបចោល' : 'Yes, cancel booking') }
+function confirmDelete(itemEn, itemKm) {
+  const message = state.lang === 'km'
+    ? `តើអ្នកប្រាកដថាចង់លុប ${itemKm} នេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។`
+    : `Are you sure you want to delete this ${itemEn}? This action cannot be undone.`;
+  return window.confirm(message);
+}
+function requestCancel(id) {
+  const b = state.bookings.find(x => x.id === id);
+  if (!b) return;
+  const code = b.bookingCode || b.id;
+  if (!confirmDelete(`booking (${code})`, `ការកក់ (${code})`)) return;
+  b.status = 'cancelled';
+  saveBookings();
+  API.cancelBooking(b.id);
+  renderMyBookings();
+  renderHotels();
+  renderAdmin();
+  toast(`${state.lang === 'km' ? 'ការកក់' : 'Booking'} ${code} ${t('toast.bookingCancelled')}`, 'success');
+}
 
 // === Admin ===
 function activePartner() {
@@ -1727,16 +1767,73 @@ function togglePartnerRoomAvailability(id) {
   if (API.isOnline()) API.updatePartnerRoom(id, { roomNumber: room.roomNumber, name: room.name, type: room.type, price: room.price, capacity: room.capacity, available: room.available }).catch(() => toast(t('toast.bookingFailed'), 'error'));
   renderPartnerProperties();
 }
+function undoLastDelete() {
+  if (!lastDeleted) return;
+  const { type, item, index } = lastDeleted;
+  lastDeleted = null;
+  if (type === 'adminRoom') {
+    if (!state.rooms.some(x => x.id === item.id)) {
+      state.rooms.splice(Math.min(index, state.rooms.length), 0, item);
+      saveRooms();
+      if (API.isOnline()) API.saveRoom(item, false);
+    }
+    initPriceFilter();
+    populateRoomSelects();
+    renderHotels();
+    renderAdmin();
+  } else if (type === 'partner') {
+    if (!state.partners.some(x => x.id === item.id)) {
+      state.partners.splice(Math.min(index, state.partners.length), 0, item);
+      savePartners();
+    }
+    renderPartnerManagement();
+  } else if (type === 'partnerRoom') {
+    if (!state.partnerRooms.some(x => x.id === item.id)) {
+      state.partnerRooms.splice(Math.min(index, state.partnerRooms.length), 0, item);
+      savePartnerRooms();
+      if (API.isOnline() && item.hotelId) {
+        API.createPartnerRoom({ hotelId: item.hotelId, roomNumber: item.roomNumber, name: item.name, type: item.type, price: item.price, capacity: item.capacity, available: item.available }).catch(() => {});
+      }
+    }
+    renderPartnerProperties();
+  }
+  toast(t('toast.restored'), 'success');
+}
+function resetDemoData() {
+  const message = state.lang === 'km'
+    ? 'តើអ្នកប្រាកដថាចង់កំណត់សណ្ឋាគារ និងបន្ទប់សាកល្បងទាំងអស់ឡើងវិញមែនទេ? វានឹងស្តារទិន្នន័យដើមដែលបានលុបឡើងវិញ។'
+    : 'Are you sure you want to reset all demo hotels and rooms to their defaults? This will restore any deleted default items.';
+  if (!window.confirm(message)) return;
+  state.provinces = withProvinceImages(clone(DEFAULT_PROVINCES));
+  state.hotels = clone(DEFAULT_HOTELS);
+  state.rooms = addRoomPresentation(clone(DEFAULT_ROOMS));
+  try {
+    localStorage.setItem(KEYS.provinces, JSON.stringify(state.provinces));
+    localStorage.setItem(KEYS.hotels, JSON.stringify(state.hotels));
+  } catch (e) { toast(t('toast.storage'), 'error') }
+  saveRooms();
+  loadPartners();
+  initPriceFilter();
+  populateSelects();
+  populateRoomSelects();
+  renderPopular();
+  renderProvinces();
+  renderHomeHotels();
+  renderHotels();
+  renderAdmin();
+  toast(t('admin.demoDataReset'), 'success');
+}
 function deletePartnerRoom(id) {
   const room = state.partnerRooms.find(item => item.id === id);
   if (!room) return;
-  openConfirm(`${t('partner.delete')} ${room.name}?`, room.roomNumber, () => {
-    state.partnerRooms = state.partnerRooms.filter(item => item.id !== id);
-    savePartnerRooms();
-    if (API.isOnline()) API.deletePartnerRoom(id).catch(() => toast(t('toast.bookingFailed'), 'error'));
-    renderPartnerProperties();
-    toast(t('partner.roomDeleted'), 'success');
-  });
+  if (!confirmDelete(`room (${room.name})`, `បន្ទប់ (${room.name})`)) return;
+  const index = state.partnerRooms.findIndex(item => item.id === id);
+  lastDeleted = { type: 'partnerRoom', item: clone(room), index };
+  state.partnerRooms = state.partnerRooms.filter(item => item.id !== id);
+  savePartnerRooms();
+  if (API.isOnline()) API.deletePartnerRoom(id).catch(() => toast(t('toast.bookingFailed'), 'error'));
+  renderPartnerProperties();
+  toast(t('partner.roomDeleted'), 'success', { undo: undoLastDelete });
 }
 async function renderPartnerManagement() {
   if (API.isOnline()) {
@@ -1764,11 +1861,112 @@ async function renderPartnerManagement() {
   }).join('');
   $('#partnerEmpty').hidden = filtered.length > 0;
 }
+function generateTempPassword(length = 12) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => chars[b % chars.length]).join('');
+}
+function togglePartnerAuthMode(mode) {
+  const showRegister = mode === 'register';
+  $('#partnerLoginForm').hidden = showRegister;
+  $('#partnerRegisterForm').hidden = !showRegister;
+  if (showRegister) populatePartnerProvinceOptions();
+  $('#partnerRegError').hidden = true;
+  clearFieldErrors($('#partnerRegisterForm'));
+}
+async function onPartnerRegisterSubmit(e) {
+  e.preventDefault();
+  const data = {
+    name: $('#partnerRegName').value.trim(),
+    email: $('#partnerRegEmail').value.trim().toLowerCase(),
+    password: $('#partnerRegPassword').value,
+    hotelName: $('#partnerRegHotelName').value.trim(),
+    provinceId: $('#partnerRegProvince').value,
+    address: $('#partnerRegAddress').value.trim()
+  };
+  const errors = [];
+  if (!data.name) errors.push({ field: 'name', message: t('partner.nameRequired') });
+  if (!isEmail(data.email)) errors.push({ field: 'email', message: t('partner.emailRequired') });
+  if (data.password.length < 6) errors.push({ field: 'password', message: t('validation.password') });
+  if (!data.hotelName) errors.push({ field: 'hotelName', message: t('partner.hotelRequired') });
+  if (!data.provinceId) errors.push({ field: 'provinceId', message: t('partner.provinceRequired') });
+  if (!data.address) errors.push({ field: 'address', message: t('partner.addressRequired') });
+  showErrors($('#partnerRegError'), errors, PARTNER_REG_FIELD_MAP, $('#partnerRegisterForm'));
+  if (errors.length) return;
+  if (API.isOnline()) {
+    try {
+      await API.authRegister({ name: data.name, email: data.email, password: data.password, role: 'partner' });
+    } catch (error) {
+      showErrors($('#partnerRegError'), [{ field: 'email', message: error.message || t('toast.bookingFailed') }], PARTNER_REG_FIELD_MAP, $('#partnerRegisterForm'));
+      return;
+    }
+  } else if (state.partners.some(partner => String(partner.email || '').toLowerCase() === data.email)) {
+    showErrors($('#partnerRegError'), [{ field: 'email', message: t('partner.registerDuplicate') }], PARTNER_REG_FIELD_MAP, $('#partnerRegisterForm'));
+    return;
+  }
+  state.partners.push({
+    id: `partner-${Date.now()}`,
+    partnerName: data.name,
+    email: data.email,
+    password: data.password,
+    role: 'partner',
+    hotelName: data.hotelName,
+    provinceId: data.provinceId,
+    address: data.address,
+    rooms: 1,
+    status: 'pending',
+    demo: true
+  });
+  savePartners();
+  $('#partnerRegisterForm').reset();
+  togglePartnerAuthMode('login');
+  $('#partnerLoginForm').elements.email.value = data.email;
+  toast(t('partner.registerPending'), 'success');
+}
+async function onPartnerChangePasswordSubmit(e) {
+  e.preventDefault();
+  const email = getAuthEmail('partner');
+  const currentPassword = $('#partnerCurrentPassword').value;
+  const newPassword = $('#partnerNewPassword').value;
+  const confirmPassword = $('#partnerConfirmPassword').value;
+  const box = $('#partnerPasswordError');
+  const showPwdErr = msg => { box.textContent = msg; box.hidden = false };
+  box.hidden = true;
+  if (!currentPassword) { showPwdErr(t('partner.currentPasswordRequired')); return }
+  if (newPassword.length < 6) { showPwdErr(t('validation.password')); return }
+  if (newPassword !== confirmPassword) { showPwdErr(t('partner.passwordMismatch')); return }
+  if (currentPassword === newPassword) { showPwdErr(t('partner.passwordSame')); return }
+  if (API.isOnline()) {
+    try {
+      await API.changePartnerPassword({ currentPassword, newPassword });
+    } catch (error) {
+      showPwdErr(error.message || t('toast.bookingFailed'));
+      return;
+    }
+  } else {
+    let partner = state.partners.find(item => item.role === 'partner' && String(item.email || '').toLowerCase() === email);
+    const expected = partner ? String(partner.password || '') : (DEMO_PARTNER_ACCOUNTS.find(a => a.email === email)?.password || '');
+    if (!expected || currentPassword !== expected) {
+      showPwdErr(t('partner.currentPasswordWrong'));
+      return;
+    }
+    if (!partner) {
+      partner = { id: `partner-${Date.now()}`, partnerName: partnerIdentityName(email), email, role: 'partner', hotelName: 'Demo Partner', provinceId: 'pp', address: '', rooms: 1, status: 'approved', demo: true };
+      state.partners.push(partner);
+    }
+    partner.password = newPassword;
+    savePartners();
+  }
+  $('#partnerChangePasswordForm').reset();
+  toast(t('partner.passwordUpdated'), 'success');
+}
 function openPartnerModal() {
   $('#partnerForm').reset();
   clearFieldErrors($('#partnerForm'));
   $('#partnerFormError').hidden = true;
   $('#partnerFormError').innerHTML = '';
+  $('#partnerPassword').type = 'password';
   populatePartnerProvinceOptions();
   $('#partnerRooms').value = 1;
   $('#partnerStatus').value = 'approved';
@@ -1776,7 +1974,8 @@ function openPartnerModal() {
 }
 async function onPartnerSubmit(e) {
   e.preventDefault();
-  const data = { name: $('#partnerName').value.trim(), email: $('#partnerEmailInput').value.trim().toLowerCase(), password: $('#partnerPassword').value || 'partner123', hotelName: $('#partnerHotelName').value.trim(), provinceId: $('#partnerProvince').value, address: $('#partnerAddress').value.trim(), rooms: Number($('#partnerRooms').value), status: $('#partnerStatus').value };
+  const rawPassword = $('#partnerPassword').value.trim();
+  const data = { name: $('#partnerName').value.trim(), email: $('#partnerEmailInput').value.trim().toLowerCase(), password: rawPassword, hotelName: $('#partnerHotelName').value.trim(), provinceId: $('#partnerProvince').value, address: $('#partnerAddress').value.trim(), rooms: Number($('#partnerRooms').value), status: $('#partnerStatus').value };
   const errors = [];
   if (!data.name) errors.push({ field: 'name', message: t('partner.nameRequired') });
   if (!isEmail(data.email)) errors.push({ field: 'email', message: t('partner.emailRequired') });
@@ -1784,22 +1983,28 @@ async function onPartnerSubmit(e) {
   if (!data.provinceId) errors.push({ field: 'provinceId', message: t('partner.provinceRequired') });
   if (!data.address) errors.push({ field: 'address', message: t('partner.addressRequired') });
   if (!Number.isInteger(data.rooms) || data.rooms < 1) errors.push({ field: 'rooms', message: t('partner.roomsRequired') });
-  if (data.password.length < 6) errors.push({ field: 'password', message: t('validation.password') });
+  if (rawPassword && rawPassword.length < 6) errors.push({ field: 'password', message: t('validation.password') });
   showErrors($('#partnerFormError'), errors, PARTNER_FIELD_MAP, $('#partnerForm'));
   if (errors.length) return;
-  state.partners.push({ id: `partner-${Date.now()}`, partnerName: data.name, email: data.email, password: data.password, role: 'partner', hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, rooms: data.rooms, status: data.status, demo: true });
+  let tempPassword = rawPassword ? null : (!API.isOnline() ? generateTempPassword() : null);
+  const localPassword = rawPassword || tempPassword || '';
+  state.partners.push({ id: `partner-${Date.now()}`, partnerName: data.name, email: data.email, password: localPassword, role: 'partner', hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, rooms: data.rooms, status: data.status, demo: true });
   savePartners();
   if (API.isOnline()) {
     try {
-      const saved = await API.createAdminPartner({ name: data.name, email: data.email, password: data.password, hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, status: data.status });
+      const saved = await API.createAdminPartner({ name: data.name, email: data.email, password: rawPassword, hotelName: data.hotelName, provinceId: data.provinceId, address: data.address, status: data.status });
       const local = state.partners[state.partners.length - 1];
       if (saved?.hotel?.id) local.hotelId = saved.hotel.id;
+      if (saved?.temporaryPassword) {
+        tempPassword = saved.temporaryPassword;
+        local.password = saved.temporaryPassword;
+      }
       savePartners();
     } catch (error) { toast(t('toast.bookingFailed'), 'error') }
   }
   closeModal('#partnerModal');
   renderPartnerManagement();
-  toast(t('partner.saved'), 'success');
+  toast(tempPassword ? `${t('partner.tempPasswordNotice')} ${data.email}: ${tempPassword}` : t('partner.saved'), 'success');
 }
 async function togglePartnerStatus(id) {
   const partner = state.partners.find(item => item.id === id);
@@ -1814,12 +2019,13 @@ async function togglePartnerStatus(id) {
 function deletePartner(id) {
   const partner = state.partners.find(item => item.id === id);
   if (!partner?.demo) return;
-  openConfirm(`${t('partner.delete')} ${partner.partnerName}?`, partner.hotelName, () => {
-    state.partners = state.partners.filter(item => item.id !== id);
-    savePartners();
-    renderPartnerManagement();
-    toast(t('partner.deleted'), 'success');
-  });
+  if (!confirmDelete(`partner (${partner.partnerName})`, `ដៃគូ (${partner.partnerName})`)) return;
+  const index = state.partners.findIndex(item => item.id === id);
+  lastDeleted = { type: 'partner', item: clone(partner), index };
+  state.partners = state.partners.filter(item => item.id !== id);
+  savePartners();
+  renderPartnerManagement();
+  toast(t('partner.deleted'), 'success', { undo: undoLastDelete });
 }
 function renderAdmin() {
   if (!getAuthEmail('admin')) return;
@@ -1840,7 +2046,20 @@ function renderAdmin() {
 function openRoomModal(id) { state.editRoomId = id || null; const r = id ? roomById(id) : null; $('#roomModalTitle').textContent = t(r ? 'roomModal.editTitle' : 'roomModal.addTitle'); $('#roomId').value = r?.id || ''; $('#roomHotel').innerHTML = state.hotels.map(h => `<option value="${h.id}">${escapeHtml(h.name)} — ${escapeHtml(state.lang === 'km' ? provinceById(h.provinceId).nameKh : provinceById(h.provinceId).nameEn)}</option>`).join(''); if (r) { $('#roomHotel').value = r.hotelId; $('#roomName').value = r.name; $('#roomNumber').value = r.roomNumber || ''; $('#roomImageUrl').value = r.imageUrl || ''; $('#roomType').value = r.type; $('#roomPrice').value = r.price; $('#roomCapacity').value = r.capacity; $('#roomIcon').value = r.icon || ''; $('#roomAmenities').value = r.amenities.join(', '); $('#roomUnits').value = r.totalUnits || 1 } else { $('#roomForm').reset(); $('#roomUnits').value = 1 } openModal('#roomModal') }
 function onRoomSubmit(e) { e.preventDefault(); const id = $('#roomId').value || `r${Date.now()}`, roomName = $('#roomName').value.trim(), roomNumber = $('#roomNumber').value.trim(), imageUrl = $('#roomImageUrl').value.trim(); const r = { id, hotelId: $('#roomHotel').value, provinceId: hotelById($('#roomHotel').value).provinceId, name: roomName, roomNumber, imageUrl: imageUrl || uniqueRoomImageUrl(id, Number($('#roomPrice').value)), type: $('#roomType').value, price: Number($('#roomPrice').value), capacity: Number($('#roomCapacity').value), icon: $('#roomIcon').value.trim() || '🛏️', amenities: $('#roomAmenities').value.split(',').map(x => x.trim()).filter(Boolean), totalUnits: Number($('#roomUnits').value || 1) }; if (!r.name || !r.roomNumber || r.price < 1 || r.capacity < 1 || r.totalUnits < 1) { showRoomErrors([t('toast.roomValidation')]); return } if (state.rooms.some(x => x.hotelId === r.hotelId && x.roomNumber === r.roomNumber && x.id !== r.id)) { showRoomErrors([state.lang === 'km' ? 'លេខបន្ទប់នេះមានរួចហើយនៅសណ្ឋាគារនេះ។' : 'That room number is already used by this hotel.']); return } const i = state.rooms.findIndex(x => x.id === r.id); if (i >= 0) state.rooms[i] = r; else state.rooms.push(r); saveRooms(); API.saveRoom(r, i >= 0); closeModal('#roomModal'); initPriceFilter(); populateRoomSelects(); renderHotels(); renderAdmin(); toast(`${r.name} — ${t('toast.roomSaved')}`, 'success') }
 function showRoomErrors(list) { const b = $('#roomErrors'); b.hidden = false; b.innerHTML = `<ul>${list.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` }
-function deleteRoom(id) { const r = roomById(id); if (!r) return; openConfirm(`${state.lang === 'km' ? 'លុប' : 'Delete'} ${r.name}?`, state.lang === 'km' ? 'បន្ទប់នេះនឹងត្រូវបានលុបចេញពីស្តុកសណ្ឋាគារ។' : 'This removes the room from hotel inventory.', () => { state.rooms = state.rooms.filter(x => x.id !== id); saveRooms(); API.deleteRoom(id); renderHotels(); renderAdmin(); initPriceFilter(); toast(t('toast.roomDeleted'), 'success') }, state.lang === 'km' ? 'លុបបន្ទប់' : 'Delete room') }
+function deleteRoom(id) {
+  const r = roomById(id);
+  if (!r) return;
+  if (!confirmDelete(`room (${r.name})`, `បន្ទប់ (${r.name})`)) return;
+  const index = state.rooms.findIndex(x => x.id === id);
+  lastDeleted = { type: 'adminRoom', item: clone(r), index };
+  state.rooms = state.rooms.filter(x => x.id !== id);
+  saveRooms();
+  API.deleteRoom(id);
+  renderHotels();
+  renderAdmin();
+  initPriceFilter();
+  toast(t('toast.roomDeleted'), 'success', { undo: undoLastDelete });
+}
 
 // === Global UI ===
 function openModal(sel) { const m = $(sel); m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); const f = m.querySelector('button,input,select,textarea'); setTimeout(() => f?.focus(), 50) }
@@ -1853,7 +2072,27 @@ function openInfoModal(key) {
   openModal('#infoModal');
 }
 function openConfirm(title, message, action, label = 'Confirm') { $('#confirmTitle').textContent = title; $('#confirmMessage').textContent = message; state.confirmAction = action; $('#confirmOk').textContent = label; openModal('#confirmModal') }
-function toast(message, type = '') { const w = $('#toastWrap'), e = document.createElement('div'); e.className = `toast ${type}`; e.textContent = message; w.appendChild(e); setTimeout(() => { e.remove() }, 3200) }
+function toast(message, type = '', options = {}) {
+  const w = $('#toastWrap'), e = document.createElement('div');
+  e.className = `toast ${type}`;
+  const text = document.createElement('span');
+  text.textContent = message;
+  e.appendChild(text);
+  if (typeof options.undo === 'function') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm btn-ghost';
+    btn.style.marginLeft = '.5rem';
+    btn.textContent = t('common.undo');
+    btn.addEventListener('click', () => {
+      e.remove();
+      options.undo();
+    });
+    e.appendChild(btn);
+  }
+  w.appendChild(e);
+  setTimeout(() => { e.remove() }, typeof options.undo === 'function' ? 6000 : 3200);
+}
 document.addEventListener('DOMContentLoaded', async () => {
   await API.bootstrap();
   init();
@@ -1925,6 +2164,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#myBookingsForm').addEventListener('submit', e => { e.preventDefault(); const query = $('#myEmail').value.trim().toLowerCase(); if (isEmail(query)) safeSetEmail(query); renderMyBookings() });
   $('#editForm').addEventListener('submit', onEditSubmit); $('#roomForm').addEventListener('submit', onRoomSubmit);
   $('#partnerForm').addEventListener('submit', onPartnerSubmit);
+  $('#partnerRegisterForm').addEventListener('submit', onPartnerRegisterSubmit);
+  $('#partnerChangePasswordForm').addEventListener('submit', onPartnerChangePasswordSubmit);
+  $('#showPartnerRegister').addEventListener('click', () => togglePartnerAuthMode('register'));
+  $('#showPartnerLogin').addEventListener('click', () => togglePartnerAuthMode('login'));
+  $('#generatePartnerPassword').addEventListener('click', () => {
+    $('#partnerPassword').value = generateTempPassword();
+    $('#partnerPassword').type = 'text';
+  });
   $('#partnerHotelForm').addEventListener('submit', onPartnerHotelSubmit);
   $('#partnerRoomForm').addEventListener('submit', onPartnerRoomSubmit);
   $('#adminAddPartner').addEventListener('click', openPartnerModal);
@@ -1937,6 +2184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   ['partnerSearch', 'partnerProvinceFilter', 'partnerStatusFilter'].forEach(id => $('#' + id).addEventListener(id === 'partnerSearch' ? 'input' : 'change', renderPartnerManagement));
   $('#adminAddRoom').addEventListener('click', () => openRoomModal());
+  $('#adminResetDemoData').addEventListener('click', resetDemoData);
   $('#confirmOk').addEventListener('click', () => { const action = state.confirmAction; state.confirmAction = null; closeModal('#confirmModal'); if (action) action() });
   document.addEventListener('submit', e => {
     if (e.target.id === 'reviewForm') {
@@ -2010,7 +2258,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const fillDemo = target.closest('[data-fill-demo-role]'); if (fillDemo) { fillDemoRole(fillDemo.dataset.fillDemoRole); return }
     if (target.closest('#continueGuest')) { closeModal('#loginModal'); $('#loginError').hidden = true; return }
     if (target.closest('[data-open-login]')) { openModal('#loginModal'); return }
-    const favorite = target.closest('[data-favorite]'); if (favorite) { e.stopPropagation(); if (isGuest()) { openModal('#loginModal'); return } const id = favorite.dataset.favorite; if (state.favorites.includes(id)) { state.favorites = state.favorites.filter(saved => saved !== id); toast(t('toast.favoriteRemoved'), 'success') } else { state.favorites.push(id); toast(t('toast.favoriteAdded'), 'success') } saveFavorites(); renderHotels(); renderFavorites(); renderHomeHotels(); return }
+    const favorite = target.closest('[data-favorite]'); if (favorite) { e.stopPropagation(); if (isGuest()) { openModal('#loginModal'); return } const id = favorite.dataset.favorite; if (state.favorites.includes(id)) { const hotel = hotelById(id); const label = hotel ? hotel.name : id; if (!confirmDelete(`favorite (${label})`, `ចំណូលចិត្ត (${label})`)) return; state.favorites = state.favorites.filter(saved => saved !== id); toast(t('toast.favoriteRemoved'), 'success') } else { state.favorites.push(id); toast(t('toast.favoriteAdded'), 'success') } saveFavorites(); renderHotels(); renderFavorites(); renderHomeHotels(); return }
     const suggestedProvince = target.closest('[data-empty-province]'); if (suggestedProvince) { resetHotelFilters(suggestedProvince.dataset.emptyProvince); return }
     const province = target.closest('[data-province]'); if (province) { state.filters.provinceId = province.dataset.province; $('#filterProvince').value = province.dataset.province; navigate('hotels') }
     const region = target.closest('[data-region]'); if (region) { state.region = region.dataset.region; renderProvinces() }

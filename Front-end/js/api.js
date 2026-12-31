@@ -123,6 +123,7 @@ const API = (() => {
     }),
     deletePartnerRoom: id => request(`/partner/rooms/${encodeURIComponent(id)}`, { method: 'DELETE' }),
     partnerBookings: () => request('/partner/bookings'),
+    changePartnerPassword: payload => request('/partner/password', { method: 'PATCH', body: payload }),
 
     // Bookings
     async createBooking(booking) {

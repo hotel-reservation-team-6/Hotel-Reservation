@@ -54,3 +54,24 @@ exports.login = async (req, res) => {
   };
   res.json({ user: safeUser, token: signToken(safeUser) });
 };
+
+exports.changePartnerPassword = async (req, res) => {
+  const currentPassword = String(req.body?.currentPassword || '');
+  const newPassword = String(req.body?.newPassword || '');
+  if (!currentPassword) throw new HttpError(400, 'Current password is required.');
+  if (newPassword.length < 6) throw new HttpError(400, 'New password must be at least 6 characters.');
+  if (currentPassword === newPassword) throw new HttpError(400, 'New password must be different from current password.');
+  const { rows: [user] } = await pool.query(
+    `SELECT id, password_hash AS "passwordHash", role, status FROM users WHERE id=$1 AND role='partner'`,
+    [req.user.id]
+  );
+  if (!user) throw new HttpError(404, 'Partner account not found.');
+  if (user.status !== 'approved') {
+    throw new HttpError(403, 'Your partner account is pending admin approval. Please wait until an admin approves it.');
+  }
+  const matches = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!matches) throw new HttpError(401, 'Current password is incorrect.');
+  const passwordHash = await bcrypt.hash(newPassword, 12);
+  await pool.query('UPDATE users SET password_hash=$2 WHERE id=$1', [user.id, passwordHash]);
+  res.json({ message: 'Password updated successfully.' });
+};
