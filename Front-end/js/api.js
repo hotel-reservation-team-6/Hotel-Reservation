@@ -17,7 +17,7 @@ const API = (() => {
   // Live Server (e.g. :5500) -> talk to Express on :3000
   // Served by Express / nginx -> use the same origin
   const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '3000';
-  const BASE = isLocalDev ? 'http://localhost:3000/api' : '/api';
+  const BASE = isLocalDev ? 'http://localhost:3001/api' : '/api';
 
   let online = false;
   const TOKEN_KEY = 'khmerstay_token';
