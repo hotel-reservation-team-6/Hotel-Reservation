@@ -111,6 +111,9 @@ const API = (() => {
 
     adminPartners: () => request('/admin/partners'),
     createAdminPartner: partner => request('/admin/partners', { method: 'POST', body: partner }),
+    updateAdminPartnerStatus: (id, status) => request(`/admin/partners/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH', body: { status }
+    }),
     updateAdminHotelStatus: (id, status) => request(`/admin/hotels/${encodeURIComponent(id)}/status`, {
       method: 'PATCH', body: { status }
     }),
@@ -123,6 +126,7 @@ const API = (() => {
     }),
     deletePartnerRoom: id => request(`/partner/rooms/${encodeURIComponent(id)}`, { method: 'DELETE' }),
     partnerBookings: () => request('/partner/bookings'),
+    changePartnerPassword: payload => request('/partner/password', { method: 'PATCH', body: payload }),
 
     // Bookings
     async createBooking(booking) {

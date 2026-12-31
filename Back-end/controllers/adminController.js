@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
 const { HttpError } = require('../utils/errors');
@@ -27,7 +28,13 @@ exports.listPartners = async (req, res) => {
 exports.createPartner = async (req, res) => {
   const name = String(req.body?.name || '').trim();
   const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || 'partner123');
+  const rawPassword = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
+  let generatedPassword = null;
+  let password = rawPassword;
+  if (!password) {
+    password = crypto.randomBytes(9).toString('base64url');
+    generatedPassword = password;
+  }
   if (!name || !isEmail(email)) throw new HttpError(400, 'Name and a valid email are required.');
   if (password.length < 6) throw new HttpError(400, 'Password must be at least 6 characters.');
   const accountStatus = req.body?.status === 'approved' ? 'approved' : 'pending';
@@ -60,7 +67,9 @@ exports.createPartner = async (req, res) => {
       hotel = savedHotel;
     }
     await client.query('COMMIT');
-    res.status(201).json({ user, hotel });
+    const payload = { user, hotel };
+    if (generatedPassword) payload.temporaryPassword = generatedPassword;
+    res.status(201).json(payload);
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;

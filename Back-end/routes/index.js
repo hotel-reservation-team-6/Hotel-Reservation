@@ -33,6 +33,7 @@ router.post('/partner/rooms', requireAuth, requireRole('partner'), wrap(partner.
 router.put('/partner/rooms/:id', requireAuth, requireRole('partner'), wrap(partner.updateRoom));
 router.delete('/partner/rooms/:id', requireAuth, requireRole('partner'), wrap(partner.deleteRoom));
 router.get('/partner/bookings', requireAuth, requireRole('partner'), wrap(partner.listBookings));
+router.patch('/partner/password', requireAuth, requireRole('partner'), wrap(auth.changePartnerPassword));
 
 router.get('/bookings', wrap(bookings.list));
 router.post('/bookings', wrap(bookings.create));

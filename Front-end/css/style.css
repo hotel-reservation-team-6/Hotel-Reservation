@@ -17,9 +17,9 @@
   --shadow: 0 18px 40px rgba(11, 33, 64, .09);
   --shadow-sm: 0 6px 18px rgba(11, 33, 64, .08);
   --transition: 220ms cubic-bezier(.4, 0, .2, 1);
-  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-card: "Plus Jakarta Sans", "Noto Sans Khmer", "Segoe UI", sans-serif
+  --font: "Alegreya", "Battambang", "Segoe UI", sans-serif;
+  --font-display: "Alegreya", "Battambang", Georgia, serif;
+  --font-card: "Alegreya", "Battambang", "Segoe UI", sans-serif
 }
 
 #partnerContent [data-partner-panel="properties"] > .partner-card,
@@ -232,29 +232,6 @@
 
 * {
   box-sizing: border-box
-}
-
-html[data-theme="dark"] .partner-property-toolbar select,
-html[data-theme="dark"] .partner-property-summary,
-html[data-theme="dark"] .partner-bookings-property {
-  background: var(--white);
-  color: var(--text);
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] .partner-room-table th,
-html[data-theme="dark"] .partner-bookings-table th {
-  background: #101a28
-}
-
-html[data-theme="dark"] .partner-availability.is-available {
-  background: #17392f;
-  color: #9ee7c6
-}
-
-html[data-theme="dark"] .partner-availability.is-unavailable {
-  background: #303b49;
-  color: #c4cfda
 }
 
 html {
@@ -807,16 +784,17 @@ textarea {
 .province-card {
   padding: 1.2rem;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(201, 162, 39, .48);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition)
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition)
 }
 
 .province-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--shadow)
+  border-color: #c9a227;
+  box-shadow: 0 12px 28px rgba(153, 117, 24, .16)
 }
 
 .province-card .province-emoji {
@@ -1053,6 +1031,32 @@ textarea {
   background: linear-gradient(135deg, var(--navy), var(--navy2))
 }
 
+.room-photo-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer
+}
+
+.room-photo-button img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.room-photo-button:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--gold);
+  outline-offset: -4px
+}
+
 .room-emoji {
   font-size: 3.2rem
 }
@@ -1078,9 +1082,41 @@ textarea {
 }
 
 .room-body h3 {
+  margin: 0;
   font-family: var(--font-card);
   font-size: 1.02rem;
   line-height: 1.35
+}
+
+.room-title-toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer
+}
+
+.room-title-toggle span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.room-title-toggle.is-expanded span {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal
+}
+
+.room-title-toggle:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--gold);
+  outline-offset: 3px
 }
 
 .amenities {
@@ -1380,9 +1416,17 @@ input[type=range]::-webkit-slider-thumb {
   place-items: center;
   width: 56px;
   height: 56px;
+  overflow: hidden;
   border-radius: 14px;
   background: var(--cream);
   font-size: 1.6rem
+}
+
+.booking-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
 }
 
 .booking-main h3 {
@@ -2748,206 +2792,6 @@ td.actions {
   overscroll-behavior-x: contain
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --cream: #101a28;
-  --white: #182638;
-  --text: #e5edf6;
-  --muted: #a9b7c8;
-  --line: #34465b;
-  --gold-soft: #3c3522;
-  --shadow: 0 18px 40px rgba(0, 0, 0, .28);
-  --shadow-sm: 0 6px 18px rgba(0, 0, 0, .22);
-}
-
-html[data-theme="dark"] body {
-  background: var(--cream);
-  color: var(--text)
-}
-
-html[data-theme="dark"] .feature,
-html[data-theme="dark"] .filter-bar,
-html[data-theme="dark"] .province-card,
-html[data-theme="dark"] .hotel-card,
-html[data-theme="dark"] .hotel-detail,
-html[data-theme="dark"] .room-card,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .lookup-form,
-html[data-theme="dark"] .booking-item,
-html[data-theme="dark"] .partner-card,
-html[data-theme="dark"] .stat-card,
-html[data-theme="dark"] .modal-card,
-html[data-theme="dark"] .empty-state,
-html[data-theme="dark"] .region-filter button,
-html[data-theme="dark"] .review-card {
-  background: var(--white);
-  color: var(--text);
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] .partner-kpi,
-html[data-theme="dark"] .partner-search input,
-html[data-theme="dark"] .partner-filter select {
-  background: var(--white);
-  color: var(--text);
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] .partner-table th {
-  background: #101a28
-}
-
-html[data-theme="dark"] .partner-status-approved {
-  background: #17392f;
-  color: #9ee7c6
-}
-
-html[data-theme="dark"] .partner-status-pending {
-  background: #3c3522;
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .partner-kpi-pending strong {
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .search-card {
-  background: #182638;
-  color: var(--text)
-}
-
-html[data-theme="dark"] .field>span,
-html[data-theme="dark"] .hotel-foot strong,
-html[data-theme="dark"] .room-price-primary strong {
-  color: #e5edf6
-}
-
-html[data-theme="dark"] .field input,
-html[data-theme="dark"] .field select,
-html[data-theme="dark"] .field textarea,
-html[data-theme="dark"] .price-range-inputs input {
-  background: #101a28;
-  color: var(--text);
-  border-color: var(--line);
-  color-scheme: dark
-}
-
-html[data-theme="dark"] .field input:disabled,
-html[data-theme="dark"] .field input:read-only {
-  background: #243449
-}
-
-html[data-theme="dark"] .btn-ghost {
-  color: var(--text);
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] .btn-ghost:hover,
-html[data-theme="dark"] .region-filter button {
-  background: #243449;
-  color: var(--text)
-}
-
-html[data-theme="dark"] .region-filter button.active {
-  background: var(--gold);
-  color: #15243a
-}
-
-html[data-theme="dark"] .amenities li {
-  background: #243449;
-  border-color: var(--line);
-  color: var(--text)
-}
-
-html[data-theme="dark"] th {
-  background: #223247;
-  color: #c5d0dd;
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] tbody tr {
-  border-color: #2b3c50
-}
-
-html[data-theme="dark"] .notice {
-  background: #3c3522;
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .stat-card.gold {
-  background: linear-gradient(150deg, #d9bd59, #a7861d);
-  color: #16243a
-}
-
-html[data-theme="dark"] .stat-card.gold .stat-label,
-html[data-theme="dark"] .stat-card.gold .stat-hint {
-  color: #28334a
-}
-
-html[data-theme="dark"] .stat-card.gold .stat-revenue-secondary {
-  color: #28334a
-}
-
-html[data-theme="dark"] .partner-feature {
-  background: #101a28
-}
-
-html[data-theme="dark"] .partner-preview-item {
-  background: #101a28
-}
-
-html[data-theme="dark"] .partner-preview-icon {
-  background: rgba(232, 205, 111, .14);
-  color: var(--gold-light)
-}
-
-html[data-theme="dark"] .partner-demo-badge {
-  border-color: rgba(232, 205, 111, .28);
-  background: rgba(232, 205, 111, .08);
-  color: var(--gold-light)
-}
-
-html[data-theme="dark"] .partner-feature-icon {
-  background: rgba(232, 205, 111, .14);
-  color: var(--gold-light)
-}
-
-html[data-theme="dark"] .partner-demo-note {
-  border-color: rgba(232, 205, 111, .28);
-  background: rgba(232, 205, 111, .08);
-  color: var(--muted)
-}
-
-html[data-theme="dark"] .success-banner {
-  background: #17392f;
-  color: #c6f0dc;
-  border-color: #28664f
-}
-
-html[data-theme="dark"] .badge-cancelled {
-  background: #303b49;
-  color: #c4cfda
-}
-
-html[data-theme="dark"] .hotel-trust span {
-  background: #3c3522;
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .rating-breakdown,
-html[data-theme="dark"] .review-form {
-  background: #111e2d
-}
-
-html[data-theme="dark"] .main-nav {
-  background: #0b2140
-}
-
-html[data-theme="dark"] .field input::placeholder,
-html[data-theme="dark"] .field textarea::placeholder {
-  color: #8999ac
-}
-
 @media(max-width:860px) {
   .header-inner {
     gap: .55rem
@@ -3250,13 +3094,6 @@ html[data-theme="dark"] .field textarea::placeholder {
   outline: none
 }
 
-html[data-theme="dark"] .admin-dropdown button:hover,
-html[data-theme="dark"] .partner-dropdown button:hover,
-html[data-theme="dark"] .admin-dropdown button:focus-visible,
-html[data-theme="dark"] .partner-dropdown button:focus-visible {
-  color: var(--text)
-}
-
 .protected-page-message {
   width: min(520px, 100%);
   margin: 2rem auto;
@@ -3444,16 +3281,6 @@ html[data-theme="dark"] .partner-dropdown button:focus-visible {
   color: var(--navy)
 }
 
-html[data-theme="dark"] .protected-page-message {
-  background: var(--white);
-  color: var(--text);
-  border-color: var(--line)
-}
-
-html[data-theme="dark"] .protected-page-toolbar .signed-in-indicator {
-  color: var(--text)
-}
-
 @media(max-width:600px) {
   .header-tools {
     gap: .3rem
@@ -3505,20 +3332,6 @@ html[data-theme="dark"] .protected-page-toolbar .signed-in-indicator {
 
 .photo-fallback {
   background-image: linear-gradient(135deg, var(--navy), var(--navy2))
-}
-
-html[data-theme="dark"] .site-header {
-  background: rgba(7, 26, 51, .97)
-}
-
-html[data-theme="dark"] .site-footer {
-  background: #071a33
-}
-
-html[data-theme="dark"] .table-wrap th,
-html[data-theme="dark"] .table-wrap td {
-  color: var(--text);
-  border-color: var(--line)
 }
 
 .province-img {
@@ -3607,12 +3420,6 @@ html[data-theme="dark"] .table-wrap td {
   margin-bottom: 1rem
 }
 
-html[data-theme="dark"] .guest-empty-state {
-  background: var(--white);
-  color: var(--text);
-  border-color: var(--line)
-}
-
 @media(max-width:860px) {
   .nav-link {
     display: flex;
@@ -3646,16 +3453,8 @@ html[data-theme="dark"] .guest-empty-state {
   text-underline-offset: .2em
 }
 
-html[data-theme="dark"] #loginModal .modal-card h3 {
-  color: var(--text)
-}
-
 @media(prefers-reduced-motion:reduce) {
   .partner-role-panel { animation: none }
-}
-
-html[data-theme="dark"] .admin-shortcut:hover {
-  color: var(--gold-light)
 }
 
 /* Luxury header and responsive navigation */
@@ -3788,29 +3587,35 @@ html[data-theme="dark"] .admin-shortcut:hover {
 .site-header .header-tool:hover,
 .site-header .header-tool:focus-visible {
   border-color: rgba(243, 209, 108, .6);
-  background: rgba(255, 255, 255, .1)
+  background: rgba(255, 255, 255, .1);
+  transform: translateY(-1px)
+}
+
+.site-header #loginOpen,
+.site-header #languageToggle {
+  height: 38px;
+  min-height: 38px;
+  padding: .45rem .9rem
 }
 
 .site-header #loginOpen {
-  border-color: rgba(255, 255, 255, .28)
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: none
 }
 
-.site-header #themeToggle {
-  width: 40px;
-  padding: .35rem;
-  font-size: 1rem
+.site-header #languageToggle {
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: none
+}
+
+.site-header #languageToggle:hover,
+.site-header #languageToggle:focus-visible {
+  border-color: rgba(243, 209, 108, .6);
+  outline: none
 }
 
 .site-header .nav-toggle {
   display: none
-}
-
-html[data-theme="dark"] .site-header {
-  background: rgba(7, 26, 51, .98)
-}
-
-html[data-theme="dark"] .main-nav {
-  background: rgba(255, 255, 255, .04)
 }
 
 @media (min-width: 992px) {
@@ -3885,11 +3690,6 @@ html[data-theme="dark"] .main-nav {
     min-height: 36px;
     padding: .3rem .55rem;
     font-size: .74rem
-  }
-
-  .site-header #themeToggle {
-    width: 36px;
-    padding: .25rem
   }
 
   .site-header .nav-toggle {
@@ -3982,10 +3782,6 @@ html[data-theme="dark"] .main-nav {
   .site-header .header-tool {
     padding-inline: .4rem;
     font-size: .68rem
-  }
-
-  .site-header #themeToggle {
-    width: 32px
   }
 
   .site-header .nav-toggle {
@@ -4368,52 +4164,6 @@ html[data-theme="dark"] .main-nav {
   color: var(--gold-light)
 }
 
-html[data-theme="dark"] .hotel-province-badge {
-  background: #243449;
-  color: #e5edf6
-}
-
-html[data-theme="dark"] .hotel-location-line {
-  color: #aeb9c7
-}
-
-html[data-theme="dark"] .hotel-foot {
-  border-top-color: #334155
-}
-
-html[data-theme="dark"] .favorite-btn {
-  background: rgba(11, 33, 64, .85);
-  border-color: rgba(255, 255, 255, .24);
-  color: #e5edf6
-}
-
-html[data-theme="dark"] .favorite-btn.is-favorite {
-  color: #fb7185
-}
-
-html[data-theme="dark"] .hotel-rating-pill {
-  background: #3c3522;
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .hotel-price strong,
-html[data-theme="dark"] .summary-calculation {
-  color: #f1dfaa
-}
-
-html[data-theme="dark"] .hotel-price-riel {
-  color: #aeb9c7
-}
-
-html[data-theme="dark"] .hotel-pay-badge {
-  background: rgba(94, 234, 212, .12);
-  color: #5eead4
-}
-
-html[data-theme="dark"] .demo-booking-note {
-  color: #f1dfaa
-}
-
 @media (max-width: 900px) {
   .hero {
     min-height: 0;
@@ -4472,6 +4222,89 @@ html[data-theme="dark"] .demo-booking-note {
   overscroll-behavior: contain
 }
 
+.room-detail-modal-card {
+  width: min(860px, 100%);
+  max-height: 92vh;
+  padding: 0;
+  overflow: auto
+}
+
+.room-detail-hero {
+  position: relative;
+  height: clamp(220px, 42vh, 440px);
+  background: linear-gradient(135deg, var(--navy), var(--navy2))
+}
+
+.room-detail-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.room-detail-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-width: 42px;
+  padding: .35rem .7rem;
+  background: #fff;
+  color: var(--navy);
+  font-size: 1.4rem
+}
+
+.room-detail-content {
+  padding: 1.5rem
+}
+
+.room-detail-content h2 {
+  margin: .25rem 0;
+  color: var(--navy);
+  font-family: var(--font-display)
+}
+
+.room-detail-type {
+  position: static;
+  display: inline-block;
+  margin-top: .5rem;
+  background: var(--cream)
+}
+
+.room-detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+  padding: 0
+}
+
+.room-detail-facts > div {
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream)
+}
+
+.room-detail-facts dt {
+  color: var(--muted);
+  font-size: .82rem
+}
+
+.room-detail-facts dd {
+  margin: .25rem 0 0;
+  font-weight: 700
+}
+
+.room-detail-amenities h3 {
+  margin: 1rem 0 .65rem
+}
+
+.room-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem
+}
+
 .hotel-detail-modal-content.is-opening {
   animation: hotelDetailFadeIn 240ms ease-out both
 }
@@ -4513,15 +4346,6 @@ html[data-theme="dark"] .demo-booking-note {
   color: var(--navy);
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem)
-}
-
-html[data-theme="dark"] .hotel-detail-modal-card h2,
-html[data-theme="dark"] .hotel-detail-modal-card h3 {
-  color: var(--text)
-}
-
-html[data-theme="dark"] .hotel-detail-modal .eyebrow.navy {
-  color: var(--gold-light)
 }
 
 .hotel-detail-close {
@@ -4639,8 +4463,20 @@ html[data-theme="dark"] .hotel-detail-modal .eyebrow.navy {
     padding: .5rem
   }
 
+  .room-detail-modal {
+    padding: .5rem
+  }
+
   .hotel-detail-modal-card {
     max-height: 96vh
+  }
+
+  .room-detail-modal-card {
+    max-height: 96vh
+  }
+
+  .room-detail-content {
+    padding: 1rem
   }
 
   .hotel-detail-hero {
@@ -4682,10 +4518,6 @@ html[data-theme="dark"] .hotel-detail-modal .eyebrow.navy {
   color: #b42318;
   font-size: .78rem;
   line-height: 1.35
-}
-
-html[data-theme="dark"] .field-error {
-  color: #ffb4ab
 }
 
 .field.has-error input,
@@ -4784,3 +4616,24 @@ html[data-theme="dark"] .field-error {
     transform: translateX(50%)
   }
 }
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px
+}
+
+
+.language-flag {
+  display: block;
+  width: 19px;
+  height: 13px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3)
+}
+
+
+.language-flag[hidden] { display: none }
