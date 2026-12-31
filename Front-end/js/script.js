@@ -1885,18 +1885,41 @@ function deletePartnerRoom(id) {
   toast(t('partner.roomDeleted'), 'success', { undo: undoLastDelete });
 }
 async function renderPartnerManagement() {
+  let partners = state.partners;
   if (API.isOnline()) {
-    try { await API.adminPartners() } catch (error) { }
+    try {
+      const apiPartners = await API.adminPartners();
+      if (Array.isArray(apiPartners)) {
+        partners = apiPartners.map(u => {
+          const firstHotel = Array.isArray(u.hotels) && u.hotels.length ? u.hotels[0] : null;
+          return {
+            id: `api-partner-${u.id}`,
+            apiUserId: u.id,
+            hotelId: firstHotel?.id || null,
+            partnerName: u.name,
+            email: u.email,
+            role: 'partner',
+            hotelName: firstHotel?.name || '—',
+            provinceId: firstHotel?.provinceId || 'pp',
+            address: '',
+            rooms: Number(u.roomCount) || 0,
+            status: u.status === 'approved' ? 'approved' : 'pending',
+            demo: false
+          };
+        });
+        state.apiPartners = partners;
+      }
+    } catch (error) { }
   }
-  const approved = state.partners.filter(partner => partner.status === 'approved').length;
-  const pending = state.partners.length - approved;
-  $('#partnerKpiTotal').textContent = state.partners.length;
+  const approved = partners.filter(partner => partner.status === 'approved').length;
+  const pending = partners.length - approved;
+  $('#partnerKpiTotal').textContent = partners.length;
   $('#partnerKpiApproved').textContent = approved;
   $('#partnerKpiPending').textContent = pending;
   const query = $('#partnerSearch').value.trim().toLowerCase();
   const province = $('#partnerProvinceFilter').value;
   const status = $('#partnerStatusFilter').value;
-  const filtered = state.partners.filter(partner => {
+  const filtered = partners.filter(partner => {
     const searchable = `${partner.partnerName} ${partner.email} ${partner.hotelName}`.toLowerCase();
     return (!query || searchable.includes(query))
       && (province === 'all' || partner.provinceId === province)
@@ -2056,14 +2079,23 @@ async function onPartnerSubmit(e) {
   toast(tempPassword ? `${t('partner.tempPasswordNotice')} ${data.email}: ${tempPassword}` : t('partner.saved'), 'success');
 }
 async function togglePartnerStatus(id) {
-  const partner = state.partners.find(item => item.id === id);
+  const list = API.isOnline() && Array.isArray(state.apiPartners) ? state.apiPartners : state.partners;
+  const partner = list.find(item => item.id === id);
   if (!partner) return;
-  partner.status = partner.status === 'approved' ? 'pending' : 'approved';
-  savePartners();
-  if (API.isOnline() && partner.hotelId) {
-    try { await API.updateAdminHotelStatus(partner.hotelId, partner.status) } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  const nextStatus = partner.status === 'approved' ? 'pending' : 'approved';
+  partner.status = nextStatus;
+  if (API.isOnline() && partner.apiUserId) {
+    try {
+      await API.updateAdminPartnerStatus(partner.apiUserId, nextStatus);
+      if (partner.hotelId) await API.updateAdminHotelStatus(partner.hotelId, nextStatus);
+    } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+  } else {
+    savePartners();
+    if (API.isOnline() && partner.hotelId) {
+      try { await API.updateAdminHotelStatus(partner.hotelId, nextStatus) } catch (error) { toast(t('toast.bookingFailed'), 'error') }
+    }
   }
-  renderPartnerManagement();
+  await renderPartnerManagement();
 }
 function deletePartner(id) {
   const partner = state.partners.find(item => item.id === id);

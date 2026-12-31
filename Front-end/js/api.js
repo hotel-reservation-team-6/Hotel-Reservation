@@ -16,7 +16,7 @@
 const API = (() => {
   // Live Server (e.g. :5500) -> talk to Express on :3000
   // Served by Express / nginx -> use the same origin
-  const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '5500';
+  const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '3000';
   const BASE = isLocalDev ? 'http://localhost:3000/api' : '/api';
 
   let online = false;
@@ -111,6 +111,9 @@ const API = (() => {
 
     adminPartners: () => request('/admin/partners'),
     createAdminPartner: partner => request('/admin/partners', { method: 'POST', body: partner }),
+    updateAdminPartnerStatus: (id, status) => request(`/admin/partners/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH', body: { status }
+    }),
     updateAdminHotelStatus: (id, status) => request(`/admin/hotels/${encodeURIComponent(id)}/status`, {
       method: 'PATCH', body: { status }
     }),
