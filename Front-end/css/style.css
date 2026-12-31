@@ -912,8 +912,13 @@ textarea {
   align-items: end
 }
 
+.search-grid .field {
+  margin-bottom: 0
+}
+
 .search-btn {
-  height: 46px
+  height: 46px;
+  white-space: nowrap
 }
 
 .search-card .form-error {
@@ -924,7 +929,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.4rem;
-  margin-top: -2.2rem;
+  margin-top: 1.25rem;
   position: relative;
   z-index: 2;
   padding-bottom: 3.5rem
@@ -941,6 +946,19 @@ textarea {
 .feature:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow)
+}
+
+.feature-photo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin-bottom: .65rem;
+  border-radius: 12px;
+  object-fit: cover
+}
+
+.feature h3 {
+  margin-top: 0
 }
 
 .feature-icon {
@@ -2643,6 +2661,14 @@ td.actions {
     grid-template-columns: 1fr
   }
 
+  .search-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+
+  .search-btn {
+    grid-column: auto
+  }
+
   .partner-feature {
     min-height: 0
   }
@@ -2691,11 +2717,7 @@ td.actions {
   }
 
   .search-grid {
-    grid-template-columns: 1fr 1fr
-  }
-
-  .search-btn {
-    grid-column: 1/-1
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto
   }
 
   .hero {
@@ -4561,7 +4583,7 @@ td.actions {
   }
 
   .search-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 }
 

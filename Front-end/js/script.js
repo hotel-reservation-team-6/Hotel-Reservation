@@ -1415,6 +1415,7 @@ function openRoomDetails(roomId) {
   const title = `#${room.roomNumber || '—'} · ${room.name}`;
   const amenities = Array.isArray(room.amenities) ? room.amenities : [];
   const capacity = Number(room.capacity) || 1;
+  const roomPriceLabel = t('common.roomPrice').replace(/\s*\(USD\)/i, '');
   $('#roomDetailContent').innerHTML = `
     <div class="room-detail-hero">
       <img class="room-detail-photo" src="${escapeHtml(roomPhotoUrl(room))}" alt="${escapeHtml(room.name)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
@@ -1427,7 +1428,7 @@ function openRoomDetails(roomId) {
       <span class="room-type-badge room-detail-type">${escapeHtml(roomTypeLabel(room.type))}</span>
       <dl class="room-detail-facts">
         <div><dt>${t('common.capacity')}</dt><dd>${capacity} ${escapeHtml(t(capacity === 1 ? 'guest.one' : 'guest.many'))}</dd></div>
-        <div><dt>${t('common.roomPrice')}</dt><dd>${formatPrice(room.price)} ${escapeHtml(t('hotel.night'))}</dd></div>
+        <div><dt>${escapeHtml(roomPriceLabel)}</dt><dd>${formatPrice(room.price)} ${escapeHtml(t('hotel.night'))}</dd></div>
       </dl>
       <section class="room-detail-amenities">
         <h3>${t('common.amenities')}</h3>
@@ -1533,7 +1534,39 @@ function syncReviewAccess() {
 }
 
 // === Search ===
-function onSearchSubmit(e) { e.preventDefault(); const provinceId = $('#searchProvince').value, checkIn = $('#searchCheckIn').value, checkOut = $('#searchCheckOut').value, guests = Number($('#searchGuests').value), box = $('#searchError'); if (!checkIn || !checkOut) { box.textContent = t('validation.searchDates'); box.hidden = false; return } if (checkIn < todayISO()) { box.textContent = t('validation.past'); box.hidden = false; return } if (checkOut <= checkIn) { box.textContent = t('validation.checkout'); box.hidden = false; return } box.hidden = true; state.search = { provinceId, checkIn, checkOut, guests }; state.filters.provinceId = provinceId; $('#filterProvince').value = state.filters.provinceId; $('#bookingCheckIn').value = checkIn; $('#bookingCheckOut').min = addDaysISO(checkIn, 1); $('#bookingCheckOut').value = checkOut; navigate('hotels') }
+function onSearchSubmit(e) {
+  e.preventDefault();
+  const provinceId = $('#searchProvince').value;
+  const checkIn = $('#searchCheckIn').value;
+  const checkOut = $('#searchCheckOut').value;
+  const guests = Number($('#searchGuests').value);
+  const box = $('#searchError');
+  if ((checkIn && !checkOut) || (!checkIn && checkOut)) {
+    box.textContent = t('validation.searchDates');
+    box.hidden = false;
+    return;
+  }
+  if (checkIn && checkIn < todayISO()) {
+    box.textContent = t('validation.past');
+    box.hidden = false;
+    return;
+  }
+  if (checkIn && checkOut <= checkIn) {
+    box.textContent = t('validation.checkout');
+    box.hidden = false;
+    return;
+  }
+  box.hidden = true;
+  state.search = checkIn && checkOut ? { provinceId, checkIn, checkOut, guests } : null;
+  state.filters.provinceId = provinceId;
+  $('#filterProvince').value = provinceId;
+  if (state.search) {
+    $('#bookingCheckIn').value = checkIn;
+    $('#bookingCheckOut').min = addDaysISO(checkIn, 1);
+    $('#bookingCheckOut').value = checkOut;
+  }
+  navigate('hotels');
+}
 
 // === Booking ===
 function populateRoomSelects() { const current = $('#bookingRoom').value, hotels = publicPartnerHotels(), rooms = publicPartnerRooms(); let html = `<option value="">${t('booking.chooseRoom')}</option>`; hotels.forEach(h => { const hotelRooms = rooms.filter(r => r.hotelId === h.id); if (!hotelRooms.length) return; const p = provinceById(h.provinceId); html += `<optgroup label="${escapeHtml(`${h.name} — ${p?.nameKh || ''} — ${p?.nameEn || ''}`)}">${hotelRooms.map(r => `<option value="${r.id}">#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)} · ${escapeHtml(bilingualRoomType(r.type))} · ${money(r.price)}/${state.lang === 'km' ? 'យប់' : 'night'} (${t('booking.sleeps')} ${r.capacity})</option>`).join('')}</optgroup>` }); $('#bookingRoom').innerHTML = html; if (rooms.some(r => r.id === current)) $('#bookingRoom').value = current }
