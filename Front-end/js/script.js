@@ -110,6 +110,7 @@ const I18N = {
     'province.regionFilter': 'Province region filter',
     'regions.All': 'All', 'regions.Central': 'Central', 'regions.Northwest': 'Northwest', 'regions.Northeast': 'Northeast', 'regions.West': 'West', 'regions.South': 'South', 'regions.Southeast': 'Southeast', 'regions.Southwest': 'Southwest', 'regions.North': 'North',
     'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com or KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Free Wi-Fi, Breakfast', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
+    'room.descriptionLabel': 'Room description', 'room.descriptionPlaceholder': 'Describe the room view, interior, and outdoor surroundings.', 'room.descriptionTitle': 'Room and view description',
     'empty.hotels': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.', 'empty.bookings': 'No bookings found for this email yet.', 'empty.admin': 'No bookings yet.',
     'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.password': 'Password must be at least 6 characters.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
     'toast.saved': 'Review saved. Thank you!', 'toast.favoriteAdded': 'Added to favorites.', 'toast.favoriteRemoved': 'Removed from favorites.', 'toast.reviewRequired': 'Please provide a rating and review.', 'toast.reviewDuplicate': 'You have already reviewed this hotel.', 'toast.storage': 'Storage is unavailable — changes may not persist.', 'toast.roomsStorage': 'Storage is unavailable — rooms will not persist.', 'toast.bookingsStorage': 'Storage is unavailable — bookings will not persist.', 'toast.roomDeleted': 'Room deleted.', 'toast.roomSaved': 'Room saved.', 'toast.bookingUpdated': 'Booking updated.', 'toast.bookingCancelled': 'Booking cancelled.', 'toast.comingSoon': 'Coming with back-end', 'toast.roomValidation': 'Complete room name, price, capacity and units.',
@@ -174,6 +175,7 @@ const I18N = {
     'booking.dates': 'កាលបរិច្ឆេទ', 'booking.rate': 'តម្លៃ', 'booking.nights': 'ចំនួនយប់', 'booking.total': 'សរុប', 'booking.chooseRoom': '— ជ្រើសរើសបន្ទប់ —', 'booking.sleeps': 'ទទួលភ្ញៀវ', 'booking.copyCode': 'ចម្លងកូដ', 'booking.printReceipt': 'បោះពុម្ពបង្កាន់ដៃ', 'booking.codeCopied': 'បានចម្លងកូដការកក់។', 'booking.receiptTitle': 'បង្កាន់ដៃការកក់', 'booking.reference': 'លេខយោង', 'booking.bookingDate': 'កាលបរិច្ឆេទកក់', 'booking.guestDetails': 'ព័ត៌មានភ្ញៀវ', 'booking.stayDetails': 'ព័ត៌មានការស្នាក់នៅ', 'booking.checkIn': 'ថ្ងៃចូលស្នាក់នៅ', 'booking.checkOut': 'ថ្ងៃចាកចេញ', 'booking.roomType': 'ប្រភេទបន្ទប់', 'booking.priceBreakdown': 'ពត៌មានតម្លៃ', 'booking.nightlyRate': 'តម្លៃរាល់យប់', 'booking.totalDue': 'សរុបត្រូវបង់', 'booking.paymentMethod': 'វិធីបង់ប្រាក់', 'booking.receiptClose': 'បិទបង្កាន់ដៃ', 'common.hotel': 'សណ្ឋាគារ', 'common.hotels': 'សណ្ឋាគារ', 'common.booking': 'ការកក់', 'common.bookings': 'ការកក់', 'common.totalBookings': 'ការកក់សរុប', 'common.guest': 'ភ្ញៀវ', 'common.guests': 'ភ្ញៀវ', 'common.province': 'ខេត្ត', 'common.room': 'បន្ទប់', 'common.roomNumber': 'លេខបន្ទប់', 'common.roomPhoto': 'URL រូបភាពបន្ទប់', 'common.status': 'ស្ថានភាព', 'common.confirmed': 'បានបញ្ជាក់', 'common.cancelled': 'បានលុបចោល', 'common.view': 'មើល', 'common.edit': 'កែប្រែ', 'common.cancel': 'បោះបង់', 'common.delete': 'លុប', 'common.close': 'បិទ', 'common.save': 'រក្សាទុកការផ្លាស់ប្តូរ', 'common.addRoom': 'បន្ថែមបន្ទប់', 'common.saveRoom': 'រក្សាទុកបន្ទប់', 'common.totalUnits': 'ចំនួនបន្ទប់សរុប', 'common.roomPrice': 'តម្លៃ / យប់ (USD)', 'common.capacity': 'ចំណុះ', 'common.type': 'ប្រភេទ', 'common.name': 'ឈ្មោះ', 'common.email': 'អ៊ីមែល', 'common.total': 'សរុប', 'common.revenue': 'ចំណូលសរុប', 'common.inventory': 'បញ្ជីសណ្ឋាគារ', 'common.roomInventory': 'បញ្ជីបន្ទប់', 'common.breakdown': 'ស្ថិតិតាមខេត្ត', 'common.allBookings': 'ការកក់ទាំងអស់', 'common.confirmReservations': 'ការកក់ដែលបានបញ្ជាក់', 'common.approvedProperties': 'សណ្ឋាគារដែលបានអនុម័ត', 'common.provincesWithHotels': 'ខេត្តដែលមានសណ្ឋាគារ', 'common.records': 'កំណត់ត្រា', 'common.stars': 'ផ្កាយ', 'common.priceFrom': 'តម្លៃចាប់ពី', 'common.roomCount': 'ចំនួនបន្ទប់', 'common.actions': 'សកម្មភាព', 'common.id': 'លេខសម្គាល់', 'common.dates': 'កាលបរិច្ឆេទ', 'common.statusLabel': 'ស្ថានភាព', 'common.areYouSure': 'តើអ្នកប្រាកដឬទេ?', 'common.confirm': 'បញ្ជាក់', 'common.cancelAction': 'បោះបង់', 'common.amenities': 'សេវាកម្ម', 'common.comingBackend': 'នឹងមានជាមួយផ្នែក Backend', 'common.storageRooms': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'common.storageBookings': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។',
     'regions.All': 'ទាំងអស់', 'regions.Central': 'កណ្តាល', 'regions.Northwest': 'ពាយ័ព្យ', 'regions.Northeast': 'ឦសាន', 'regions.West': 'ខាងលិច', 'regions.South': 'ខាងត្បូង', 'regions.Southeast': 'អាគ្នេយ៍', 'regions.Southwest': 'និរតី', 'regions.North': 'ខាងជើង',
     'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com ឬ KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Wi-Fi ឥតគិតថ្លៃ, អាហារពេលព្រឹក', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ប្រណីត', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
+    'room.descriptionLabel': 'ពណ៌នាបន្ទប់', 'room.descriptionPlaceholder': 'ពណ៌នាទិដ្ឋភាពក្នុងបន្ទប់ ទិដ្ឋភាពបែរមុខ និងបរិយាកាសក្រៅបន្ទប់។', 'room.descriptionTitle': 'ពណ៌នាបន្ទប់ និងទិដ្ឋភាព',
     'empty.hotels': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។', 'empty.bookings': 'មិនមានការកក់សម្រាប់អ៊ីមែលនេះទេ។', 'empty.admin': 'មិនទាន់មានការកក់ទេ។',
     'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.password': 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
     'toast.saved': 'បានរក្សាទុកការវាយតម្លៃ។ សូមអរគុណ!', 'toast.favoriteAdded': 'បានបន្ថែមទៅចំណូលចិត្ត។', 'toast.favoriteRemoved': 'បានលុបចេញពីចំណូលចិត្ត។', 'toast.reviewRequired': 'សូមផ្តល់ពិន្ទុ និងមតិយោបល់។', 'toast.reviewDuplicate': 'អ្នកបានវាយតម្លៃសណ្ឋាគារនេះរួចហើយ។', 'toast.storage': 'មិនអាចប្រើឃ្លាំងទិន្នន័យបានទេ — ការផ្លាស់ប្តូរអាចមិនត្រូវបានរក្សាទុក។', 'toast.roomsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.bookingsStorage': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។', 'toast.roomDeleted': 'បានលុបបន្ទប់។', 'toast.roomSaved': 'បានរក្សាទុកបន្ទប់។', 'toast.bookingUpdated': 'បានកែប្រែការកក់។', 'toast.bookingCancelled': 'បានលុបចោលការកក់។', 'toast.comingSoon': 'នឹងមានជាមួយផ្នែក Backend', 'toast.roomValidation': 'សូមបំពេញឈ្មោះបន្ទប់ តម្លៃ ចំណុះ និងចំនួនបន្ទប់។',
@@ -678,6 +680,14 @@ const AMENITIES_KM = {
 function hotelDescription(hotel) { return state.lang === 'km' ? HOTEL_DESCRIPTIONS_KM[hotel.id] || hotel.description : hotel.description }
 function amenityLabel(amenity) { return state.lang === 'km' ? AMENITIES_KM[amenity] || amenity : amenity }
 function provinceDescription(province) { return state.lang === 'km' ? PROVINCE_DESCRIPTIONS_KM[province.id] || province.description : province.description }
+function roomDescription(room, hotel) {
+  if (room?.description) return room.description;
+  const province = provinceById(room?.provinceId || hotel?.provinceId);
+  if (state.lang === 'km') {
+    return `${room?.name || 'បន្ទប់នេះ'} មានបរិយាកាសស្ងប់ស្ងាត់ក្នុងបន្ទប់ និងបែរមុខទៅកាន់ទីតាំងជុំវិញ${province ? ` ខេត្ត${province.nameKh}` : 'សណ្ឋាគារ'}។ អ្នកភ្ញៀវអាចមើលទេសភាពក្នុងសណ្ឋាគារ និងបរិយាកាសក្រៅបន្ទប់ពីបង្អួច ឬតំបន់នៃការស្នាក់នៅ។`;
+  }
+  return `${room?.name || 'This room'} offers a calm interior and views toward the surrounding ${province ? province.nameEn : 'hotel'} area. Guests can enjoy the indoor setting and nearby outdoor scenery from the room window or hotel grounds.`;
+}
 function reviewText(review) { return state.lang === 'km' ? SEEDED_REVIEW_TEXTS_KM[review.id] || review.text : review.text }
 function clone(o) { return JSON.parse(JSON.stringify(o)) } function escapeHtml(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') }
 function handleImageFallback(image) {
@@ -812,6 +822,7 @@ function publicPartnerRooms() {
         capacity: Number(room.capacity) || 1,
         icon: 'room',
         amenities: [],
+        description: room.description || '',
         totalUnits: 1,
         available: true,
         partnerRoom: true
@@ -1406,6 +1417,20 @@ function roomCard(r) {
   const amenities = Array.isArray(r.amenities) ? r.amenities : [];
   return `<article class="room-card"><div class="room-media"><button class="room-photo-button" type="button" data-room-details="${escapeHtml(r.id)}" aria-label="${escapeHtml(t('room.viewDetails'))}: ${escapeHtml(title)}"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="./images/icons/visual.svg" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"></button><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${h ? favoriteButton(h.id, true) : ''}</div><div class="room-body"><h3><button class="room-title-toggle" type="button" data-room-title-toggle aria-expanded="false" aria-label="${escapeHtml(title)}"><span>${escapeHtml(title)}</span></button></h3><p class="hotel-location">${escapeHtml(h?.name || '')}${provinceName ? ` · ${escapeHtml(provinceName)}` : ''}</p><div class="amenities">${amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div class="room-price"><div class="room-price-primary"><strong>${formatPrice(r.price)}</strong><span>${t('hotel.night')}</span></div></div><button class="btn btn-gold room-book-btn btn-sm" type="button" data-book="${escapeHtml(r.id)}">${t('hotel.bookNow')}</button></div></div></article>`;
 }
+function roomAmenityIcon(amenity) {
+  const label = escapeHtml(amenityLabel(amenity));
+  const normalized = String(amenity).toLowerCase();
+  const icon = /wi-?fi|internet/.test(normalized)
+    ? '<path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a3.5 3.5 0 0 1 4 0M12 20h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    : /breakfast|meal|dining|food/.test(normalized)
+      ? '<path d="M4 11h16a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7ZM7 7v2m4-4v4m4-2v2M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      : /view|scenery|garden|river|sea|ocean|city|mountain|beach/.test(normalized)
+        ? '<path d="m3 18 6-7 4 4 3-5 5 8H3Zm3-11h.01M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        : /pool|jacuzzi/.test(normalized)
+          ? '<path d="M4 15c1.2 0 1.2 1 2.4 1s1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1M4 19c1.2 0 1.2 1 2.4 1s1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1 1.2 1 2.4 1 1.2-1 2.4-1M7 11V5h5v6m0-3h5v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>';
+  return `<li class="room-amenity-icon" role="img" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></li>`;
+}
 function openRoomDetails(roomId) {
   const room = roomById(roomId);
   if (!room) return;
@@ -1416,6 +1441,8 @@ function openRoomDetails(roomId) {
   const title = `#${room.roomNumber || '—'} · ${room.name}`;
   const amenities = Array.isArray(room.amenities) ? room.amenities : [];
   const capacity = Number(room.capacity) || 1;
+  const roomPriceLabel = t('common.roomPrice').replace(/\s*\(USD\)/i, '');
+  const description = roomDescription(room, hotel);
   $('#roomDetailContent').innerHTML = `
     <div class="room-detail-hero">
       <img class="room-detail-photo" src="${escapeHtml(roomPhotoUrl(room))}" alt="${escapeHtml(room.name)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
@@ -1426,13 +1453,14 @@ function openRoomDetails(roomId) {
       <h2 id="roomDetailTitle">${escapeHtml(title)}</h2>
       <p class="hotel-location">${escapeHtml(provinceName)}</p>
       <span class="room-type-badge room-detail-type">${escapeHtml(roomTypeLabel(room.type))}</span>
+      ${amenities.length ? `<ul class="room-amenity-icons" aria-label="${escapeHtml(t('common.amenities'))}">${amenities.map(roomAmenityIcon).join('')}</ul>` : ''}
       <dl class="room-detail-facts">
         <div><dt>${t('common.capacity')}</dt><dd>${capacity} ${escapeHtml(t(capacity === 1 ? 'guest.one' : 'guest.many'))}</dd></div>
-        <div><dt>${t('common.roomPrice')}</dt><dd>${formatPrice(room.price)} ${escapeHtml(t('hotel.night'))}</dd></div>
+        <div><dt>${escapeHtml(roomPriceLabel)}</dt><dd>${formatPrice(room.price)} ${escapeHtml(t('hotel.night'))}</dd></div>
       </dl>
-      <section class="room-detail-amenities">
-        <h3>${t('common.amenities')}</h3>
-        ${amenities.length ? `<ul class="amenities">${amenities.map(item => `<li>${escapeHtml(amenityLabel(item))}</li>`).join('')}</ul>` : `<p>${t('hotel.noAmenities')}</p>`}
+      <section class="room-detail-description">
+        <h3>${escapeHtml(t('room.descriptionTitle'))}</h3>
+        <p>${escapeHtml(description)}</p>
       </section>
       <div class="room-detail-actions"><button class="btn btn-gold" type="button" data-book="${escapeHtml(room.id)}">${t('hotel.bookNow')}</button></div>
     </div>`;
@@ -1534,7 +1562,39 @@ function syncReviewAccess() {
 }
 
 // === Search ===
-function onSearchSubmit(e) { e.preventDefault(); const provinceId = $('#searchProvince').value, checkIn = $('#searchCheckIn').value, checkOut = $('#searchCheckOut').value, guests = Number($('#searchGuests').value), box = $('#searchError'); if (!checkIn || !checkOut) { box.textContent = t('validation.searchDates'); box.hidden = false; return } if (checkIn < todayISO()) { box.textContent = t('validation.past'); box.hidden = false; return } if (checkOut <= checkIn) { box.textContent = t('validation.checkout'); box.hidden = false; return } box.hidden = true; state.search = { provinceId, checkIn, checkOut, guests }; state.filters.provinceId = provinceId; $('#filterProvince').value = state.filters.provinceId; $('#bookingCheckIn').value = checkIn; $('#bookingCheckOut').min = addDaysISO(checkIn, 1); $('#bookingCheckOut').value = checkOut; navigate('hotels') }
+function onSearchSubmit(e) {
+  e.preventDefault();
+  const provinceId = $('#searchProvince').value;
+  const checkIn = $('#searchCheckIn').value;
+  const checkOut = $('#searchCheckOut').value;
+  const guests = Number($('#searchGuests').value);
+  const box = $('#searchError');
+  if ((checkIn && !checkOut) || (!checkIn && checkOut)) {
+    box.textContent = t('validation.searchDates');
+    box.hidden = false;
+    return;
+  }
+  if (checkIn && checkIn < todayISO()) {
+    box.textContent = t('validation.past');
+    box.hidden = false;
+    return;
+  }
+  if (checkIn && checkOut <= checkIn) {
+    box.textContent = t('validation.checkout');
+    box.hidden = false;
+    return;
+  }
+  box.hidden = true;
+  state.search = checkIn && checkOut ? { provinceId, checkIn, checkOut, guests } : null;
+  state.filters.provinceId = provinceId;
+  $('#filterProvince').value = provinceId;
+  if (state.search) {
+    $('#bookingCheckIn').value = checkIn;
+    $('#bookingCheckOut').min = addDaysISO(checkIn, 1);
+    $('#bookingCheckOut').value = checkOut;
+  }
+  navigate('hotels');
+}
 
 // === Booking ===
 function populateRoomSelects() { const current = $('#bookingRoom').value, hotels = publicPartnerHotels(), rooms = publicPartnerRooms(); let html = `<option value="">${t('booking.chooseRoom')}</option>`; hotels.forEach(h => { const hotelRooms = rooms.filter(r => r.hotelId === h.id); if (!hotelRooms.length) return; const p = provinceById(h.provinceId); html += `<optgroup label="${escapeHtml(`${h.name} — ${p?.nameKh || ''} — ${p?.nameEn || ''}`)}">${hotelRooms.map(r => `<option value="${r.id}">#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)} · ${escapeHtml(bilingualRoomType(r.type))} · ${money(r.price)}/${state.lang === 'km' ? 'យប់' : 'night'} (${t('booking.sleeps')} ${r.capacity})</option>`).join('')}</optgroup>` }); $('#bookingRoom').innerHTML = html; if (rooms.some(r => r.id === current)) $('#bookingRoom').value = current }
@@ -1901,6 +1961,7 @@ function openPartnerRoomModal(id) {
   $('#partnerRoomType').value = room?.type || 'Double';
   $('#partnerRoomPrice').value = room?.price || '';
   $('#partnerRoomCapacity').value = room?.capacity || 2;
+  $('#partnerRoomDescription').value = room?.description || '';
   $('#partnerRoomAvailable').checked = room ? room.available !== false : true;
   openModal('#partnerRoomModal');
 }
@@ -1909,7 +1970,7 @@ function onPartnerRoomSubmit(e) {
   const partner = activePartner();
   if (!partner) return;
   const id = $('#partnerRoomId').value;
-  const data = { roomNumber: $('#partnerRoomNumber').value.trim(), name: $('#partnerRoomName').value.trim(), type: $('#partnerRoomType').value, price: Number($('#partnerRoomPrice').value), capacity: Number($('#partnerRoomCapacity').value), available: $('#partnerRoomAvailable').checked };
+  const data = { roomNumber: $('#partnerRoomNumber').value.trim(), name: $('#partnerRoomName').value.trim(), type: $('#partnerRoomType').value, price: Number($('#partnerRoomPrice').value), capacity: Number($('#partnerRoomCapacity').value), description: $('#partnerRoomDescription').value.trim(), available: $('#partnerRoomAvailable').checked };
   const errors = [];
   if (!data.roomNumber) errors.push({ field: 'roomNumber', message: t('partner.roomNumberRequired') });
   if (!data.name) errors.push({ field: 'name', message: t('partner.roomNameRequired') });
@@ -1917,13 +1978,13 @@ function onPartnerRoomSubmit(e) {
   if (!Number.isInteger(data.capacity) || data.capacity < 1) errors.push({ field: 'capacity', message: t('partner.capacityRequired') });
   showErrors($('#partnerRoomFormError'), errors, PARTNER_ROOM_FIELD_MAP, $('#partnerRoomForm'));
   if (errors.length) return;
-  const room = { id: id || `partner-room-${Date.now()}`, partnerId: partner.id, hotelName: partner.hotelName, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, available: data.available };
+  const room = { id: id || `partner-room-${Date.now()}`, partnerId: partner.id, hotelName: partner.hotelName, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, description: data.description, available: data.available };
   const index = state.partnerRooms.findIndex(item => item.id === room.id);
   if (index >= 0) state.partnerRooms[index] = room;
   else state.partnerRooms.push(room);
   savePartnerRooms();
   if (API.isOnline()) {
-    const apiRoom = { hotelId: partner.hotelId, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, available: data.available };
+    const apiRoom = { hotelId: partner.hotelId, roomNumber: data.roomNumber, name: data.name, type: data.type, price: data.price, capacity: data.capacity, description: data.description, available: data.available };
     const apiCall = id ? API.updatePartnerRoom(id, apiRoom) : API.createPartnerRoom(apiRoom);
     apiCall.then(saved => {
       if (saved?.id) {
@@ -2329,8 +2390,49 @@ function clearLiveSearch(button) {
 }
 
 // === Room Modals ===
-function openRoomModal(id) { state.editRoomId = id || null; const r = id ? roomById(id) : null; $('#roomModalTitle').textContent = t(r ? 'roomModal.editTitle' : 'roomModal.addTitle'); $('#roomId').value = r?.id || ''; $('#roomHotel').innerHTML = state.hotels.map(h => { const p = provinceById(h.provinceId); return `<option value="${h.id}">${escapeHtml(`${h.name} — ${p?.nameKh || ''} — ${p?.nameEn || ''}`)}</option>` }).join(''); if (r) { $('#roomHotel').value = r.hotelId; $('#roomName').value = r.name; $('#roomNumber').value = r.roomNumber || ''; $('#roomImageUrl').value = r.imageUrl || ''; $('#roomType').value = r.type; $('#roomPrice').value = r.price; $('#roomCapacity').value = r.capacity; $('#roomAmenities').value = r.amenities.join(', '); $('#roomUnits').value = r.totalUnits || 1 } else { $('#roomForm').reset(); $('#roomUnits').value = 1 } openModal('#roomModal') }
-function onRoomSubmit(e) { e.preventDefault(); const id = $('#roomId').value || `r${Date.now()}`, roomName = $('#roomName').value.trim(), roomNumber = $('#roomNumber').value.trim(), imageUrl = $('#roomImageUrl').value.trim(); const r = { id, hotelId: $('#roomHotel').value, provinceId: hotelById($('#roomHotel').value).provinceId, name: roomName, roomNumber, imageUrl: imageUrl || uniqueRoomImageUrl(id, Number($('#roomPrice').value)), type: $('#roomType').value, price: Number($('#roomPrice').value), capacity: Number($('#roomCapacity').value), icon: 'room', amenities: $('#roomAmenities').value.split(',').map(x => x.trim()).filter(Boolean), totalUnits: Number($('#roomUnits').value || 1) }; if (!r.name || !r.roomNumber || r.price < 1 || r.capacity < 1 || r.totalUnits < 1) { showRoomErrors([t('toast.roomValidation')]); return } if (state.rooms.some(x => x.hotelId === r.hotelId && x.roomNumber === r.roomNumber && x.id !== r.id)) { showRoomErrors([state.lang === 'km' ? 'លេខបន្ទប់នេះមានរួចហើយនៅសណ្ឋាគារនេះ។' : 'That room number is already used by this hotel.']); return } const i = state.rooms.findIndex(x => x.id === r.id); if (i >= 0) state.rooms[i] = r; else state.rooms.push(r); saveRooms(); API.saveRoom(r, i >= 0); closeModal('#roomModal'); initPriceFilter(); populateRoomSelects(); renderHotels(); renderAdmin(); toast(`${r.name} — ${t('toast.roomSaved')}`, 'success') }
+function openRoomModal(id) { state.editRoomId = id || null; const r = id ? roomById(id) : null; $('#roomModalTitle').textContent = t(r ? 'roomModal.editTitle' : 'roomModal.addTitle'); $('#roomId').value = r?.id || ''; $('#roomHotel').innerHTML = state.hotels.map(h => { const p = provinceById(h.provinceId); return `<option value="${h.id}">${escapeHtml(`${h.name} — ${p?.nameKh || ''} — ${p?.nameEn || ''}`)}</option>` }).join(''); if (r) { $('#roomHotel').value = r.hotelId; $('#roomName').value = r.name; $('#roomNumber').value = r.roomNumber || ''; $('#roomImageUrl').value = r.imageUrl || ''; $('#roomType').value = r.type; $('#roomPrice').value = r.price; $('#roomCapacity').value = r.capacity; $('#roomAmenities').value = r.amenities.join(', '); $('#roomUnits').value = r.totalUnits || 1; $('#roomDescription').value = r.description || '' } else { $('#roomForm').reset(); $('#roomUnits').value = 1; $('#roomDescription').value = '' } openModal('#roomModal') }
+function onRoomSubmit(e) {
+  e.preventDefault();
+  const id = $('#roomId').value || `r${Date.now()}`;
+  const roomName = $('#roomName').value.trim();
+  const roomNumber = $('#roomNumber').value.trim();
+  const imageUrl = $('#roomImageUrl').value.trim();
+  const hotelId = $('#roomHotel').value;
+  const r = {
+    id,
+    hotelId,
+    provinceId: hotelById(hotelId).provinceId,
+    name: roomName,
+    roomNumber,
+    imageUrl: imageUrl || uniqueRoomImageUrl(id, Number($('#roomPrice').value)),
+    type: $('#roomType').value,
+    price: Number($('#roomPrice').value),
+    capacity: Number($('#roomCapacity').value),
+    icon: 'room',
+    amenities: $('#roomAmenities').value.split(',').map(x => x.trim()).filter(Boolean),
+    description: $('#roomDescription').value.trim(),
+    totalUnits: Number($('#roomUnits').value || 1)
+  };
+  if (!r.name || !r.roomNumber || r.price < 1 || r.capacity < 1 || r.totalUnits < 1) {
+    showRoomErrors([t('toast.roomValidation')]);
+    return;
+  }
+  if (state.rooms.some(x => x.hotelId === r.hotelId && x.roomNumber === r.roomNumber && x.id !== r.id)) {
+    showRoomErrors([state.lang === 'km' ? 'លេខបន្ទប់នេះមានរួចហើយនៅសណ្ឋាគារនេះ។' : 'That room number is already used by this hotel.']);
+    return;
+  }
+  const i = state.rooms.findIndex(x => x.id === r.id);
+  if (i >= 0) state.rooms[i] = r;
+  else state.rooms.push(r);
+  saveRooms();
+  API.saveRoom(r, i >= 0);
+  closeModal('#roomModal');
+  initPriceFilter();
+  populateRoomSelects();
+  renderHotels();
+  renderAdmin();
+  toast(`${r.name} — ${t('toast.roomSaved')}`, 'success');
+}
 function showRoomErrors(list) { const b = $('#roomErrors'); b.hidden = false; b.innerHTML = `<ul>${list.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` }
 function deleteRoom(id) {
   const r = roomById(id);
