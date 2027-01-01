@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: khmerstay
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: khmerstay
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d khmerstay"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgres://postgres:khmerstay@db:5432/khmerstay
+      DB_SSL: "false"
+      JWT_SECRET: change-this-docker-jwt-secret
+      JWT_EXPIRES_IN: 7d
+      ADMIN_PAYMENT_KEY: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+    command: sh -c "npm run db:init && npm start"
+
+volumes:
+  postgres_data:
