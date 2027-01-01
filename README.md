@@ -48,11 +48,11 @@ If the server or database is offline, the site still works in *demo mode* using 
 
 ## Demo accounts (front-end demo login)
 
-| Role | Email | Password |
-|------|-------|----------|
-| Guest | any valid email | none |
-| Partner | partner@homestay.com | partner123 |
-| Admin | admin@homestay.com | admin123 |
+| Role | Sample name | Email | Password |
+|------|-------------|-------|----------|
+| Guest | Your name at booking | any valid email | none |
+| Partner | Sokha Chenda | partner@homestay.com | partner123 |
+| Admin | Sotheary Vann | admin@homestay.com | admin123 |
 
 ## API
 
