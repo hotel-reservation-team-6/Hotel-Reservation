@@ -41,10 +41,9 @@ Hotel-Booking/
    npm run db:init            # creates tables + sample data and applies schema updates
    npm start
    ```
-4. Open **http://localhost:3000**
+4. Open **http://localhost:3001** (or the port set in `Back-end/.env`).
 
-You can also open `Front-end/index.html` with VS Code Live Server (port 5501); it will call the API on port 3000.
-If the server or database is offline, the site still works in *demo mode* using browser storage.
+You can also open `Front-end/index.html` with VS Code Live Server (port 5501); it will call the API on port 3001. Bookings are only confirmed after the API stores them in PostgreSQL. Start the back-end and database before submitting a booking.
 
 ## Demo accounts (front-end demo login)
 

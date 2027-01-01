@@ -152,11 +152,14 @@ exports.create = async (req, res) => {
         throw new HttpError(400, 'Payment must be at least 20% and no more than the booking total.');
       }
     }
-    const { rowCount: duplicateReference } = await client.query(
-      `SELECT 1 FROM bookings WHERE payment_reference = $1 LIMIT 1`,
-      [paymentReference]
-    );
-    if (duplicateReference) throw new HttpError(409, 'This payment reference has already been submitted.');
+    // Only check for duplicates when a reference was given (pay-at-hotel has none)
+    if (paymentReference) {
+      const { rowCount: duplicateReference } = await client.query(
+        `SELECT 1 FROM bookings WHERE payment_reference = $1 LIMIT 1`,
+        [paymentReference]
+      );
+      if (duplicateReference) throw new HttpError(409, 'This payment reference has already been submitted.');
+    }
     await client.query(
       `INSERT INTO bookings
         (id, booking_code, room_id, hotel_id, province_id, room_name, room_number, room_type, hotel_name, province_name,
