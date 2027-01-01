@@ -1728,8 +1728,7 @@ function showBookingSuccess(b, isDemo = false) {
   const el = $('#bookingSuccess'); el.hidden = false;
   let qrMarkup = '';
   try {
-    const qr = encodeURIComponent(bookingQrSvg(b.bookingCode));
-    qrMarkup = `<figure class="booking-qr"><img src="data:image/svg+xml,${qr}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><figcaption>${t('booking.qr')}</figcaption></figure>`;
+    qrMarkup = `<figure class="booking-qr"><img src="./images/booking-payment-qr.png" alt="${escapeHtml(t('booking.qr'))}" loading="lazy"><figcaption>${t('booking.qr')}</figcaption></figure>`;
   } catch (error) { console.warn('Booking QR code could not be generated.', error) }
   const heading = isDemo ? t('demo.bookingTitle') : (state.lang === 'km' ? `សូមអរគុណ ${escapeHtml(b.guestName.split(' ')[0])}!` : `Thank you, ${escapeHtml(b.guestName.split(' ')[0])}!`);
   const notice = isDemo ? `<p class="demo-booking-note">${t('demo.bookingText')}</p>` : `<p>${t('booking.confirmationNotice')}</p>`;
@@ -1812,9 +1811,7 @@ function renderMyBookings() {
 }
 function bookingCard(b) {
   const cancelled = b.status === 'cancelled';
-  const qr = b.bookingCode && b.bookingCode.length <= 17
-    ? `<figure class="booking-card-qr"><img src="data:image/svg+xml,${encodeURIComponent(bookingQrSvg(b.bookingCode))}" alt="${escapeHtml(t('booking.qr'))} ${escapeHtml(b.bookingCode)}" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"><figcaption>${escapeHtml(b.bookingCode)}</figcaption></figure>`
-    : '';
+  const qr = `<figure class="booking-card-qr"><img src="./images/booking-payment-qr.png" alt="${escapeHtml(t('booking.qr'))}" loading="lazy"><figcaption>${escapeHtml(b.bookingCode || b.id)}</figcaption></figure>`;
   const hotelImage = hotelPhotoUrl(b.hotelId, 'cover');
   const hotelLabel = t('common.hotel'), roomLabel = t('common.room'), provinceLabel = t('common.province');
   return `<article class="booking-item ${cancelled ? 'is-cancelled' : ''}"><div class="booking-thumb" aria-hidden="true"><img src="${escapeHtml(hotelImage)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"></div><div class="booking-main"><h3>${escapeHtml(b.hotelName || hotelLabel)} · #${escapeHtml(b.roomNumber || '—')} ${escapeHtml(b.roomName || roomLabel)} <span class="booking-id">${escapeHtml(b.bookingCode || b.id)}</span></h3>${b.demo ? `<span class="demo-booking-note">${t('demo.bookingLabel')}</span>` : ''}<p class="booking-meta">${escapeHtml(provinceNameFor(b.provinceId, b.provinceName || provinceLabel))} · ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${t(b.nights === 1 ? 'booking.oneNight' : 'booking.manyNights')} · ${b.guests} ${t(b.guests === 1 ? 'guest.one' : 'guest.many')}</p><p class="booking-total">${money(b.total)} ${t('common.total')}</p>${qr}</div><div class="booking-side"><span class="badge ${cancelled ? 'badge-cancelled' : 'badge-confirmed'}">${cancelled ? t('common.cancelled') : t('common.confirmed')}</span><div class="booking-actions"><button class="btn btn-sm btn-ghost" type="button" data-view="${b.id}">${t('common.view')}</button><button class="btn btn-sm btn-ghost" type="button" data-calendar="${b.id}">${t('booking.addCalendar')}</button><button class="btn btn-sm btn-ghost" type="button" data-print-booking="${b.id}">${t('booking.print')}</button>${cancelled ? '' : `<button class="btn btn-sm btn-ghost" type="button" data-edit="${b.id}">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-cancel="${b.id}">${t('common.cancel')}</button>`}</div></div></article>`;
