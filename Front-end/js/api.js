@@ -8,15 +8,15 @@
    2. When the user books / edits / cancels / manages rooms / writes
       a review, script.js updates the screen immediately and calls
       one of the functions below to save the change in the database.
-   3. If the server is not running, the site keeps working in
-      "demo mode" using browser storage only.
+   3. If the server is not running, booking submissions fail instead
+      of being shown as saved when they are only in browser storage.
    ========================================================= */
 'use strict';
 
 const API = (() => {
-  // Live Server (e.g. :5500) -> talk to Express on :3000
+  // Live Server (e.g. :5501) -> talk to Express on :3001
   // Served by Express / nginx -> use the same origin
-  const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '3000';
+  const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && !['3000', '3001'].includes(location.port);
   const BASE = isLocalDev ? 'http://localhost:3001/api' : '/api';
 
   let online = false;
@@ -130,7 +130,9 @@ const API = (() => {
 
     // Bookings
     async createBooking(booking) {
-      if (!online) return;
+      if (!online) {
+        throw new Error('Booking service is offline. Start the back-end and connect the database before booking.');
+      }
       const saved = await request('/bookings', { method: 'POST', body: booking });
       if (saved) {
         Object.assign(booking, saved);

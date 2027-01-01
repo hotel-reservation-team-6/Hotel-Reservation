@@ -1502,11 +1502,8 @@ async function onBookingSubmit(e) {
   state.bookings.push(booking);
   saveBookings();
   try {
-    if (r.partnerRoom) booking.demo = true;
-    else {
-      await API.createBooking(booking);
-      booking.demo = !API.isOnline();
-    }
+    await API.createBooking(booking);
+    booking.demo = false;
     saveBookings();
     saveLatestReceipt(booking);
     $('#demoModeBadge').hidden = API.isOnline();
@@ -1528,7 +1525,8 @@ async function onBookingSubmit(e) {
     state.bookings = state.bookings.filter(item => item.id !== booking.id);
     saveBookings();
     console.error('Booking submission failed.', error);
-    toast(t('toast.bookingFailed'), 'error');
+    // Show the real reason from the server
+    toast(error.message || t('toast.bookingFailed'), 'error');
   } finally {
     submitButton.disabled = false;
     submitButton.removeAttribute('aria-busy');
