@@ -256,12 +256,19 @@ html[lang="km"] {
   vertical-align: -.18em
 }
 
+.breakdown-item svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -.18em
+}
+
 .admin-badge img {
   width: 22px;
   height: 22px
 }
 
-.gate-lock img {
+.gate-lock img,
+.gate-lock svg {
   width: 42px;
   height: 42px
 }
@@ -731,7 +738,9 @@ textarea {
     opacity: 1;
     transform: none
   }
+}
 
+@media(max-width:900px) {
   .partner-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr))
   }
@@ -967,6 +976,12 @@ textarea {
   margin-bottom: .6rem
 }
 
+.feature-icon img {
+  width: 32px;
+  height: 32px;
+  color: var(--navy)
+}
+
 .feature p {
   margin: 0;
   color: var(--muted);
@@ -1050,6 +1065,11 @@ textarea {
   display: block;
   font-size: 2.2rem;
   margin-bottom: .7rem
+}
+
+.province-card .province-emoji img {
+  width: 40px;
+  height: 40px
 }
 
 .province-card h3 {
@@ -1552,6 +1572,8 @@ input[type=range]::-webkit-slider-thumb {
 }
 
 .summary-card {
+  align-self: flex-start;
+  height: auto;
   position: sticky;
   top: 96px;
   padding: 1.6rem;
@@ -4249,6 +4271,11 @@ td.actions {
   pointer-events: none
 }
 
+.photo-fallback-emoji img {
+  width: 52px;
+  height: 52px
+}
+
 .header-tools .signed-in-indicator {
   padding: 0;
   border: 0;
@@ -4264,6 +4291,52 @@ td.actions {
 .header-tools .signed-in-indicator:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px
+}
+
+/* Booking room selection */
+.booking-dates-row { margin-bottom: .3rem }
+.booking-room-picker { min-width: 0; margin: .2rem 0 1.25rem }
+.booking-room-picker > h3 { margin: 0 0 .65rem; color: var(--navy); font-size: 1.05rem }
+.booking-room-availability { margin: 0 0 .8rem; padding: .75rem .9rem; border: 1px solid #e5e9ef; border-left: 3px solid var(--gold); border-radius: var(--radius-sm); background: #f7f8fa; color: var(--navy); font-size: .9rem; font-weight: 650 }
+.booking-room-notice { margin: 0 0 .8rem; padding: .65rem .8rem; border-radius: var(--radius-sm); background: #fff8e7; color: #70530b; font-size: .88rem }
+.booking-room-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .7rem }
+.booking-room-filter { min-height: 34px; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; transition: color .18s ease, background .18s ease, border-color .18s ease }
+.booking-room-filter:hover, .booking-room-filter.is-active { border-color: var(--navy); background: var(--navy); color: #fff }
+.booking-room-filter:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.booking-room-list-scroll { max-height: 420px; overflow-y: auto; overflow-x: hidden; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--gold) #edf0f4 }
+.booking-room-list-scroll::-webkit-scrollbar { width: 7px }
+.booking-room-list-scroll::-webkit-scrollbar-track { border-radius: 999px; background: #edf0f4 }
+.booking-room-list-scroll::-webkit-scrollbar-thumb { border: 1px solid #edf0f4; border-radius: 999px; background: var(--gold) }
+.booking-room-list-scroll::-webkit-scrollbar-thumb:hover { background: var(--navy2) }
+.booking-room-cards { display: grid; gap: .7rem; min-width: 0 }
+.booking-room-filter-empty { margin: 0; padding: 1rem; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; font-size: .88rem }
+.booking-room-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 13px; background: #fff; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease }
+.booking-room-card.is-selected { border: 2px solid var(--gold); background: #fffdf7; box-shadow: 0 5px 18px rgba(11, 33, 64, .09) }
+.booking-room-card.is-unavailable { opacity: .65; background: #f3f4f6 }
+.booking-room-info, .booking-room-action { min-width: 0 }
+.booking-room-heading, .booking-room-meta, .booking-room-action { display: flex; align-items: center; gap: .55rem }
+.booking-room-heading h4 { margin: 0; color: var(--navy); font-size: .98rem; overflow-wrap: anywhere }
+.booking-room-number, .booking-room-type, .booking-room-return { color: var(--muted); font-size: .82rem }
+.booking-room-type { margin: .22rem 0 .5rem }
+.booking-room-meta { flex-wrap: wrap; gap: .45rem .7rem }
+.booking-room-capacity { display: inline-flex; align-items: center; gap: .32rem; color: var(--muted); font-size: .82rem }
+.booking-room-capacity svg, .booking-room-choice svg { width: 17px; height: 17px; flex: 0 0 auto }
+.booking-room-status { display: inline-flex; align-items: center; border-radius: 999px; padding: .22rem .58rem; font-size: .74rem; font-weight: 700 }
+.booking-room-status.is-available { background: #e7f5ec; color: #237347 }
+.booking-room-status.is-booked { background: #f8e7e7; color: #a33c3c }
+.booking-room-status.is-pending { background: #edf0f4; color: #687487 }
+.booking-room-return { display: block; margin-top: .3rem }
+.booking-room-action { flex: 0 0 auto; flex-direction: column; align-items: flex-end }
+.booking-room-price { color: var(--navy); font-size: 1rem; white-space: nowrap }
+.booking-room-price small { margin-left: .25rem; color: var(--muted); font-size: .75rem; font-weight: 500 }
+.booking-room-choice { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: .32rem; padding: .42rem .75rem; border: 1px solid var(--navy); border-radius: 8px; background: #fff; color: var(--navy); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease }
+.booking-room-choice:hover:not(:disabled), .booking-room-card.is-selected .booking-room-choice { border-color: var(--navy); background: var(--navy); color: #fff }
+.booking-room-choice:disabled { pointer-events: none; cursor: not-allowed; opacity: .62 }
+.booking-room-native-field { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important }
+@media (max-width: 600px) {
+  .booking-room-card { align-items: flex-start; gap: .65rem; padding: .8rem }
+  .booking-room-action { max-width: 42%; align-items: flex-end }
+  .booking-room-price { white-space: normal; text-align: right }
 }
 
 .booking-layout > * {
@@ -4383,7 +4456,8 @@ td.actions {
   margin: 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2
+  -webkit-line-clamp: 2;
+  line-clamp: 2
 }
 
 .hotel-foot {
@@ -4454,6 +4528,24 @@ td.actions {
   width: 15px;
   height: 15px;
   flex: 0 0 auto
+}
+
+.hotel-landmark-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.4
+}
+
+.hotel-landmark-line svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--gold-dark, #a8791b)
 }
 
 .province-card .province-img {
@@ -4752,17 +4844,17 @@ td.actions {
 
 .hotel-detail-hero {
   position: relative;
-  height: clamp(180px, 30vw, 340px);
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--navy), var(--navy2))
+  background: #f4f6f8
 }
 
 .hotel-detail-photo {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 16 / 7;
-  object-fit: cover
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px
 }
 
 .hotel-detail-content {
@@ -4816,8 +4908,74 @@ td.actions {
   font-size: .82rem
 }
 
+.hotel-map-card {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(16, 36, 62, .06)
+}
+
+.hotel-map-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .85rem
+}
+
+.hotel-map-heading h3 {
+  margin: 0 0 .3rem;
+  color: var(--navy);
+  font-family: var(--font-display)
+}
+
+.hotel-map-address,
+.hotel-map-distance,
+.hotel-map-note {
+  margin: .15rem 0;
+  color: var(--muted);
+  font-size: .88rem
+}
+
+.hotel-map-distance {
+  color: var(--text);
+  font-weight: 600
+}
+
+.hotel-map-link {
+  flex: 0 0 auto;
+  text-decoration: none
+}
+
+.hotel-map-frame {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cream)
+}
+
+.hotel-map-note {
+  margin-top: .6rem;
+  font-size: .76rem
+}
+
 .hotel-detail-amenities {
   margin: 1.2rem 0
+}
+
+@media (max-width: 600px) {
+  .hotel-map-heading {
+    flex-direction: column
+  }
+
+  .hotel-map-link {
+    width: 100%;
+    justify-content: center
+  }
 }
 
 .hotel-detail-amenities h3,
@@ -4920,10 +5078,6 @@ td.actions {
     padding: 1rem
   }
 
-  .hotel-detail-hero {
-    height: 190px
-  }
-
   .hotel-detail-header {
     flex-direction: column
   }
@@ -4970,16 +5124,11 @@ td.actions {
 .province-card .province-img,
 .hotel-banner img,
 .room-media img,
-.hotel-detail-photo,
 .booking-qr img,
 .booking-card-qr img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover
-}
-
-.hotel-detail-photo {
-  aspect-ratio: 16 / 7
 }
 
 .booking-qr img,

@@ -62,11 +62,19 @@ CREATE TABLE IF NOT EXISTS hotels (
   price_from  INTEGER NOT NULL CHECK (price_from >= 0),
   emoji       TEXT NOT NULL DEFAULT '',
   address     TEXT NOT NULL DEFAULT '',
+  landmark_distance TEXT NOT NULL DEFAULT '',
+  latitude    DOUBLE PRECISION,
+  longitude   DOUBLE PRECISION,
+  map_query   TEXT NOT NULL DEFAULT '',
   phone       TEXT NOT NULL DEFAULT '',
   partner_id  BIGINT REFERENCES users(id) ON DELETE SET NULL,
   status      TEXT NOT NULL DEFAULT 'pending'
               CHECK (status IN ('pending', 'approved'))
 );
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS landmark_distance TEXT NOT NULL DEFAULT '';
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION;
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION;
+ALTER TABLE hotels ADD COLUMN IF NOT EXISTS map_query TEXT NOT NULL DEFAULT '';
 ALTER TABLE hotels ADD COLUMN IF NOT EXISTS partner_id BIGINT REFERENCES users(id) ON DELETE SET NULL;
 ALTER TABLE hotels ALTER COLUMN status SET DEFAULT 'pending';
 UPDATE hotels SET status='pending' WHERE status='rejected';

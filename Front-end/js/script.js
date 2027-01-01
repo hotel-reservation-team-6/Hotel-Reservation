@@ -95,6 +95,7 @@ const I18N = {
     'hotel.submitReview': 'Submit review', 
     'hotel.cleanliness': 'Cleanliness', 
     'hotel.location': 'Location', 'hotel.service': 'Service', 
+    'hotel.openGoogleMaps': 'Open in Google Maps', 'hotel.locationApproximate': 'Approximate area shown; please confirm the exact hotel address with the property before travel.',
     'hotel.value': 'Value', 'hotel.noRooms': 'No rooms match these details.', 
     'hotel.close': 'Close', 'hotel.backToHotels': 'Back to Hotels',
     'hotel.amenities': 'Hotel amenities', 'hotel.checkIn': 'Check-in', 'hotel.checkOut': 'Check-out',
@@ -102,14 +103,14 @@ const I18N = {
     'hotel.roomsAvailable': '{count} rooms available',
     'room.viewDetails': 'View full room details',
     'empty.siemReap': 'Siem Reap', 'empty.phnomPenh': 'Phnom Penh',
-    'booking.noRoom': 'No room selected', 'booking.chooseDates': 'Choose your dates', 'booking.guestsHint': 'Guests cannot exceed the room capacity.', 'booking.addCalendar': 'Add to Calendar', 'booking.print': 'Print booking', 'booking.qr': 'Booking code QR',
+    'booking.roomsAvailableForDates': '{available} of {total} rooms available for these dates', 'booking.chooseDatesToSeeAvailability': 'Choose your dates to see room availability.', 'booking.noRoomsForDates': 'No rooms are available for these dates.', 'booking.available': 'Available', 'booking.booked': 'Booked', 'booking.selectRoom': 'Select', 'booking.selectedRoom': 'Selected', 'booking.availableAgain': 'Available again {date}', 'booking.roomBecameUnavailable': 'Your selected room is no longer available for these dates. Please choose another room.', 'booking.chooseDatesFirst': 'Choose dates first', 'booking.noRoom': 'No room selected', 'booking.chooseDates': 'Choose your dates', 'booking.guestsHint': 'Guests cannot exceed the room capacity.', 'booking.addCalendar': 'Add to Calendar', 'booking.print': 'Print booking', 'booking.qr': 'Booking code QR',
     'guestHint': 'Guests cannot exceed the room capacity.', 'guest.one': 'guest', 'guest.many': 'guests', 'edit.title': 'Edit booking', 'roomModal.addTitle': 'Add room', 'roomModal.editTitle': 'Edit room', 'view.title': 'Booking details',
     'booking.yourStay': 'Your stay', 'booking.calculationLabel': 'Price calculation', 'booking.calculation': '{rate} × {count} {nights} = {total}', 'booking.oneNight': 'night', 'booking.manyNights': 'nights', 'booking.demoNotice': 'Demo booking · not confirmed with a hotel', 'booking.confirmationNotice': 'Booking request submitted to the service.',
     'my.emailAddress': 'Email address', 'my.lookupLabel': 'Email or booking code', 'partner.register': 'Register your hotel and list it across Cambodian provinces.', 'partner.manage': 'Manage room types, capacity, prices and availability.', 'partner.reservations': 'View reservations and bookings from Home Stay guests.', 'partner.comingSoon': 'Register your hotel — coming soon', 'my.enterEmail': 'Enter your email address to see your reservations.', 'common.revenueHint': 'from confirmed stays', 'common.icon': 'Icon', 'common.optional': 'optional', 'common.amenitiesHint': 'comma separated', 'common.bookingDetails': 'Booking details', 'filters.fourUp': '4★ & up',
     'booking.dates': 'Dates', 'booking.rate': 'Rate', 'booking.nights': 'Nights', 'booking.total': 'Total', 'booking.chooseRoom': '— Choose a room —', 'booking.sleeps': 'sleeps', 'booking.copyCode': 'Copy Code', 'booking.printReceipt': 'Print Receipt', 'booking.codeCopied': 'Booking code copied.', 'booking.receiptTitle': 'Booking Receipt', 'booking.reference': 'Reference code', 'booking.bookingDate': 'Booking date', 'booking.guestDetails': 'Guest details', 'booking.stayDetails': 'Stay details', 'booking.checkIn': 'Check-in', 'booking.checkOut': 'Check-out', 'booking.roomType': 'Room type', 'booking.priceBreakdown': 'Price breakdown', 'booking.nightlyRate': 'Nightly rate', 'booking.totalDue': 'Total due', 'booking.paymentMethod': 'Payment method', 'booking.receiptClose': 'Close receipt', 'common.hotel': 'Hotel', 'common.hotels': 'hotels', 'common.booking': 'Booking', 'common.bookings': 'bookings', 'common.totalBookings': 'Total bookings', 'common.guest': 'Guest', 'common.guests': 'Guests', 'common.province': 'Province', 'common.room': 'Room', 'common.roomNumber': 'Room number', 'common.roomPhoto': 'Room photo URL', 'common.status': 'Status', 'common.confirmed': 'Confirmed', 'common.cancelled': 'Cancelled', 'common.view': 'View', 'common.edit': 'Edit', 'common.cancel': 'Cancel', 'common.delete': 'Delete', 'common.close': 'Close', 'common.save': 'Save changes', 'common.addRoom': 'Add room', 'common.saveRoom': 'Save room', 'common.totalUnits': 'Total units', 'common.roomPrice': 'Price / night (USD)', 'common.capacity': 'Capacity', 'common.type': 'Type', 'common.name': 'Name', 'common.email': 'Email', 'common.total': 'Total', 'common.revenue': 'Total revenue', 'common.inventory': 'Hotel inventory', 'common.roomInventory': 'Room inventory', 'common.breakdown': 'Province breakdown', 'common.allBookings': 'All bookings', 'common.confirmReservations': 'confirmed reservations', 'common.approvedProperties': 'approved properties', 'common.provincesWithHotels': 'with hotels', 'common.records': 'records', 'common.stars': 'Stars', 'common.priceFrom': 'Price from', 'common.roomCount': 'Rooms count', 'common.actions': 'Actions', 'common.id': 'ID', 'common.dates': 'Dates', 'common.statusLabel': 'Status', 'common.areYouSure': 'Are you sure?', 'common.confirm': 'Confirm', 'common.cancelAction': 'Cancel', 'common.amenities': 'Amenities', 'common.comingBackend': 'Coming with back-end', 'common.storageRooms': 'Storage is unavailable — rooms will not persist.', 'common.storageBookings': 'Storage is unavailable — bookings will not persist.',
     'province.regionFilter': 'Province region filter',
     'regions.All': 'All', 'regions.Central': 'Central', 'regions.Northwest': 'Northwest', 'regions.Northeast': 'Northeast', 'regions.West': 'West', 'regions.South': 'South', 'regions.Southeast': 'Southeast', 'regions.Southwest': 'Southwest', 'regions.North': 'North',
-    'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com or KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Free Wi-Fi, Breakfast', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
+    'placeholder.name': 'e.g. Sokha Chan', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com or KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Complimentary Wi-Fi, Breakfast included', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'Phnom Penh, Cambodia', 'footer.disclaimer': 'Demo platform — data is stored in your browser.', 'room.single': 'Single', 'room.double': 'Double', 'room.deluxe': 'Deluxe', 'room.suite': 'Suite', 'room.family': 'Family',
     'room.descriptionLabel': 'Room description', 'room.descriptionPlaceholder': 'Describe the room view, interior, and outdoor surroundings.', 'room.descriptionTitle': 'Room and view description',
     'empty.hotels': 'No hotels match your filters. Try a different province, wider price range, or clear the filters.', 'empty.bookings': 'No bookings found for this email yet.', 'empty.admin': 'No bookings yet.',
     'validation.searchDates': 'Please choose both a check-in and a check-out date.', 'validation.past': 'Check-in cannot be in the past.', 'validation.checkout': 'Check-out must be after check-in.', 'validation.room': 'Please choose a room.', 'validation.name': 'Full name must be at least 3 characters.', 'validation.email': 'Enter a valid email.', 'validation.password': 'Password must be at least 6 characters.', 'validation.phone': 'Enter a valid phone number.', 'validation.selectCheckin': 'Please select a check-in date.', 'validation.selectCheckout': 'Please select a check-out date.', 'validation.guests': 'Select at least 1 guest.', 'validation.conflict': 'This room is already booked for those dates.', 'validation.fix': 'Please fix', 'validation.items': 'item',
@@ -166,15 +167,15 @@ const I18N = {
     'favorites.eyebrow': 'កន្លែងស្នាក់នៅដែលបានរក្សាទុក', 'favorites.title': 'ចំណូលចិត្តរបស់ខ្ញុំ', 'favorites.empty': 'អ្នកមិនទាន់បានរក្សាទុកសណ្ឋាគារណាមួយទេ។',
     'favorite.add': 'បន្ថែមទៅចំណូលចិត្ត', 'favorite.remove': 'ដកចេញពីចំណូលចិត្ត',
     'progress.label': 'ដំណើរការកក់', 'progress.room': 'ជ្រើសបន្ទប់', 'progress.details': 'ព័ត៌មានរបស់អ្នក', 'progress.confirm': 'បញ្ជាក់', 'progress.success': 'ជោគជ័យ',
-    'hotel.payAtHotel': 'បង់ប្រាក់នៅសណ្ឋាគារ', 'hotel.viewRooms': 'មើលបន្ទប់', 'hotel.hideRooms': 'លាក់បន្ទប់', 'hotel.bookNow': 'កក់ឥឡូវ', 'hotel.night': '/ យប់', 'hotel.reviews': 'ការវាយតម្លៃ', 'hotel.freeCancel': 'លុបចោលឥតគិតថ្លៃ', 'hotel.bestPrice': 'តម្លៃល្អបំផុត', 'hotel.khmerOwned': 'អាជីវកម្មខ្មែរ', 'hotel.bookedToday': 'នាក់បានកក់សណ្ឋាគារនេះថ្ងៃនេះ', 'hotel.writeReview': 'សរសេរការវាយតម្លៃ', 'hotel.reviewName': 'ឈ្មោះរបស់អ្នក', 'hotel.reviewText': 'មតិយោបល់របស់អ្នក', 'hotel.submitReview': 'ផ្ញើការវាយតម្លៃ', 'hotel.cleanliness': 'អនាម័យ', 'hotel.location': 'ទីតាំង', 'hotel.service': 'សេវាកម្ម', 'hotel.value': 'តម្លៃសមរម្យ', 'hotel.noRooms': 'មិនមានបន្ទប់ដែលត្រូវនឹងព័ត៌មាននេះទេ។', 'hotel.close': 'បិទ', 'hotel.backToHotels': 'ត្រឡប់ទៅសណ្ឋាគារ', 'hotel.amenities': 'សេវាកម្មសណ្ឋាគារ', 'hotel.checkIn': 'ចូលស្នាក់នៅ', 'hotel.checkOut': 'ចាកចេញ', 'hotel.roomOptions': 'ជ្រើសរើសបន្ទប់', 'hotel.noAmenities': 'មិនមានព័ត៌មានអំពីសេវាកម្មទេ។', 'hotel.roomsAvailable': 'មានបន្ទប់ {count}',
+    'hotel.payAtHotel': 'បង់ប្រាក់នៅសណ្ឋាគារ', 'hotel.viewRooms': 'មើលបន្ទប់', 'hotel.hideRooms': 'លាក់បន្ទប់', 'hotel.bookNow': 'កក់ឥឡូវ', 'hotel.night': '/ យប់', 'hotel.reviews': 'ការវាយតម្លៃ', 'hotel.freeCancel': 'លុបចោលឥតគិតថ្លៃ', 'hotel.bestPrice': 'តម្លៃល្អបំផុត', 'hotel.khmerOwned': 'អាជីវកម្មខ្មែរ', 'hotel.bookedToday': 'នាក់បានកក់សណ្ឋាគារនេះថ្ងៃនេះ', 'hotel.writeReview': 'សរសេរការវាយតម្លៃ', 'hotel.reviewName': 'ឈ្មោះរបស់អ្នក', 'hotel.reviewText': 'មតិយោបល់របស់អ្នក', 'hotel.submitReview': 'ផ្ញើការវាយតម្លៃ', 'hotel.cleanliness': 'អនាម័យ', 'hotel.location': 'ទីតាំង', 'hotel.openGoogleMaps': 'មើលលើ Google Maps', 'hotel.locationApproximate': 'Approximate area shown; please confirm the exact hotel address with the property before travel.', 'hotel.service': 'សេវាកម្ម', 'hotel.value': 'តម្លៃសមរម្យ', 'hotel.noRooms': 'មិនមានបន្ទប់ដែលត្រូវនឹងព័ត៌មាននេះទេ។', 'hotel.close': 'បិទ', 'hotel.backToHotels': 'ត្រឡប់ទៅសណ្ឋាគារ', 'hotel.amenities': 'សេវាកម្មសណ្ឋាគារ', 'hotel.checkIn': 'ចូលស្នាក់នៅ', 'hotel.checkOut': 'ចាកចេញ', 'hotel.roomOptions': 'ជ្រើសរើសបន្ទប់', 'hotel.noAmenities': 'មិនមានព័ត៌មានអំពីសេវាកម្មទេ។', 'hotel.roomsAvailable': 'មានបន្ទប់ {count}',
     'room.viewDetails': 'មើលព័ត៌មានបន្ទប់លម្អិត',
     'booking.noRoom': 'មិនទាន់ជ្រើសរើសបន្ទប់', 'booking.chooseDates': 'ជ្រើសរើសកាលបរិច្ឆេទ', 'booking.guestsHint': 'ចំនួនភ្ញៀវមិនអាចលើសចំណុះបន្ទប់បានទេ។', 'booking.addCalendar': 'បន្ថែមទៅប្រតិទិន', 'booking.print': 'បោះពុម្ពការកក់', 'booking.qr': 'QR កូដការកក់',
     'guestHint': 'ចំនួនភ្ញៀវមិនអាចលើសចំណុះបន្ទប់បានទេ។', 'guest.one': 'នាក់', 'guest.many': 'នាក់', 'edit.title': 'កែការកក់', 'roomModal.addTitle': 'បន្ថែមបន្ទប់', 'roomModal.editTitle': 'កែបន្ទប់', 'view.title': 'ព័ត៌មានលម្អិតការកក់',
-    'booking.yourStay': 'ការស្នាក់នៅរបស់អ្នក', 'booking.calculationLabel': 'ការគណនាតម្លៃ', 'booking.calculation': '{rate} × {count} {nights} = {total}', 'booking.oneNight': 'យប់', 'booking.manyNights': 'យប់', 'booking.demoNotice': 'ការកក់សាកល្បង · មិនទាន់បញ្ជាក់ជាមួយសណ្ឋាគារទេ', 'booking.confirmationNotice': 'បានផ្ញើសំណើកក់ទៅសេវាកម្ម។',
+    'booking.roomsAvailableForDates': 'មានបន្ទប់ទំនេរ {available} ក្នុងចំណោម {total} សម្រាប់ថ្ងៃនេះ', 'booking.chooseDatesToSeeAvailability': 'សូមជ្រើសរើសកាលបរិច្ឆេទ ដើម្បីមើលបន្ទប់ទំនេរ។', 'booking.noRoomsForDates': 'គ្មានបន្ទប់ទំនេរសម្រាប់កាលបរិច្ឆេទនេះទេ។', 'booking.available': 'ទំនេរ', 'booking.booked': 'បានកក់ហើយ', 'booking.selectRoom': 'ជ្រើសរើស', 'booking.selectedRoom': 'បានជ្រើសរើស', 'booking.availableAgain': 'ទំនេរវិញនៅ {date}', 'booking.roomBecameUnavailable': 'បន្ទប់ដែលអ្នកបានជ្រើសរើសមិនទំនេរសម្រាប់ថ្ងៃនេះទេ។ សូមជ្រើសរើសបន្ទប់ផ្សេង។', 'booking.chooseDatesFirst': 'សូមជ្រើសរើសកាលបរិច្ឆេទជាមុន', 'booking.yourStay': 'ការស្នាក់នៅរបស់អ្នក', 'booking.calculationLabel': 'ការគណនាតម្លៃ', 'booking.calculation': '{rate} × {count} {nights} = {total}', 'booking.oneNight': 'យប់', 'booking.manyNights': 'យប់', 'booking.demoNotice': 'ការកក់សាកល្បង · មិនទាន់បញ្ជាក់ជាមួយសណ្ឋាគារទេ', 'booking.confirmationNotice': 'បានផ្ញើសំណើកក់ទៅសេវាកម្ម។',
     'my.emailAddress': 'អាសយដ្ឋានអ៊ីមែល', 'my.lookupLabel': 'អ៊ីមែល ឬលេខកូដការកក់', 'partner.register': 'ចុះឈ្មោះសណ្ឋាគាររបស់អ្នក និងដាក់បង្ហាញនៅទូទាំងខេត្តកម្ពុជា។', 'partner.manage': 'គ្រប់គ្រងប្រភេទបន្ទប់ ចំណុះ តម្លៃ និងភាពទំនេរ។', 'partner.reservations': 'មើលការកក់ពីភ្ញៀវ Home Stay។', 'partner.comingSoon': 'ចុះឈ្មោះសណ្ឋាគារ — ឆាប់ៗនេះ', 'my.enterEmail': 'បញ្ចូលអាសយដ្ឋានអ៊ីមែលដើម្បីមើលការកក់របស់អ្នក។', 'common.revenueHint': 'ពីការស្នាក់នៅដែលបានបញ្ជាក់', 'common.icon': 'រូបតំណាង', 'common.optional': 'ស្រេចចិត្ត', 'common.amenitiesHint': 'បំបែកដោយក្បៀស', 'common.bookingDetails': 'ព័ត៌មានលម្អិតការកក់', 'filters.fourUp': '4★ ឡើងទៅ',
     'booking.dates': 'កាលបរិច្ឆេទ', 'booking.rate': 'តម្លៃ', 'booking.nights': 'ចំនួនយប់', 'booking.total': 'សរុប', 'booking.chooseRoom': '— ជ្រើសរើសបន្ទប់ —', 'booking.sleeps': 'ទទួលភ្ញៀវ', 'booking.copyCode': 'ចម្លងកូដ', 'booking.printReceipt': 'បោះពុម្ពបង្កាន់ដៃ', 'booking.codeCopied': 'បានចម្លងកូដការកក់។', 'booking.receiptTitle': 'បង្កាន់ដៃការកក់', 'booking.reference': 'លេខយោង', 'booking.bookingDate': 'កាលបរិច្ឆេទកក់', 'booking.guestDetails': 'ព័ត៌មានភ្ញៀវ', 'booking.stayDetails': 'ព័ត៌មានការស្នាក់នៅ', 'booking.checkIn': 'ថ្ងៃចូលស្នាក់នៅ', 'booking.checkOut': 'ថ្ងៃចាកចេញ', 'booking.roomType': 'ប្រភេទបន្ទប់', 'booking.priceBreakdown': 'ពត៌មានតម្លៃ', 'booking.nightlyRate': 'តម្លៃរាល់យប់', 'booking.totalDue': 'សរុបត្រូវបង់', 'booking.paymentMethod': 'វិធីបង់ប្រាក់', 'booking.receiptClose': 'បិទបង្កាន់ដៃ', 'common.hotel': 'សណ្ឋាគារ', 'common.hotels': 'សណ្ឋាគារ', 'common.booking': 'ការកក់', 'common.bookings': 'ការកក់', 'common.totalBookings': 'ការកក់សរុប', 'common.guest': 'ភ្ញៀវ', 'common.guests': 'ភ្ញៀវ', 'common.province': 'ខេត្ត', 'common.room': 'បន្ទប់', 'common.roomNumber': 'លេខបន្ទប់', 'common.roomPhoto': 'URL រូបភាពបន្ទប់', 'common.status': 'ស្ថានភាព', 'common.confirmed': 'បានបញ្ជាក់', 'common.cancelled': 'បានលុបចោល', 'common.view': 'មើល', 'common.edit': 'កែប្រែ', 'common.cancel': 'បោះបង់', 'common.delete': 'លុប', 'common.close': 'បិទ', 'common.save': 'រក្សាទុកការផ្លាស់ប្តូរ', 'common.addRoom': 'បន្ថែមបន្ទប់', 'common.saveRoom': 'រក្សាទុកបន្ទប់', 'common.totalUnits': 'ចំនួនបន្ទប់សរុប', 'common.roomPrice': 'តម្លៃ / យប់ (USD)', 'common.capacity': 'ចំណុះ', 'common.type': 'ប្រភេទ', 'common.name': 'ឈ្មោះ', 'common.email': 'អ៊ីមែល', 'common.total': 'សរុប', 'common.revenue': 'ចំណូលសរុប', 'common.inventory': 'បញ្ជីសណ្ឋាគារ', 'common.roomInventory': 'បញ្ជីបន្ទប់', 'common.breakdown': 'ស្ថិតិតាមខេត្ត', 'common.allBookings': 'ការកក់ទាំងអស់', 'common.confirmReservations': 'ការកក់ដែលបានបញ្ជាក់', 'common.approvedProperties': 'សណ្ឋាគារដែលបានអនុម័ត', 'common.provincesWithHotels': 'ខេត្តដែលមានសណ្ឋាគារ', 'common.records': 'កំណត់ត្រា', 'common.stars': 'ផ្កាយ', 'common.priceFrom': 'តម្លៃចាប់ពី', 'common.roomCount': 'ចំនួនបន្ទប់', 'common.actions': 'សកម្មភាព', 'common.id': 'លេខសម្គាល់', 'common.dates': 'កាលបរិច្ឆេទ', 'common.statusLabel': 'ស្ថានភាព', 'common.areYouSure': 'តើអ្នកប្រាកដឬទេ?', 'common.confirm': 'បញ្ជាក់', 'common.cancelAction': 'បោះបង់', 'common.amenities': 'សេវាកម្ម', 'common.comingBackend': 'នឹងមានជាមួយផ្នែក Backend', 'common.storageRooms': 'មិនអាចប្រើឃ្លាំងបានទេ — បន្ទប់នឹងមិនត្រូវបានរក្សាទុក។', 'common.storageBookings': 'មិនអាចប្រើឃ្លាំងបានទេ — ការកក់នឹងមិនត្រូវបានរក្សាទុក។',
     'regions.All': 'ទាំងអស់', 'regions.Central': 'កណ្តាល', 'regions.Northwest': 'ពាយ័ព្យ', 'regions.Northeast': 'ឦសាន', 'regions.West': 'ខាងលិច', 'regions.South': 'ខាងត្បូង', 'regions.Southeast': 'អាគ្នេយ៍', 'regions.Southwest': 'និរតី', 'regions.North': 'ខាងជើង',
-    'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com ឬ KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'Wi-Fi ឥតគិតថ្លៃ, អាហារពេលព្រឹក', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ប្រណីត', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
+    'placeholder.name': 'ឧ. សុខា ចាន់', 'placeholder.email': 'you@example.com', 'placeholder.lookup': 'you@example.com ឬ KH-2026-1234', 'placeholder.phone': '+855 12 345 678', 'placeholder.amenities': 'វ៉ាយហ្វាយឥតគិតថ្លៃ, មានអាហារពេលព្រឹក', 'placeholder.photoUrl': 'https://example.com/room.jpg', 'footer.location': 'ភ្នំពេញ ប្រទេសកម្ពុជា', 'footer.disclaimer': 'គំរូសាកល្បង — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករករបស់អ្នក។', 'room.single': 'បន្ទប់គ្រែ១', 'room.double': 'បន្ទប់គ្រែ២', 'room.deluxe': 'បន្ទប់ប្រណីត', 'room.suite': 'ឈុតបន្ទប់', 'room.family': 'បន្ទប់គ្រួសារ',
     'room.descriptionLabel': 'ពណ៌នាបន្ទប់', 'room.descriptionPlaceholder': 'ពណ៌នាទិដ្ឋភាពក្នុងបន្ទប់ ទិដ្ឋភាពបែរមុខ និងបរិយាកាសក្រៅបន្ទប់។', 'room.descriptionTitle': 'ពណ៌នាបន្ទប់ និងទិដ្ឋភាព',
     'empty.hotels': 'មិនមានសណ្ឋាគារដែលត្រូវនឹងតម្រងទេ។ សូមសាកល្បងជ្រើសខេត្តផ្សេង ឬសម្អាតតម្រង។', 'empty.bookings': 'មិនមានការកក់សម្រាប់អ៊ីមែលនេះទេ។', 'empty.admin': 'មិនទាន់មានការកក់ទេ។',
     'validation.searchDates': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ និងថ្ងៃចាកចេញ។', 'validation.past': 'ថ្ងៃចូលស្នាក់នៅមិនអាចជាថ្ងៃកន្លងផុតបានទេ។', 'validation.checkout': 'ថ្ងៃចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ។', 'validation.room': 'សូមជ្រើសរើសបន្ទប់។', 'validation.name': 'ឈ្មោះពេញត្រូវមានយ៉ាងតិច ៣ តួអក្សរ។', 'validation.email': 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ។', 'validation.password': 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។', 'validation.phone': 'សូមបញ្ចូលលេខទូរស័ព្ទដែលត្រឹមត្រូវ។', 'validation.selectCheckin': 'សូមជ្រើសរើសថ្ងៃចូលស្នាក់នៅ។', 'validation.selectCheckout': 'សូមជ្រើសរើសថ្ងៃចាកចេញ។', 'validation.guests': 'សូមជ្រើសរើសភ្ញៀវយ៉ាងតិច ១ នាក់។', 'validation.conflict': 'បន្ទប់នេះត្រូវបានកក់រួចហើយនៅកាលបរិច្ឆេទនេះ។', 'validation.fix': 'សូមកែតម្រូវ', 'validation.items': 'ចំណុច',
@@ -223,10 +224,10 @@ const I18N = {
   function loggedInPartnerName() {
     const email = getAuthEmail('partner');
     const partner = state.partners.find(item => String(item.email || '').toLowerCase() === email && item.demo);
-    return partner?.partnerName || (email === 'partner@homestay.com' ? 'Demo Partner' : email.split('@')[0]);
+    return partner?.partnerName || (email === 'partner@homestay.com' ? 'Sokha Chenda' : email.split('@')[0]);
   }
   function partnerIdentityName(email) {
-    if (email === DEMO_PARTNER_ACCOUNTS[0].email) return 'Demo Partner';
+    if (email === DEMO_PARTNER_ACCOUNTS[0].email) return 'Sokha Chenda';
     try {
       const apiUser = JSON.parse(localStorage.getItem('khmerstay_api_user') || '{}');
       if (apiUser.email === email && apiUser.name) return apiUser.name;
@@ -297,7 +298,7 @@ const I18N = {
   }
 
 const DEFAULT_PROVINCES = [
-  ['pp', 'ភ្នំពេញ', 'Phnom Penh', 'Central', 'The capital blends culture, history and riverside life', '🏙️'], ['si', 'សៀមរាប', 'Siem Reap', 'Northwest', 'The gateway to Angkor and northern heritage', '🛕'], ['ba', 'បាត់ដំបង', 'Battambang', 'Northwest', 'A relaxed province known for rice fields and art', '🌾'], ['po', 'ប៉ៃលិន', 'Pailin', 'Northwest', 'A small hillside province rich in gems and forests', '💎'], ['bd', 'បន្ទាយមានជ័យ', 'Banteay Meanchey', 'Northwest', 'A northern province beside Thai border markets', '🛤️'], ['od', 'ឧត្តរមានជ័យ', 'Oddar Meanchey', 'North', 'A remote northern region of temples and forest', '⛰️'], ['pr', 'ព្រះវិហារ', 'Preah Vihear', 'North', 'Mountain temples overlook Cambodia and beyond', '🏯'], ['sr', 'ស្ទឹងត្រែង', 'Stung Treng', 'Northeast', 'A Mekong province of islands and waterfalls', '🏞️'], ['rk', 'រតនគិរី', 'Ratanakiri', 'Northeast', 'Volcanic landscapes and Indigenous culture await', '🌋'], ['mk', 'មណ្ឌលគិរី', 'Mondulkiri', 'Northeast', 'Cool hills, forests and elephants define the province', '🐘'], ['kr', 'ក្រចេះ', 'Kratie', 'Northeast', 'The Mekong is home to rare freshwater dolphins', '🐬'], ['kp', 'កំពង់ធំ', 'Kampong Thom', 'Central', 'Ancient Sambor Prei Kuk lies among green plains', '🏛️'], ['kc', 'កំពង់ចាម', 'Kampong Cham', 'Central', 'A quiet Mekong province of orchards and farms', '🌿'], ['ks', 'កំពង់ស្ពឺ', 'Kampong Speu', 'Central', 'Mountains and pepper farms surround the province', '⛰️'], ['kk', 'កណ្ដាល', 'Kandal', 'Central', 'Riverside communities circle Phnom Penh', '🌊'], ['tb', 'ត្បូងឃ្មុំ', 'Tbong Khmum', 'Southeast', 'Eastern plantations and farms shape the landscape', '🌱'], ['sv', 'ស្វាយរៀង', 'Svay Rieng', 'Southeast', 'Cambodia is an eastern gateway that is green and peaceful', '🚜'], ['pv', 'ព្រៃវែង', 'Prey Veng', 'Southeast', 'A rural Mekong province of rivers and villages', '🌾'], ['ka', 'កំពត', 'Kampot', 'South', 'Pepper hills meet the river and sea', '🌊'], ['ke', 'កែប', 'Kep', 'South', 'Tiny Kep is famous for crab and quiet beaches', '🦀'], ['tk', 'តាកែវ', 'Takeo', 'South', 'A historic province of temples and rice fields', '🏺'], ['kh', 'កោះកុង', 'Koh Kong', 'Southwest', 'Rainforests, islands and waterfalls meet the coast', '🏝️'], ['ps', 'ព្រះសីហនុ', 'Preah Sihanouk', 'Southwest', 'Cambodia beaches and islands face the Gulf', '🏖️'], ['kt', 'កំពង់ឆ្នាំង', 'Kampong Chhnang', 'West', 'Lakeside pottery and floating villages fill the province', '🏺'], ['pu', 'ពោធិ៍សាត់', 'Pursat', 'West', 'Cardamom foothills shelter forests and waterfalls', '🌲']
+  ['pp', 'ភ្នំពេញ', 'Phnom Penh', 'Central', 'The capital blends culture, history and riverside life', './images/icons/visual.svg'], ['si', 'សៀមរាប', 'Siem Reap', 'Northwest', 'The gateway to Angkor and northern heritage', './images/icons/visual.svg'], ['ba', 'បាត់ដំបង', 'Battambang', 'Northwest', 'A relaxed province known for rice fields and art', './images/icons/visual.svg'], ['po', 'ប៉ៃលិន', 'Pailin', 'Northwest', 'A small hillside province rich in gems and forests', './images/icons/visual.svg'], ['bd', 'បន្ទាយមានជ័យ', 'Banteay Meanchey', 'Northwest', 'A northern province beside Thai border markets', './images/icons/visual.svg'], ['od', 'ឧត្តរមានជ័យ', 'Oddar Meanchey', 'North', 'A remote northern region of temples and forest', './images/icons/visual.svg'], ['pr', 'ព្រះវិហារ', 'Preah Vihear', 'North', 'Mountain temples overlook Cambodia and beyond', './images/icons/visual.svg'], ['sr', 'ស្ទឹងត្រែង', 'Stung Treng', 'Northeast', 'A Mekong province of islands and waterfalls', './images/icons/visual.svg'], ['rk', 'រតនគិរី', 'Ratanakiri', 'Northeast', 'Volcanic landscapes and Indigenous culture await', './images/icons/visual.svg'], ['mk', 'មណ្ឌលគិរី', 'Mondulkiri', 'Northeast', 'Cool hills, forests and elephants define the province', './images/icons/visual.svg'], ['kr', 'ក្រចេះ', 'Kratie', 'Northeast', 'The Mekong is home to rare freshwater dolphins', './images/icons/visual.svg'], ['kp', 'កំពង់ធំ', 'Kampong Thom', 'Central', 'Ancient Sambor Prei Kuk lies among green plains', './images/icons/visual.svg'], ['kc', 'កំពង់ចាម', 'Kampong Cham', 'Central', 'A quiet Mekong province of orchards and farms', './images/icons/visual.svg'], ['ks', 'កំពង់ស្ពឺ', 'Kampong Speu', 'Central', 'Mountains and pepper farms surround the province', './images/icons/visual.svg'], ['kk', 'កណ្ដាល', 'Kandal', 'Central', 'Riverside communities circle Phnom Penh', './images/icons/visual.svg'], ['tb', 'ត្បូងឃ្មុំ', 'Tbong Khmum', 'Southeast', 'Eastern plantations and farms shape the landscape', './images/icons/visual.svg'], ['sv', 'ស្វាយរៀង', 'Svay Rieng', 'Southeast', 'Cambodia is an eastern gateway that is green and peaceful', './images/icons/visual.svg'], ['pv', 'ព្រៃវែង', 'Prey Veng', 'Southeast', 'A rural Mekong province of rivers and villages', './images/icons/visual.svg'], ['ka', 'កំពត', 'Kampot', 'South', 'Pepper hills meet the river and sea', './images/icons/visual.svg'], ['ke', 'កែប', 'Kep', 'South', 'Tiny Kep is famous for crab and quiet beaches', './images/icons/visual.svg'], ['tk', 'តាកែវ', 'Takeo', 'South', 'A historic province of temples and rice fields', './images/icons/visual.svg'], ['kh', 'កោះកុង', 'Koh Kong', 'Southwest', 'Rainforests, islands and waterfalls meet the coast', './images/icons/visual.svg'], ['ps', 'ព្រះសីហនុ', 'Preah Sihanouk', 'Southwest', 'Cambodia beaches and islands face the Gulf', './images/icons/visual.svg'], ['kt', 'កំពង់ឆ្នាំង', 'Kampong Chhnang', 'West', 'Lakeside pottery and floating villages fill the province', './images/icons/visual.svg'], ['pu', 'ពោធិ៍សាត់', 'Pursat', 'West', 'Cardamom foothills shelter forests and waterfalls', './images/icons/visual.svg']
 ].map(([id, nameKh, nameEn, region, description, emoji]) => ({ id, nameKh, nameEn, region, description, emoji }));
 
 /* ---------------------------------------------------------
@@ -333,62 +334,128 @@ const PROVINCE_IMAGES = {
   pu: 'https://cambodia.thajsko.com/wp-content/uploads/Pursat-02.jpg'
 };
 
+// Seed hotels are demo properties. Coordinates identify their listed town or
+// neighborhood area; they are not verified door-level hotel locations.
+const DEFAULT_HOTEL_LOCATIONS = {
+  h1: { address: '132 Preah Monivong Boulevard (93), Phnom Penh, Cambodia', landmarkDistance: 'Approx. 270 m from Central Market', latitude: 11.56979, longitude: 104.91865 },
+  h2: { address: 'Norodom Boulevard, Phnom Penh, Cambodia', landmarkDistance: 'Approx. 0.8 km from Independence Monument', latitude: 11.5565, longitude: 104.9275 },
+  h3: { address: 'Wat Bo Road, Siem Reap, Cambodia', landmarkDistance: 'Approx. 1.2 km from Old Market', latitude: 13.356, longitude: 103.862 },
+  h4: { address: 'Sivatha Boulevard, Siem Reap, Cambodia', landmarkDistance: 'Approx. 0.5 km from Pub Street', latitude: 13.357, longitude: 103.856 },
+  h5: { address: 'Riverside Road, Kampot, Cambodia', landmarkDistance: 'Approx. 0.3 km from Kampot Riverside', latitude: 10.61028, longitude: 104.18139 },
+  h6: { address: 'Crab Market Road, Kep, Cambodia', landmarkDistance: 'Approx. 0.2 km from Kep Crab Market', latitude: 10.48278, longitude: 104.31667 },
+  h7: { address: 'Ochheuteal Street, Sihanoukville, Cambodia', landmarkDistance: 'Approx. 1 km from Ochheuteal Beach', latitude: 10.63583, longitude: 103.50167 },
+  h8: { address: 'Street 1, Battambang, Cambodia', landmarkDistance: 'Approx. 0.6 km from Battambang Central Market', latitude: 13.10278, longitude: 103.19833 },
+  h9: { address: 'Phnom Yat Road, Pailin, Cambodia', landmarkDistance: 'Approx. 0.7 km from Pailin town center', latitude: 12.84889, longitude: 102.60917 },
+  h10: { address: 'National Road 5, Serei Saophoan, Cambodia', landmarkDistance: 'Approx. 0.4 km from Serei Saophoan Market', latitude: 13.58583, longitude: 102.97361 },
+  h11: { address: 'National Road 68, Samraong, Cambodia', landmarkDistance: 'Approx. 0.8 km from Samraong town center', latitude: 14.18167, longitude: 103.5175 },
+  h12: { address: 'National Road 62, Tbaeng Meanchey, Cambodia', landmarkDistance: 'Approx. 0.8 km from Tbaeng Meanchey Market', latitude: 13.80722, longitude: 104.98056 },
+  h13: { address: 'Riverside Road, Stung Treng, Cambodia', landmarkDistance: 'Approx. 0.5 km from Stung Treng Riverside', latitude: 13.52583, longitude: 105.96833 },
+  h14: { address: 'Yeak Laom Road, Banlung, Cambodia', landmarkDistance: 'Approx. 5 km from Yeak Laom Lake', latitude: 13.73944, longitude: 106.98722 },
+  h15: { address: 'Sen Monorom town center, Cambodia', landmarkDistance: 'Approx. 1 km from Sen Monorom Market', latitude: 12.45583, longitude: 107.18806 },
+  h16: { address: 'Preah Soramarith Street, Kratie City, Cambodia', landmarkDistance: 'Near the Mekong Riverside', latitude: 12.4914, longitude: 106.0159 },
+  h17: { address: 'National Road #6, Phum Balang Khang Lech, Sangkat Damrei Choan Khla, Krong Steung Saen, Kampong Thom, Cambodia', landmarkDistance: 'Approx. 33 km from Sambor Prei Kuk', latitude: 12.687939, longitude: 104.899191 },
+  h18: { address: 'Mekong Road, Kampong Cham, Cambodia', landmarkDistance: 'Approx. 1 km from Koh Pen ferry', latitude: 11.99333, longitude: 105.464 },
+  h19: { address: 'National Road 4, Chbar Mon, Cambodia', landmarkDistance: 'Approx. 0.5 km from Chbar Mon Market', latitude: 11.45333, longitude: 104.52083 },
+  h20: { address: 'National Road 21, Ta Khmau, Cambodia', landmarkDistance: 'Approx. 1 km from Ta Khmau Riverside', latitude: 11.48333, longitude: 104.95 },
+  h21: { address: 'National Road 7, Suong, Cambodia', landmarkDistance: 'Approx. 0.5 km from Suong Market', latitude: 11.91167, longitude: 105.65833 },
+  h22: { address: 'National Road 1, Svay Rieng, Cambodia', landmarkDistance: 'Approx. 0.6 km from Svay Rieng Market', latitude: 11.08778, longitude: 105.79944 },
+  h23: { address: 'National Road 11, Prey Veng, Cambodia', landmarkDistance: 'Approx. 0.5 km from Prey Veng Market', latitude: 11.48694, longitude: 105.32528 },
+  h24: { address: 'National Road 2, Doun Kaev, Takeo, Cambodia', landmarkDistance: 'Approx. 0.8 km from Doun Kaev Market', latitude: 10.99083, longitude: 104.785 },
+  h25: { address: 'National Road 48, Koh Kong, Cambodia', landmarkDistance: 'Approx. 1 km from Koh Kong Riverside', latitude: 11.61528, longitude: 102.98389 },
+  h26: { address: 'National Road 5, Kampong Chhnang, Cambodia', landmarkDistance: 'Approx. 1 km from Kampong Chhnang Market', latitude: 12.25, longitude: 104.66667 },
+  h27: { address: 'National Road 5, Pursat, Cambodia', landmarkDistance: 'Approx. 0.5 km from Pursat Riverside', latitude: 12.53889, longitude: 103.91917 }
+};
+Object.values(DEFAULT_HOTEL_LOCATIONS).forEach(location => {
+  location.mapQuery = location.address;
+});
+const DEFAULT_HOTEL_MAP_QUERIES = {
+  h1: 'Aurea Central Hotel, Phnom Penh, Cambodia',
+  h2: 'Somerset Norodom Phnom Penh, Cambodia',
+  h3: 'Serey Garden Retreat, Siem Reap, Cambodia',
+  h4: 'Sokha Angkor Resort, Siem Reap, Cambodia',
+  h5: 'Kampot Riverfront Boutique, Kampot, Cambodia',
+  h6: 'Kep Bay Hotel & Resort, Kep, Cambodia',
+  h7: 'Ream YoHo Resort, Sihanoukville, Cambodia',
+  h8: 'The Sanctuary Villa Battambang, Cambodia',
+  h9: 'Memoria Palace & Resort, Pailin, Cambodia',
+  h10: 'Pyramid Hotel & Spa, Serei Saophoan, Cambodia',
+  h11: 'Choranay Inn, Samraong, Oddar Meanchey, Cambodia',
+  h12: 'Sokha Home Guesthouse, Krong Preah Vihear, Cambodia',
+  h13: 'Stung Treng Resort, Stung Treng, Cambodia',
+  h14: 'Yeak Loam Hotel, Banlung, Ratanakiri, Cambodia',
+  h15: 'Pidoma Resort by EHM, Senmonorom, Mondulkiri, Cambodia',
+  h16: 'Mekong Dolphin Hotel, Kratie, Cambodia',
+  h17: 'Glorious Hotel & Spa, Kampong Thom, Cambodia',
+  h18: 'LBN Asian Hotel, Kampong Cham, Cambodia',
+  h19: 'Palm River Hotel, Chbar Mon, Kampong Speu, Cambodia',
+  h20: 'Villa Minou Ta Khmau, Kandal, Cambodia',
+  h21: 'Suong Town, Tboung Khmum, Cambodia',
+  h22: 'Waikor Hotel, Svay Rieng, Cambodia',
+  h23: 'Daily Prey Veng Guest House, Prey Veng, Cambodia',
+  h24: 'Alice Villa Hotel, Doun Kaev, Takeo, Cambodia',
+  h25: 'Koh Kong Resort, Koh Kong, Cambodia',
+  h26: 'Sovannaphum Hotel, Kampong Chhnang, Cambodia',
+  h27: 'Pursat Riverside Hotel & Spa, Pursat, Cambodia'
+};
+Object.entries(DEFAULT_HOTEL_MAP_QUERIES).forEach(([id, mapQuery]) => {
+  DEFAULT_HOTEL_LOCATIONS[id].mapQuery = mapQuery;
+});
+
 const EXTRA_PROVINCE_HOTELS = [
-  ['h9', 'po', 'Pailin Gem Valley Lodge', 'A quiet hillside stay close to Pailin town.', 3, 42, '💎', 'Phnom Yat Road, Pailin', '+855 55 000 009', 'approved'],
-  ['h10', 'bd', 'Banteay Meanchey Garden Inn', 'Comfortable rooms near the province’s lively border markets.', 3, 38, '🛤️', 'National Road 5, Serei Saophoan', '+855 54 000 010', 'approved'],
-  ['h11', 'od', 'Oddar Meanchey Forest Lodge', 'A peaceful base for exploring northern temples and forests.', 3, 40, '⛰️', 'National Road 68, Samraong', '+855 65 000 011', 'approved'],
-  ['h12', 'pr', 'Preah Vihear Temple View', 'A restful mountain stay near the province’s historic temples.', 4, 45, '🏯', 'National Road 62, Tbaeng Meanchey', '+855 64 000 012', 'approved'],
-  ['h13', 'sr', 'Stung Treng Mekong Inn', 'Relax by the Mekong and discover nearby river islands.', 3, 43, '🏞️', 'Riverside Road, Stung Treng', '+855 74 000 013', 'approved'],
-  ['h14', 'rk', 'Ratanakiri Volcanic Lake Resort', 'A nature-inspired stay close to the highland landscapes.', 4, 58, '🌋', 'Yeak Laom Road, Banlung', '+855 75 000 014', 'approved'],
-  ['h15', 'mk', 'Mondulkiri Highland Lodge', 'A cool-climate retreat surrounded by forested hills.', 4, 62, '🐘', 'Sen Monorom Hill Road', '+855 76 000 015', 'approved'],
-  ['h16', 'kr', 'Kratie Dolphin Riverside Hotel', 'A welcoming riverside stay near the Mekong dolphin route.', 3, 49, '🐬', 'Mekong Road, Kratie', '+855 72 000 016', 'approved'],
-  ['h17', 'kp', 'Kampong Thom Heritage Stay', 'Discover local history from this comfortable central base.', 3, 39, '🏛️', 'National Road 6, Kampong Thom', '+855 62 000 017', 'approved'],
-  ['h18', 'kc', 'Kampong Cham Mekong Garden', 'A leafy stay close to the river and local orchards.', 3, 41, '🌿', 'Mekong Road, Kampong Cham', '+855 42 000 018', 'approved'],
-  ['h19', 'ks', 'Kampong Speu Mountain Resort', 'A relaxed getaway with easy access to nearby mountain trails.', 4, 48, '⛰️', 'National Road 4, Chbar Mon', '+855 25 000 019', 'approved'],
-  ['h20', 'kk', 'Kandal Riverside Inn', 'A convenient riverside base just outside the capital.', 3, 44, '🌊', 'National Road 21, Takhmao', '+855 23 000 020', 'approved'],
-  ['h21', 'tb', 'Tbong Khmum Plantation Stay', 'A simple, welcoming stay among eastern plantations.', 3, 36, '🌱', 'National Road 7, Suong', '+855 42 000 021', 'approved'],
-  ['h22', 'sv', 'Svay Rieng Green Gateway', 'Comfortable rooms in a peaceful eastern gateway town.', 3, 37, '🚜', 'National Road 1, Svay Rieng', '+855 44 000 022', 'approved'],
-  ['h23', 'pv', 'Prey Veng Mekong View Lodge', 'A calm countryside stay close to riverside communities.', 3, 35, '🌾', 'National Road 11, Prey Veng', '+855 43 000 023', 'approved'],
-  ['h24', 'tk', 'Takeo Ancient Temple Inn', 'Explore historic temples from this friendly provincial stay.', 3, 40, '🏺', 'National Road 2, Doun Kaev', '+855 32 000 024', 'approved'],
-  ['h25', 'kh', 'Koh Kong Rainforest Bay Resort', 'A coastal retreat between rainforest and the Gulf.', 4, 66, '🏝️', 'National Road 48, Koh Kong', '+855 35 000 025', 'approved'],
-  ['h26', 'kt', 'Kampong Chhnang Lakeside Hotel', 'A relaxed lakeside stop near pottery villages and floating homes.', 3, 39, '🏺', 'National Road 5, Kampong Chhnang', '+855 26 000 026', 'approved'],
-  ['h27', 'pu', 'Pursat Cardamom Retreat', 'A nature-focused stay near the Cardamom foothills.', 3, 47, '🌲', 'National Road 5, Pursat', '+855 52 000 027', 'approved']
-].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status }));
+  ['h9', 'po', 'Pailin Gem Valley Lodge', 'A welcoming hillside lodge with easy access to Pailin’s gem markets and forest trails.', 3, 42, './images/icons/visual.svg', 'Phnom Yat Road, Pailin', '+855 55 000 009', 'approved'],
+  ['h10', 'bd', 'Grand Serei Saophoan Hotel', 'A comfortable city hotel near Serei Saophoan’s markets and regional transport links.', 3, 38, './images/icons/visual.svg', 'National Road 5, Serei Saophoan', '+855 54 000 010', 'approved'],
+  ['h11', 'od', 'Dangrek Canopy Retreat', 'A quiet forest retreat for guests exploring the Dangrek foothills and northern temples.', 3, 40, './images/icons/visual.svg', 'National Road 68, Samraong', '+855 65 000 011', 'approved'],
+  ['h12', 'pr', 'Preah Vihear Heritage Lodge', 'A refined highland base for visiting the province’s historic temples and countryside.', 4, 45, './images/icons/visual.svg', 'National Road 62, Tbaeng Meanchey', '+855 64 000 012', 'approved'],
+  ['h13', 'sr', 'Mekong Veranda Riverside Lodge', 'Settle beside the Mekong and explore Stung Treng’s river islands and waterfalls.', 3, 43, './images/icons/visual.svg', 'Riverside Road, Stung Treng', '+855 74 000 013', 'approved'],
+  ['h14', 'rk', 'Yeak Laom Highlands Resort', 'A nature-led highland escape within reach of Yeak Laom Lake and Banlung.', 4, 58, './images/icons/visual.svg', 'Yeak Laom Road, Banlung', '+855 75 000 014', 'approved'],
+  ['h15', 'mk', 'Mondulkiri Highland Lodge', 'A cool-climate retreat with forested hill views near Sen Monorom.', 4, 62, './images/icons/visual.svg', 'Sen Monorom Hill Road', '+855 76 000 015', 'approved'],
+  ['h16', 'kr', 'Mekong Dolphin Hotel', 'A relaxed riverside lodge for exploring the Mekong and its dolphin habitat.', 3, 49, './images/icons/visual.svg', 'Preah Soramarith Street, Kratie City, Cambodia', '+855 72 000 016', 'approved'],
+  ['h17', 'kp', 'Glorious Hotel & Spa', 'A gracious countryside stay within reach of Sambor Prei Kuk’s historic temple complex.', 3, 39, './images/icons/visual.svg', 'National Road #6, Kampong Thom, Cambodia', '+855 62 000 017', 'approved'],
+  ['h18', 'kc', 'Koh Pen Riverside Retreat', 'A leafy riverside retreat near Kampong Cham’s orchards and Koh Pen island.', 3, 41, './images/icons/visual.svg', 'Mekong Road, Kampong Cham', '+855 42 000 018', 'approved'],
+  ['h19', 'ks', 'Kampong Speu Mountain Resort', 'A relaxed mountain escape with convenient access to local trails and countryside.', 4, 48, './images/icons/visual.svg', 'National Road 4, Chbar Mon', '+855 25 000 019', 'approved'],
+  ['h20', 'kk', 'Bassac Garden Riverside Hotel', 'A polished riverside base in Takhmao, close to Phnom Penh and the Bassac River.', 3, 44, './images/icons/visual.svg', 'National Road 21, Takhmao', '+855 23 000 020', 'approved'],
+  ['h21', 'tb', 'Suong Palm Grove Resort', 'A welcoming resort in Suong, set among the quiet landscapes of eastern Cambodia.', 3, 36, './images/icons/visual.svg', 'National Road 7, Suong', '+855 42 000 021', 'approved'],
+  ['h22', 'sv', 'Emerald Gate Hotel, Svay Rieng', 'A comfortable, well-appointed stay near Svay Rieng’s town centre and eastern border routes.', 3, 37, './images/icons/visual.svg', 'National Road 1, Svay Rieng', '+855 44 000 022', 'approved'],
+  ['h23', 'pv', 'Bassac Meadow Lodge', 'A restful countryside lodge near Prey Veng’s riverside communities and open farmland.', 3, 35, './images/icons/visual.svg', 'National Road 11, Prey Veng', '+855 43 000 023', 'approved'],
+  ['h24', 'tk', 'Angkor Borei Heritage House', 'A welcoming heritage stay for discovering Takeo’s ancient sites and rural landscapes.', 3, 40, './images/icons/visual.svg', 'National Road 2, Doun Kaev', '+855 32 000 024', 'approved'],
+  ['h25', 'kh', 'Koh Kong Rainforest Bay Resort', 'A coastal retreat between the Cardamom rainforest and the Gulf of Thailand.', 4, 66, './images/icons/visual.svg', 'National Road 48, Koh Kong', '+855 35 000 025', 'approved'],
+  ['h26', 'kt', 'Tonle Sap Artisan Riverside Hotel', 'A relaxed riverside hotel near Kampong Chhnang’s pottery workshops and floating villages.', 3, 39, './images/icons/visual.svg', 'National Road 5, Kampong Chhnang', '+855 26 000 026', 'approved'],
+  ['h27', 'pu', 'Cardamom Foothills Retreat', 'A nature-focused retreat near the Cardamom foothills, forests and waterfalls of Pursat.', 3, 47, './images/icons/visual.svg', 'National Road 5, Pursat', '+855 52 000 027', 'approved']
+].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status, ...DEFAULT_HOTEL_LOCATIONS[id] }));
 
 const DEFAULT_HOTELS = [
-  ['h1', 'pp', 'Aurora Phnom Penh', 'Elegant comfort beside the Tonle Sap riverfront.', 5, 58, '🌆', '12 Riverside Avenue, Phnom Penh', '+855 23 000 001', 'approved'],
-  ['h2', 'pp', 'Royal Khmer Hotel', 'Modern rooms and Khmer dining in the capital.', 4, 72, '🏨', 'Norodom Boulevard, Phnom Penh', '+855 23 000 002', 'approved'],
-  ['h3', 'si', 'Angkor Garden Palace', 'A peaceful base for temples and old-market adventures.', 5, 85, '🛕', 'Wat Bo Road, Siem Reap', '+855 63 000 003', 'approved'],
-  ['h4', 'si', 'Sokha Angkor Inn', 'Friendly boutique hospitality near the night market.', 3, 48, '🌺', 'Pokambor Avenue, Siem Reap', '+855 63 000 004', 'approved'],
-  ['h5', 'ka', 'Kampot Riverside Lodge', 'Relaxed river views and classic Cambodian charm.', 4, 55, '🌿', 'Riverside Road, Kampot', '+855 33 000 005', 'approved'],
-  ['h6', 'ke', 'Kep Crab Breeze', 'Coastal rooms steps from the seafood pier.', 3, 62, '🦀', 'Ocean Road, Kep', '+855 36 000 006', 'approved'],
-  ['h7', 'ps', 'Sihanouk Bay Resort', 'Island-style suites beside the warm Gulf coast.', 5, 110, '🏖️', 'Serendipity Road, Sihanoukville', '+855 34 000 007', 'approved'],
-  ['h8', 'ba', 'Battambang Heritage House', 'A heritage-inspired stay in the Battambang arts district.', 4, 46, '🎭', 'Street 1, Battambang', '+855 53 000 008', 'approved']
-].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status })).concat(EXTRA_PROVINCE_HOTELS);
-
+  ['h1', 'pp', 'Aurea Central Hotel', 'An elegant riverside address with considered service and sweeping Tonle Sap views.', 5, 58, './images/icons/visual.svg', '132 Preah Monivong Boulevard (93), Phnom Penh, Cambodia', '+855 23 000 001', 'approved'],
+  ['h2', 'pp', 'Norodom Grand Hotel', 'Contemporary rooms, thoughtful Khmer dining and a central Phnom Penh address.', 4, 72, './images/icons/visual.svg', 'Norodom Boulevard, Phnom Penh', '+855 23 000 002', 'approved'],
+  ['h3', 'si', 'Angkor Serey Garden Retreat', 'A tranquil garden retreat with convenient access to Angkor and Siem Reap’s old market.', 5, 85, './images/icons/visual.svg', 'Wat Bo Road, Siem Reap', '+855 63 000 003', 'approved'],
+  ['h4', 'si', 'Sokha Angkor Boutique Hotel', 'Warm boutique hospitality in a convenient location near Siem Reap’s night market.', 3, 48, './images/icons/visual.svg', 'Pokambor Avenue, Siem Reap', '+855 63 000 004', 'approved'],
+  ['h5', 'ka', 'Kampot Pepper & River House', 'A characterful riverside stay inspired by Kampot’s celebrated pepper and colonial charm.', 4, 55, './images/icons/visual.svg', 'Riverside Road, Kampot', '+855 33 000 005', 'approved'],
+  ['h6', 'ke', 'Kep Shoreline Retreat', 'A relaxed coastal lodge near Kep’s seafood market and quiet Gulf shoreline.', 3, 62, './images/icons/visual.svg', 'Ocean Road, Kep', '+855 36 000 006', 'approved'],
+  ['h7', 'ps', 'Ream Bay Resort & Spa', 'A coastal resort with spacious suites and an easy connection to the islands and Gulf.', 5, 110, './images/icons/visual.svg', 'Serendipity Road, Sihanoukville', '+855 34 000 007', 'approved'],
+  ['h8', 'ba', 'Battambang Heritage House', 'A gracious heritage stay in the heart of Battambang’s art and architecture district.', 4, 46, './images/icons/visual.svg', 'Street 1, Battambang', '+855 53 000 008', 'approved']
+].map(([id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status]) => ({ id, provinceId, name, description, starRating, priceFrom, emoji, address, phone, status, ...DEFAULT_HOTEL_LOCATIONS[id] })).concat(EXTRA_PROVINCE_HOTELS);
 const HOTEL_PHOTOS = {
   h1: { cover: './assets/images/hotels/h1.jpg', room: '' },
   h2: { cover: './assets/images/hotels/h2.jpg', room: '' },
   h3: { cover: './assets/images/hotels/h3.jpg', room: '' },
-  h4: { cover: './assets/images/hotels/h4.jpg', room: '' },
+  h4: { cover: './assets/images/hotels/sokha-angkor-inn.jpg', room: '' },
   h5: { cover: './assets/images/hotels/h5.jpg', room: '' },
   h6: { cover: './assets/images/hotels/h6.jpg', room: '' },
   h7: { cover: './assets/images/hotels/h7.jpg', room: '' },
-  h8: { cover: './assets/images/hotels/h8.jpg', room: '' },
-  h9: { cover: './assets/images/hotels/h9.jpg', room: '' },
+  h8: { cover: './assets/images/hotels/battambang-heritage-house.png', room: '' },
+  h9: { cover: './assets/images/hotels/pailin-gem-valley-lodge.jpg', room: '' },
   h10: { cover: './assets/images/hotels/h10.jpg', room: '' },
   h11: { cover: './assets/images/hotels/h11.jpg', room: '' },
   h12: { cover: './assets/images/hotels/h12.jpg', room: '' },
-  h13: { cover: './assets/images/hotels/h13.jpg', room: '' },
+  h13: { cover: './assets/images/hotels/stung-treng-mekong-inn.jpg', room: '' },
   h14: { cover: './assets/images/hotels/h14.jpg', room: '' },
-  h15: { cover: './assets/images/hotels/h15.jpg', room: '' },
+  h15: { cover: './assets/images/hotels/mondulkiri-highland-lodge.jpg', room: '' },
   h16: { cover: './assets/images/hotels/h16.jpg', room: '' },
   h17: { cover: './assets/images/hotels/h17.jpg', room: '' },
   h18: { cover: './assets/images/hotels/h18.jpg', room: '' },
-  h19: { cover: './assets/images/hotels/h19.jpg', room: '' },
+  h19: { cover: './assets/images/hotels/kampong-speu-mountain-resort.jpg', room: '' },
   h20: { cover: './assets/images/hotels/h20.jpg', room: '' },
-  h21: { cover: './assets/images/hotels/h21.jpg', room: '' },
-  h22: { cover: './assets/images/hotels/h22.jpg', room: '' },
+  h21: { cover: './assets/images/hotels/tbong-khmum-plantation-stay.png', room: '' },
+  h22: { cover: './assets/images/hotels/svay-rieng-green-gateway.png', room: '' },
   h23: { cover: './assets/images/hotels/prey-veng-mekong-view-lodge.png', room: '' },
   h24: { cover: './assets/images/hotels/h24.jpg', room: '' },
   h25: { cover: './assets/images/hotels/h25.jpg', room: '' },
@@ -428,14 +495,14 @@ function roomPhotoUrl(room) {
 }
 
 const DEFAULT_REVIEWS = [
-  ['h1', 'Dara S.', 'Wonderful river views and a very helpful team.', 5, [5, 5, 5, 4]], ['h1', 'Lina P.', 'Comfortable room and an excellent breakfast.', 4, [5, 4, 4, 4]],
-  ['h2', 'Sokha V.', 'Great central location and clean rooms.', 5, [5, 5, 5, 4]], ['h2', 'Maly K.', 'Friendly staff and good value for the city.', 4, [4, 5, 4, 5]],
-  ['h3', 'Chantha R.', 'Beautiful garden and easy access to Angkor.', 5, [5, 5, 5, 4]], ['h3', 'Vanna C.', 'A peaceful stay after a day at the temples.', 5, [5, 4, 5, 4]],
-  ['h4', 'Sophea N.', 'A welcoming small hotel near the market.', 4, [4, 5, 5, 5]], ['h4', 'Bora T.', 'Convenient location and a nice pool.', 4, [4, 5, 4, 4]],
-  ['h5', 'Nita S.', 'Lovely riverside atmosphere and great service.', 5, [5, 5, 5, 5]], ['h5', 'Kim H.', 'Relaxed stay with easy access to town.', 4, [4, 5, 4, 5]],
-  ['h6', 'Srey P.', 'A short walk to the crab market and sea.', 4, [4, 5, 4, 4]], ['h6', 'David L.', 'Comfortable rooms for a quiet weekend.', 4, [4, 4, 5, 4]],
-  ['h7', 'Mony V.', 'Beautiful coastline and spacious rooms.', 5, [5, 5, 5, 4]], ['h7', 'Sina K.', 'Excellent views and attentive service.', 5, [5, 5, 5, 4]],
-  ['h8', 'Rithy B.', 'Charming heritage details and a great location.', 5, [5, 5, 5, 5]], ['h8', 'Mira D.', 'Clean, comfortable, and good value.', 4, [5, 4, 4, 5]]
+  ['h1', 'Dara Sok', 'Wonderful river views and a very helpful team.', 5, [5, 5, 5, 4]], ['h1', 'Lina Pich', 'Comfortable room and an excellent breakfast.', 4, [5, 4, 4, 4]],
+  ['h2', 'Sokha Vannak', 'Great central location and clean rooms.', 5, [5, 5, 5, 4]], ['h2', 'Maly Kimsan', 'Friendly staff and good value for the city.', 4, [4, 5, 4, 5]],
+  ['h3', 'Chantha Rasmey', 'Beautiful garden and easy access to Angkor.', 5, [5, 5, 5, 4]], ['h3', 'Vanna Chenda', 'A peaceful stay after a day at the temples.', 5, [5, 4, 5, 4]],
+  ['h4', 'Sophea Nary', 'A welcoming small hotel near the market.', 4, [4, 5, 5, 5]], ['h4', 'Bora Thavy', 'Convenient location and a nice pool.', 4, [4, 5, 4, 4]],
+  ['h5', 'Nita Sreymom', 'Lovely riverside atmosphere and great service.', 5, [5, 5, 5, 5]], ['h5', 'Kim Heng', 'Relaxed stay with easy access to town.', 4, [4, 5, 4, 5]],
+  ['h6', 'Srey Pich', 'A short walk to the crab market and sea.', 4, [4, 5, 4, 4]], ['h6', 'David Lim', 'Comfortable rooms for a quiet weekend.', 4, [4, 4, 5, 4]],
+  ['h7', 'Mony Vichea', 'Beautiful coastline and spacious rooms.', 5, [5, 5, 5, 4]], ['h7', 'Sina Kunthea', 'Excellent views and attentive service.', 5, [5, 5, 5, 4]],
+  ['h8', 'Rithy Bun', 'Charming heritage details and a great location.', 5, [5, 5, 5, 5]], ['h8', 'Mira Davy', 'Clean, comfortable, and good value.', 4, [5, 4, 4, 5]]
 ].map(([hotelId, name, text, rating, breakdown], index) => ({ id: `seed-${hotelId}-${index}`, hotelId, name, text, rating, breakdown, createdAt: '2026-01-01T00:00:00.000Z' }));
 
 const ROOM_IMAGE_POOLS = {
@@ -510,14 +577,14 @@ function addRoomPresentation(rooms) {
 const EXTRA_PROVINCE_ROOMS = EXTRA_PROVINCE_HOTELS.flatMap(({ id: hotelId, provinceId, priceFrom }) => {
   const province = DEFAULT_PROVINCES.find(item => item.id === provinceId);
   return [
-    { id: `r-${hotelId}-101`, hotelId, provinceId, name: `${province.nameEn} Double Room`, type: 'Double', price: priceFrom, capacity: 2, icon: '🛌', amenities: ['Wi-Fi', 'Breakfast'], totalUnits: 1, roomNumber: '101', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-101'] : undefined },
-    { id: `r-${hotelId}-102`, hotelId, provinceId, name: `${province.nameEn} Deluxe Room`, type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: '✨', amenities: ['Wi-Fi', 'Breakfast', 'Private balcony'], totalUnits: 1, roomNumber: '102', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-102'] : undefined }
+    { id: `r-${hotelId}-101`, hotelId, provinceId, name: 'Classic Double', type: 'Double', price: priceFrom, capacity: 2, icon: './images/icons/visual.svg', amenities: ['Complimentary Wi-Fi', 'Breakfast included'], totalUnits: 1, roomNumber: '101', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-101'] : undefined },
+    { id: `r-${hotelId}-102`, hotelId, provinceId, name: 'Signature Deluxe', type: 'Deluxe', price: priceFrom + 35, capacity: 3, icon: './images/icons/visual.svg', amenities: ['Complimentary Wi-Fi', 'Breakfast included', 'Private balcony'], totalUnits: 1, roomNumber: '102', imageUrl: hotelId === 'h27' ? ROOM_IMAGE_OVERRIDES['r-h27-102'] : undefined }
   ];
 });
 const EXTRA_AURORA_ROOMS = [
-  { id: 'r-h1-104', hotelId: 'h1', provinceId: 'pp', name: 'Riverside Suite', type: 'Suite', price: 155, capacity: 4, icon: '👑', amenities: ['Living room', 'River view', 'Wi-Fi'], totalUnits: 1, roomNumber: '104' },
-  { id: 'r-h1-105', hotelId: 'h1', provinceId: 'pp', name: 'Garden View Deluxe', type: 'Deluxe', price: 140, capacity: 3, icon: '🌿', amenities: ['Garden view', 'King bed', 'Wi-Fi'], totalUnits: 1, roomNumber: '105' },
-  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: '👨‍👩‍👧‍👦', amenities: ['2 bedrooms', 'Living room', 'Breakfast'], totalUnits: 1, roomNumber: '106' }
+  { id: 'r-h1-104', hotelId: 'h1', provinceId: 'pp', name: 'Crown Riverside Suite', type: 'Suite', price: 155, capacity: 4, icon: './images/icons/visual.svg', amenities: ['Living room', 'River view', 'Complimentary Wi-Fi'], totalUnits: 1, roomNumber: '104' },
+  { id: 'r-h1-105', hotelId: 'h1', provinceId: 'pp', name: 'Garden View Deluxe', type: 'Deluxe', price: 140, capacity: 3, icon: './images/icons/visual.svg', amenities: ['Garden view', 'King-size bed', 'Complimentary Wi-Fi'], totalUnits: 1, roomNumber: '105' },
+  { id: 'r-h1-106', hotelId: 'h1', provinceId: 'pp', name: 'Royal Family Suite', type: 'Family', price: 220, capacity: 5, icon: './images/icons/visual.svg', amenities: ['2 bedrooms', 'Living room', 'Breakfast included'], totalUnits: 1, roomNumber: '106' }
 ];
 const EXTRA_ROOM_COUNTS = {
   h1: 12, h2: 9, h3: 15, h4: 9, h8: 13,
@@ -529,11 +596,11 @@ const EXTRA_REQUESTED_ROOMS = Object.entries(EXTRA_ROOM_COUNTS).flatMap(([hotelI
   const hotel = DEFAULT_HOTELS.find(item => item.id === hotelId);
   if (!hotel) return [];
   const templates = [
-    ['Deluxe Room', 'Deluxe', 3, '✨', ['King bed', 'Breakfast', 'Wi-Fi'], 1],
-    ['Double Room', 'Double', 2, '🛌', ['Queen bed', 'Breakfast', 'Wi-Fi'], 2],
-    ['Family Room', 'Family', 5, '👨‍👩‍👧‍👦', ['2 bedrooms', 'Living room', 'Breakfast'], 1],
-    ['Suite', 'Suite', 4, '👑', ['Living room', 'King bed', 'Private balcony'], 1],
-    ['Single Room', 'Single', 1, '🛏️', ['Desk', 'Wi-Fi', 'Breakfast'], 1]
+    ['Signature Deluxe', 'Deluxe', 3, './images/icons/visual.svg', ['King-size bed', 'Breakfast included', 'Complimentary Wi-Fi'], 1],
+    ['Classic Double', 'Double', 2, './images/icons/visual.svg', ['Queen-size bed', 'Breakfast included', 'Complimentary Wi-Fi'], 2],
+    ['Family Residence', 'Family', 5, './images/icons/visual.svg', ['2 bedrooms', 'Living room', 'Breakfast included'], 1],
+    ['Executive Suite', 'Suite', 4, './images/icons/visual.svg', ['Living room', 'King-size bed', 'Private balcony'], 1],
+    ['Classic Single', 'Single', 1, 'room', ['Desk', 'Complimentary Wi-Fi', 'Breakfast included'], 1]
   ];
   return Array.from({ length: count }, (_, index) => {
     const number = 501 + index;
@@ -544,7 +611,7 @@ const EXTRA_REQUESTED_ROOMS = Object.entries(EXTRA_ROOM_COUNTS).flatMap(([hotelI
       id,
       hotelId,
       provinceId: hotel.provinceId,
-      name: `${hotel.name} ${suffix}`,
+      name: suffix,
       type,
       price,
       capacity,
@@ -557,33 +624,33 @@ const EXTRA_REQUESTED_ROOMS = Object.entries(EXTRA_ROOM_COUNTS).flatMap(([hotelI
   });
 });
 const DEFAULT_ROOMS = addRoomPresentation([
-  ['r1', 'h1', 'pp', 'Riverside Single', 'Single', 58, 1, '🛏️', ['Free Wi-Fi', 'Breakfast', 'City view'], 1],
-  ['r2', 'h1', 'pp', 'Riverside Double', 'Double', 82, 2, '🛌', ['Free Wi-Fi', 'Breakfast', 'Queen bed'], 2],
-  ['r3', 'h1', 'pp', 'Royal Deluxe', 'Deluxe', 125, 3, '✨', ['River view', 'King bed', 'Bathtub'], 1],
-  ['r4', 'h2', 'pp', 'Capital Single', 'Single', 72, 1, '🛏️', ['Free Wi-Fi', 'Desk', 'Breakfast'], 2],
-  ['r5', 'h2', 'pp', 'Capital Suite', 'Suite', 188, 4, '👑', ['Living room', 'King bed', 'Lounge'], 1],
-  ['r6', 'h2', 'pp', 'Family Capital', 'Family', 145, 5, '👨‍👩‍👧', ['2 bedrooms', 'Kitchenette', 'Kids corner'], 1],
-  ['r7', 'h3', 'si', 'Garden Single', 'Single', 85, 1, '🌿', ['Wi-Fi', 'Breakfast', 'Garden view'], 2],
-  ['r8', 'h3', 'si', 'Angkor Deluxe', 'Deluxe', 142, 3, '🏺', ['Pool', 'King bed', 'Airport pickup'], 2],
-  ['r9', 'h3', 'si', 'Angkor Family Suite', 'Family', 210, 5, '👨‍👩‍👧‍👦', ['Living room', '2 bedrooms', 'Pool'], 1],
-  ['r10', 'h4', 'si', 'Market Double', 'Double', 48, 2, '🛌', ['Wi-Fi', 'Breakfast', 'Old market view'], 3],
-  ['r11', 'h4', 'si', 'Sokha Deluxe', 'Deluxe', 78, 3, '✨', ['Pool', 'King bed', 'Bicycle rental'], 1],
-  ['r12', 'h4', 'si', 'Family Angkor', 'Family', 96, 4, '👨‍👩‍👧', ['Sofa bed', 'Breakfast', 'Kids area'], 1],
-  ['r13', 'h5', 'ka', 'Pepper Double', 'Double', 55, 2, '🛌', ['River view', 'Breakfast', 'Wi-Fi'], 2],
-  ['r14', 'h5', 'ka', 'Riverside Deluxe', 'Deluxe', 92, 3, '🌅', ['Balcony', 'King bed', 'Coffee kit'], 1],
-  ['r15', 'h5', 'ka', 'Riverside Suite', 'Suite', 155, 4, '👑', ['Living room', 'River terrace', 'Jacuzzi'], 1],
-  ['r16', 'h6', 'ke', 'Crab Breeze Double', 'Double', 62, 2, '🦀', ['Sea view', 'Breakfast', 'Wi-Fi'], 2],
-  ['r17', 'h6', 'ke', 'Kep Deluxe', 'Deluxe', 105, 3, '🌊', ['Balcony', 'Bathtub', 'Bike rental'], 1],
-  ['r18', 'h7', 'ps', 'Bay Double', 'Double', 110, 2, '🛌', ['Sea view', 'Breakfast', 'Wi-Fi'], 3],
-  ['r19', 'h7', 'ps', 'Ocean Suite', 'Suite', 240, 4, '👑', ['Ocean view', 'Living room', 'Jacuzzi'], 2],
-  ['r20', 'h7', 'ps', 'Island Family', 'Family', 180, 5, '👨‍👩‍👧‍👦', ['2 bedrooms', 'Pool', 'Kids club'], 1],
-  ['r21', 'h8', 'ba', 'Heritage Double', 'Double', 46, 2, '🎭', ['Wi-Fi', 'Breakfast', 'Old town view'], 2],
-  ['r22', 'h8', 'ba', 'Art House Deluxe', 'Deluxe', 88, 3, '🖼️', ['Garden', 'King bed', 'Coffee kit'], 1],
-  ['r23', 'h8', 'ba', 'Battambang Suite', 'Suite', 135, 4, '🏛️', ['Living room', 'Balcony', 'Airport pickup'], 1],
-  ['r24', 'h3', 'si', 'Garden Single', 'Single', 68, 1, '🛏️', ['Wi-Fi', 'Breakfast', 'Garden'], 2]
+  ['r1', 'h1', 'pp', 'Riverside Classic Single', 'Single', 58, 1, 'room', ['Complimentary Wi-Fi', 'Breakfast included', 'City view'], 1],
+  ['r2', 'h1', 'pp', 'Riverside Deluxe Double', 'Double', 82, 2, './images/icons/visual.svg', ['Complimentary Wi-Fi', 'Breakfast included', 'Queen-size bed'], 2],
+  ['r3', 'h1', 'pp', 'Crown River Deluxe', 'Deluxe', 125, 3, './images/icons/visual.svg', ['River view', 'King-size bed', 'Bathtub'], 1],
+  ['r4', 'h2', 'pp', 'Norodom Classic Single', 'Single', 72, 1, 'room', ['Complimentary Wi-Fi', 'Desk', 'Breakfast included'], 2],
+  ['r5', 'h2', 'pp', 'Norodom Executive Suite', 'Suite', 188, 4, './images/icons/visual.svg', ['Living room', 'King-size bed', 'Lounge'], 1],
+  ['r6', 'h2', 'pp', 'Norodom Family Residence', 'Family', 145, 5, './images/icons/visual.svg', ['2 bedrooms', 'Kitchenette', 'Family play area'], 1],
+  ['r7', 'h3', 'si', 'Angkor Garden Single', 'Single', 85, 1, './images/icons/visual.svg', ['Complimentary Wi-Fi', 'Breakfast included', 'Garden view'], 2],
+  ['r8', 'h3', 'si', 'Angkor Signature Deluxe', 'Deluxe', 142, 3, './images/icons/visual.svg', ['Pool', 'King-size bed', 'Airport transfer'], 2],
+  ['r9', 'h3', 'si', 'Angkor Family Suite', 'Family', 210, 5, './images/icons/visual.svg', ['Living room', '2 bedrooms', 'Pool'], 1],
+  ['r10', 'h4', 'si', 'Old Market Double', 'Double', 48, 2, './images/icons/visual.svg', ['Complimentary Wi-Fi', 'Breakfast included', 'Old market view'], 3],
+  ['r11', 'h4', 'si', 'Sokha Signature Deluxe', 'Deluxe', 78, 3, './images/icons/visual.svg', ['Pool', 'King-size bed', 'Bicycle hire'], 1],
+  ['r12', 'h4', 'si', 'Angkor Family Room', 'Family', 96, 4, './images/icons/visual.svg', ['Sofa bed', 'Breakfast included', 'Family play area'], 1],
+  ['r13', 'h5', 'ka', 'Pepper Garden Double', 'Double', 55, 2, './images/icons/visual.svg', ['River view', 'Breakfast included', 'Complimentary Wi-Fi'], 2],
+  ['r14', 'h5', 'ka', 'Kampot River Deluxe', 'Deluxe', 92, 3, './images/icons/visual.svg', ['Balcony', 'King-size bed', 'In-room coffee and tea'], 1],
+  ['r15', 'h5', 'ka', 'Kampot River Suite', 'Suite', 155, 4, './images/icons/visual.svg', ['Living room', 'River terrace', 'Jacuzzi'], 1],
+  ['r16', 'h6', 'ke', 'Kep Seaside Double', 'Double', 62, 2, './images/icons/visual.svg', ['Sea view', 'Breakfast included', 'Complimentary Wi-Fi'], 2],
+  ['r17', 'h6', 'ke', 'Kep Garden Deluxe', 'Deluxe', 105, 3, './images/icons/visual.svg', ['Balcony', 'Bathtub', 'Bicycle hire'], 1],
+  ['r18', 'h7', 'ps', 'Ream Bay Double', 'Double', 110, 2, './images/icons/visual.svg', ['Sea view', 'Breakfast included', 'Complimentary Wi-Fi'], 3],
+  ['r19', 'h7', 'ps', 'Ream Bay Ocean Suite', 'Suite', 240, 4, './images/icons/visual.svg', ['Ocean view', 'Living room', 'Jacuzzi'], 2],
+  ['r20', 'h7', 'ps', 'Island Family Residence', 'Family', 180, 5, './images/icons/visual.svg', ['2 bedrooms', 'Pool', 'Family recreation club'], 1],
+  ['r21', 'h8', 'ba', 'Heritage Courtyard Double', 'Double', 46, 2, './images/icons/visual.svg', ['Complimentary Wi-Fi', 'Breakfast included', 'Old town view'], 2],
+  ['r22', 'h8', 'ba', 'Artist Courtyard Deluxe', 'Deluxe', 88, 3, './images/icons/visual.svg', ['Garden', 'King-size bed', 'In-room coffee and tea'], 1],
+  ['r23', 'h8', 'ba', 'Battambang Heritage Suite', 'Suite', 135, 4, './images/icons/visual.svg', ['Living room', 'Balcony', 'Airport transfer'], 1],
+  ['r24', 'h3', 'si', 'Wat Bo Garden Single', 'Single', 68, 1, 'room', ['Complimentary Wi-Fi', 'Breakfast included', 'Garden'], 2]
 ].map(([id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits]) => ({ id, hotelId, provinceId, name, type, price, capacity, icon, amenities, totalUnits })).concat(EXTRA_PROVINCE_ROOMS, EXTRA_AURORA_ROOMS, EXTRA_REQUESTED_ROOMS));
 
-const state = { provinces: [], hotels: [], rooms: [], partnerRooms: [], bookings: [], partners: [], activePartnerId: null, editPartnerRoomId: null, favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null, paymentReference: null };
+const state = { provinces: [], hotels: [], rooms: [], partnerRooms: [], bookings: [], partners: [], activePartnerId: null, editPartnerRoomId: null, favorites: [], reviews: [], lang: 'km', filters: { provinceId: 'all', star: 'all', type: 'all', minPrice: 0, maxPrice: 400, sort: 'price-low' }, search: null, detailHotelId: null, detailSurface: null, editBookingId: null, editRoomId: null, confirmAction: null, region: 'All', infoModalKey: null, paymentReference: null, bookingHotelId: null, bookingRoomNotice: '', bookingRoomTypeFilter: 'all' };
 let lastDeleted = null;
 let paymentTimerInterval = null;
 const HERO_SLIDES = [
@@ -601,23 +668,44 @@ const DEMO_ADMIN = { email: 'admin@homestay.com', password: 'admin123' };
 
 // === UI ===
 const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const KHMER_APPROXIMATE_LOCATION_NOTE = 'ទីតាំងលើផែនទីជាតំបន់ប្រហាក់ប្រហែល។ សូមបញ្ជាក់អាសយដ្ឋានសណ្ឋាគារពិតប្រាកដជាមួយម្ចាស់សណ្ឋាគារមុនពេលធ្វើដំណើរ។';
 function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key }
 function roomTypeLabel(type) { return t(`room.${String(type || '').toLowerCase()}`) }
 function bilingualRoomType(type) {
   const value = String(type || '').toLowerCase();
-  const kh = { single: 'បន្ទប់តែមួយ', double: 'បន្ទប់ពីរ', deluxe: 'បន្ទប់ដេលុច', suite: 'បន្ទប់ស្វីត', family: 'បន្ទប់គ្រួសារ' }[value] || value;
-  const en = { single: 'Single', double: 'Double', deluxe: 'Deluxe', suite: 'Suite', family: 'Family' }[value] || type;
-  return `${kh} — ${en}`;
+  const key = `room.${value}`;
+  const en = I18N.en[key] || type;
+  const kh = I18N.km[key] || type;
+  return state.lang === 'km' ? `${kh} \u00b7 ${en}` : `${en} \u00b7 ${kh}`;
 }
 const HOTEL_DESCRIPTIONS_KM = {
-  h1: 'ស្នាក់នៅប្រកបដោយផាសុកភាពក្បែរមាត់ទន្លេសាប។',
-  h2: 'បន្ទប់ទំនើប និងម្ហូបខ្មែរនៅកណ្តាលរាជធានី។',
-  h3: 'ទីតាំងស្ងប់ស្ងាត់សម្រាប់ទស្សនាប្រាសាទ និងផ្សារចាស់។',
-  h4: 'សណ្ឋាគារប៊ូទិករួសរាយរាក់ទាក់ជិតផ្សាររាត្រី។',
-  h5: 'ទេសភាពទន្លែស្រស់ស្អាត និងបរិយាកាសខ្មែរបែបបុរាណ។',
-  h6: 'បន្ទប់ជិតឆ្នេរ និងចំណតអាហារសមុទ្រ។',
-  h7: 'ឈុតបន្ទប់បែបកោះក្បែរឆ្នេរសមុទ្រក្តៅ។',
-  h8: 'ស្នាក់នៅបែបបេតិកភណ្ឌក្នុងតំបន់សិល្បៈបាត់ដំបង។'
+  h1: 'សណ្ឋាគារមាត់ទន្លេដ៏ប្រណីត ផ្តល់សេវាកម្មយកចិត្តទុកដាក់ និងទេសភាពទន្លេសាបដ៏ទូលាយ។',
+  h2: 'បន្ទប់ទំនើប ម្ហូបខ្មែរដែលរៀបចំយ៉ាងយកចិត្តទុកដាក់ និងទីតាំងកណ្តាលរាជធានីភ្នំពេញ។',
+  h3: 'កន្លែងសម្រាកស្ងប់ស្ងាត់ក្នុងសួនច្បារ ងាយស្រួលធ្វើដំណើរទៅអង្គរ និងផ្សារចាស់សៀមរាប។',
+  h4: 'បដិសណ្ឋារកិច្ចបែបប៊ូទិកដ៏កក់ក្តៅ នៅទីតាំងងាយស្រួលជិតផ្សាររាត្រីសៀមរាប។',
+  h5: 'កន្លែងស្នាក់នៅមាត់ទន្លេប្រកបដោយបុគ្គលិកលក្ខណៈ បំផុសគំនិតពីម្រេចកំពត និងស្ថាបត្យកម្មបុរាណ។',
+  h6: 'ផ្ទះសំណាក់មាត់សមុទ្រដ៏ស្ងប់ស្ងាត់ នៅជិតផ្សារគ្រឿងសមុទ្រកែប និងឆ្នេរសមុទ្រស្រស់ស្អាត។',
+  h7: 'រមណីយដ្ឋានមាត់សមុទ្រមានបន្ទប់ស្វីតធំទូលាយ និងងាយស្រួលធ្វើដំណើរទៅកោះនានា។',
+  h8: 'កន្លែងស្នាក់នៅបែបបេតិកភណ្ឌដ៏ប្រណីត នៅចំកណ្តាលតំបន់សិល្បៈ និងស្ថាបត្យកម្មបាត់ដំបង។',
+  h9: 'ផ្ទះសំណាក់លើភ្នំដ៏រួសរាយ ជិតផ្សារត្បូង និងផ្លូវដើរកម្សាន្តក្នុងព្រៃនៃខេត្តប៉ៃលិន។',
+  h10: 'សណ្ឋាគារក្រុងមានផាសុកភាព នៅជិតផ្សារសិរីសោភ័ណ និងបណ្តាញដឹកជញ្ជូនក្នុងតំបន់។',
+  h11: 'កន្លែងសម្រាកស្ងប់ស្ងាត់ក្បែរព្រៃ សម្រាប់ស្វែងយល់ពីជួរភ្នំដងរែក និងប្រាសាទបុរាណ។',
+  h12: 'កន្លែងស្នាក់នៅលើតំបន់ខ្ពង់រាប សម្រាប់ទស្សនាប្រាសាទបុរាណ និងទេសភាពជនបទ។',
+  h13: 'កន្លែងស្នាក់នៅមាត់ទន្លេ សម្រាប់ស្វែងយល់ពីកោះតូចៗ និងទឹកជ្រោះក្នុងខេត្តស្ទឹងត្រែង។',
+  h14: 'កន្លែងសម្រាកបែបធម្មជាតិនៅតំបន់ខ្ពង់រាប ជិតបឹងយក្សឡោម និងទីក្រុងបានលុង។',
+  h15: 'កន្លែងសម្រាកក្នុងអាកាសធាតុត្រជាក់ មានទេសភាពភ្នំព្រៃជិតក្រុងសែនមនោរម្យ។',
+  h16: 'ផ្ទះសំណាក់មាត់ទន្លេដ៏ស្ងប់ស្ងាត់ សម្រាប់ស្វែងយល់ពីទន្លេមេគង្គ និងជម្រកផ្សោត។',
+  h17: 'កន្លែងស្នាក់នៅជនបទដ៏ប្រណីត នៅជិតតំបន់ប្រាសាទបុរាណសំបូរព្រៃគុក។',
+  h18: 'កន្លែងសម្រាកមាត់ទន្លេមានសួនបៃតង ជិតចម្ការក្នុងក្រុងកំពង់ចាម និងកោះប៉ែន។',
+  h19: 'កន្លែងកម្សាន្តលើភ្នំដ៏ស្ងប់ស្ងាត់ ងាយស្រួលទៅកាន់ផ្លូវដើរលេង និងតំបន់ជនបទ។',
+  h20: 'សណ្ឋាគារមាត់ទន្លេមានផាសុកភាព នៅតាខ្មៅ ជិតរាជធានីភ្នំពេញ និងទន្លេបាសាក់។',
+  h21: 'រមណីយដ្ឋានកក់ក្តៅនៅក្រុងសួង ហ៊ុំព័ទ្ធដោយទេសភាពស្ងប់ស្ងាត់នៃភាគខាងកើតកម្ពុជា។',
+  h22: 'កន្លែងស្នាក់នៅមានផាសុកភាព ជិតកណ្តាលក្រុងស្វាយរៀង និងផ្លូវទៅកាន់ព្រំដែនភាគខាងកើត។',
+  h23: 'ផ្ទះសំណាក់ជនបទដ៏ស្ងប់ស្ងាត់ ជិតសហគមន៍មាត់ទន្លេ និងវាលស្រែខេត្តព្រៃវែង។',
+  h24: 'កន្លែងស្នាក់នៅបែបបេតិកភណ្ឌ សម្រាប់ស្វែងយល់ពីទីតាំងបុរាណ និងទេសភាពជនបទខេត្តតាកែវ។',
+  h25: 'រមណីយដ្ឋានមាត់សមុទ្ររវាងព្រៃក្រវាញ និងឈូងសមុទ្រថៃ។',
+  h26: 'សណ្ឋាគារមាត់ទន្លេដ៏ស្ងប់ស្ងាត់ ជិតសិក្ខាសាលាស្មូនឆ្នាំង និងភូមិបណ្តែតទឹកកំពង់ឆ្នាំង។',
+  h27: 'កន្លែងសម្រាកបែបធម្មជាតិ ជិតជើងភ្នំក្រវាញ ព្រៃឈើ និងទឹកជ្រោះខេត្តពោធិ៍សាត់។'
 };
 const PROVINCE_DESCRIPTIONS_KM = {
   pp: 'រាជធានីរួមបញ្ចូលវប្បធម៌ ប្រវត្តិសាស្ត្រ និងជីវិតមាត់ទន្លេ។',
@@ -665,17 +753,16 @@ const SEEDED_REVIEW_TEXTS_KM = {
   'seed-h8-15': 'ស្អាត មានផាសុកភាព និងតម្លៃសមរម្យ។'
 };
 const AMENITIES_KM = {
-  'Free Wi-Fi': 'Wi-Fi ឥតគិតថ្លៃ', 'Wi-Fi': 'Wi-Fi', 'Breakfast': 'អាហារពេលព្រឹក',
-  'City view': 'ទេសភាពទីក្រុង', 'Queen bed': 'គ្រែ Queen', 'River view': 'ទេសភាពទន្លេ',
-  'King bed': 'គ្រែ King', 'Bathtub': 'អាងងូតទឹក', 'Desk': 'តុធ្វើការ',
-  'Living room': 'បន្ទប់ទទួលភ្ញៀវ', 'Lounge': 'កន្លែងសម្រាក', '2 bedrooms': 'បន្ទប់គេង ២',
-  'Kitchenette': 'ផ្ទះបាយតូច', 'Kids corner': 'កន្លែងកុមារ', 'Garden view': 'ទេសភាពសួនច្បារ',
-  'Pool': 'អាងហែលទឹក', 'Airport pickup': 'ទទួលពីព្រលានយន្តហោះ', 'Old market view': 'ទេសភាពផ្សារចាស់',
-  'Bicycle rental': 'ជួលកង់', 'Sofa bed': 'សាឡុងគ្រែ', 'Kids area': 'តំបន់កុមារ',
-  'Balcony': 'យ៉រ', 'Coffee kit': 'សម្ភារៈឆុងកាហ្វេ', 'River terrace': 'រានហាលមាត់ទន្លេ',
-  'Jacuzzi': 'អាង Jacuzzi', 'Sea view': 'ទេសភាពសមុទ្រ', 'Bike rental': 'ជួលកង់',
-  'Ocean view': 'ទេសភាពមហាសមុទ្រ', 'Kids club': 'ក្លឹបកុមារ', 'Old town view': 'ទេសភាពក្រុងចាស់',
-  'Garden': 'សួនច្បារ'
+  'Complimentary Wi-Fi': 'វ៉ាយហ្វាយឥតគិតថ្លៃ', 'Breakfast included': 'មានអាហារពេលព្រឹក',
+  'City view': 'ទេសភាពទីក្រុង', 'Queen-size bed': 'គ្រែ Queen', 'River view': 'ទេសភាពទន្លេ',
+  'King-size bed': 'គ្រែ King', 'Bathtub': 'អាងងូតទឹក', 'Desk': 'តុធ្វើការ',
+  'Living room': 'បន្ទប់ទទួលភ្ញៀវ', 'Lounge': 'កន្លែងអង្គុយសម្រាក', '2 bedrooms': 'បន្ទប់គេង ២',
+  'Kitchenette': 'ផ្ទះបាយតូច', 'Family play area': 'កន្លែងលេងសម្រាប់គ្រួសារ', 'Family recreation club': 'ក្លឹបកម្សាន្តសម្រាប់គ្រួសារ',
+  'Garden view': 'ទេសភាពសួនច្បារ', 'Pool': 'អាងហែលទឹក', 'Airport transfer': 'សេវាដឹកជញ្ជូនទៅព្រលានយន្តហោះ',
+  'Old market view': 'ទេសភាពផ្សារចាស់', 'Bicycle hire': 'សេវាជួលកង់', 'Sofa bed': 'សាឡុងគ្រែ',
+  'Balcony': 'យ៉រ', 'In-room coffee and tea': 'កាហ្វេ និងតែក្នុងបន្ទប់', 'River terrace': 'រានហាលមាត់ទន្លេ',
+  'Jacuzzi': 'អាង Jacuzzi', 'Sea view': 'ទេសភាពសមុទ្រ', 'Ocean view': 'ទេសភាពមហាសមុទ្រ',
+  'Old town view': 'ទេសភាពក្រុងចាស់', 'Garden': 'សួនច្បារ', 'Private balcony': 'យ៉រឯកជន'
 };
 function hotelDescription(hotel) { return state.lang === 'km' ? HOTEL_DESCRIPTIONS_KM[hotel.id] || hotel.description : hotel.description }
 function amenityLabel(amenity) { return state.lang === 'km' ? AMENITIES_KM[amenity] || amenity : amenity }
@@ -697,7 +784,7 @@ function handleImageFallback(image) {
   if (image.hasAttribute('data-province-photo')) {
     const fallback = document.createElement('span');
     fallback.className = 'province-emoji province-photo-fallback';
-    fallback.textContent = image.dataset.emoji || '📍';
+    fallback.innerHTML = `<img src="images/icons/province.svg" alt="" aria-hidden="true">`;
     image.replaceWith(fallback);
     return;
   }
@@ -709,7 +796,8 @@ function handleImageFallback(image) {
     const fallback = document.createElement('span');
     fallback.className = 'photo-fallback-emoji';
     fallback.setAttribute('aria-hidden', 'true');
-    fallback.textContent = image.dataset.fallbackEmoji || '🏨';
+    const fallbackIcon = image.closest('.room-photo-button') ? 'bed.svg' : 'hotel.svg';
+    fallback.innerHTML = `<img src="images/icons/${fallbackIcon}" alt="" aria-hidden="true">`;
     parent.append(fallback);
   }
 }
@@ -737,7 +825,43 @@ function seedIfEmpty() { try { if (!localStorage.getItem(KEYS.provinces)) localS
 /* Attach image links to provinces every time data loads, so old localStorage data still gets the new images */
 function withProvinceImages(list) { return list.map(p => ({ ...p, image: PROVINCE_IMAGES[p.id] || p.image || '' })) }
 function mergeCatalog(saved, defaults) { const items = Array.isArray(saved) ? saved : []; const ids = new Set(items.map(item => item.id)); return items.concat(defaults.filter(item => !ids.has(item.id))) }
-function loadData() { seedIfEmpty(); try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) } state.provinces = withProvinceImages(state.provinces); try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) } const defaultHotelById = new Map(DEFAULT_HOTELS.map(h => [h.id, h])); state.hotels = state.hotels.map(h => { const def = defaultHotelById.get(h.id); return def ? { ...def, ...h, provinceId: h.provinceId || def.provinceId, status: h.status || def.status || 'approved' } : h }); try { localStorage.setItem(KEYS.hotels, JSON.stringify(state.hotels)) } catch (e) { } try { state.rooms = addRoomPresentation(mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS)) } catch (e) { state.rooms = clone(DEFAULT_ROOMS) } saveRooms(); loadPartners(); loadPartnerRooms(); try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] } try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) } try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] } try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' } }
+function loadData() {
+  seedIfEmpty();
+  try { state.provinces = JSON.parse(localStorage.getItem(KEYS.provinces)) || clone(DEFAULT_PROVINCES) } catch (e) { state.provinces = clone(DEFAULT_PROVINCES) }
+  state.provinces = withProvinceImages(state.provinces);
+
+  try { state.hotels = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.hotels)), DEFAULT_HOTELS) } catch (e) { state.hotels = clone(DEFAULT_HOTELS) }
+  const defaultHotelById = new Map(DEFAULT_HOTELS.map(h => [h.id, h]));
+  state.hotels = state.hotels.map(h => {
+    const def = defaultHotelById.get(h.id);
+    return def ? { ...def, ...h, name: def.name, description: def.description, provinceId: h.provinceId || def.provinceId, address: def.address, landmarkDistance: def.landmarkDistance, latitude: def.latitude, longitude: def.longitude, mapQuery: def.mapQuery, status: h.status || def.status || 'approved' } : h;
+  });
+  try { localStorage.setItem(KEYS.hotels, JSON.stringify(state.hotels)) } catch (e) { }
+
+  let savedRooms = [];
+  try { savedRooms = mergeCatalog(JSON.parse(localStorage.getItem(KEYS.rooms)), DEFAULT_ROOMS) } catch (e) { savedRooms = clone(DEFAULT_ROOMS) }
+  const defaultRoomById = new Map(DEFAULT_ROOMS.map(room => [room.id, room]));
+  savedRooms = savedRooms.map(room => {
+    const def = defaultRoomById.get(room.id);
+    return def ? { ...room, name: def.name, type: def.type, amenities: def.amenities } : room;
+  });
+  state.rooms = addRoomPresentation(savedRooms);
+  saveRooms();
+  loadPartners();
+  loadPartnerRooms();
+
+  try { state.bookings = JSON.parse(localStorage.getItem(KEYS.bookings)) || [] } catch (e) { state.bookings = [] }
+  try { state.reviews = JSON.parse(localStorage.getItem(KEYS.reviews)) || clone(DEFAULT_REVIEWS) } catch (e) { state.reviews = clone(DEFAULT_REVIEWS) }
+  const defaultReviewById = new Map(DEFAULT_REVIEWS.map(review => [review.id, review]));
+  state.reviews = state.reviews.map(review => {
+    const def = defaultReviewById.get(review.id);
+    return def ? { ...review, name: def.name } : review;
+  });
+  saveReviews();
+
+  try { const saved = JSON.parse(localStorage.getItem(KEYS.favorites) || '[]'); state.favorites = Array.isArray(saved) ? saved.filter(id => state.hotels.some(h => h.id === id)) : [] } catch (e) { state.favorites = [] }
+  try { state.lang = localStorage.getItem(KEYS.lang) === 'en' ? 'en' : 'km' } catch (e) { state.lang = 'km' }
+}
 function saveRooms() { try { localStorage.setItem(KEYS.rooms, JSON.stringify(state.rooms)) } catch (e) { toast(t('toast.roomsStorage'), 'error') } }
 function saveBookings() { try { localStorage.setItem(KEYS.bookings, JSON.stringify(state.bookings)) } catch (e) { toast(t('toast.bookingsStorage'), 'error') } }
 function loadPartners() {
@@ -787,7 +911,7 @@ function publicPartnerHotels() {
         description: partner.description || partner.address || '',
         starRating: 4,
         priceFrom,
-        emoji: '🏨',
+        emoji: './images/icons/visual.svg',
         address: partner.address || '',
         phone: '',
         status: 'approved',
@@ -819,7 +943,7 @@ function publicPartnerRooms() {
         type: room.type,
         price: Number(room.price) || 0,
         capacity: Number(room.capacity) || 1,
-        icon: '🛏️',
+        icon: 'room',
         amenities: [],
         description: room.description || '',
         totalUnits: 1,
@@ -1330,7 +1454,7 @@ function provinceCard(p, popular = false) {
   const count = publicPartnerHotels().filter(h => h.provinceId === p.id).length;
   const media = p.image
     ? `<img class="province-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" loading="lazy" decoding="async" data-province-photo data-emoji="${escapeHtml(p.emoji)}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">`
-    : `<span class="province-emoji">${p.emoji}</span>`;
+    : `<span class="province-emoji"><img src="images/icons/province.svg" alt="" aria-hidden="true"></span>`;
   const primaryName = state.lang === 'km' ? p.nameKh : p.nameEn;
   return `<article class="province-card" tabindex="0" role="button" data-province="${p.id}" aria-label="${state.lang === 'km' ? 'មើលសណ្ឋាគារនៅ' : 'View hotels in'} ${escapeHtml(primaryName)}">${media}<span class="region-badge region-${p.region}">${t(`regions.${p.region}`)}</span><h3>${escapeHtml(primaryName)}</h3><p>${escapeHtml(provinceDescription(p))}</p><p><strong>${count} ${t(count === 1 ? 'common.hotel' : 'common.hotels')}</strong></p></article>`
 }
@@ -1363,7 +1487,7 @@ function hotelCard(h, surface = 'hotels') {
   const stats = reviewStats(h.id), rating = stats.count ? stats.average.toFixed(1) : h.starRating.toFixed(1);
   const price = room ? room.price : h.priceFrom;
   const provinceLabel = escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn);
-  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${provinceLabel}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-location-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>${provinceLabel}</span><p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><span class="hotel-pay-badge">${t('hotel.payAtHotel')}</span><div class="hotel-price"><div class="hotel-price-primary"><strong>${formatPrice(price)}</strong><span>${t('hotel.night')}</span></div></div></div></div></article>`;
+  return `<article class="hotel-card" data-hotel-id="${escapeHtml(h.id)}" data-hotel-surface="${surface}"><div class="hotel-banner grad-${p.region.toLowerCase()}"><img src="${hotelPhotoUrl(h.id, 'cover')}" alt="${escapeHtml(h.name)} — ${provinceLabel}" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="./images/icons/visual.svg" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">${favoriteButton(h.id)}</div><div class="hotel-body"><div class="hotel-card-heading"><h3>${escapeHtml(h.name)}</h3><span class="hotel-rating-pill" aria-label="${h.starRating} stars, ${rating} ${t('hotel.reviews')}">★ ${rating}</span></div><span class="hotel-location-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>${provinceLabel}</span>${h.landmarkDistance ? `<span class="hotel-landmark-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>${escapeHtml(h.landmarkDistance)}</span>` : ''}<p class="hotel-description">${escapeHtml(hotelDescription(h))}</p><div class="hotel-foot"><span class="hotel-pay-badge">${t('hotel.payAtHotel')}</span><div class="hotel-price"><div class="hotel-price-primary"><strong>${formatPrice(price)}</strong><span>${t('hotel.night')}</span></div></div></div></div></article>`;
 }
 function renderNotice() { const n = $('#roomsNotice'); if (!state.search) { n.hidden = true; n.innerHTML = ''; return } const province = provinceById(state.search.provinceId); n.hidden = false; n.innerHTML = `${t('form.province')}: <strong>${state.search.provinceId === 'all' ? t('filters.all') : escapeHtml(state.lang === 'km' ? province?.nameKh : province?.nameEn) || t('filters.all')}</strong> · ${formatDate(state.search.checkIn)} → ${formatDate(state.search.checkOut)} · ${state.search.guests} ${t('common.guests')} <button class="btn btn-sm btn-ghost" type="button" data-clear-search style="margin-left:.5rem">${state.lang === 'km' ? 'សម្អាតការស្វែងរក' : 'Clear search'}</button>` }
 function renderExpandedHotelCard(surface) {
@@ -1414,7 +1538,7 @@ function roomCard(r) {
   const h = hotelById(r.hotelId), p = provinceById(r.provinceId), title = `#${r.roomNumber || '—'} · ${r.name}`;
   const provinceName = p ? (state.lang === 'km' ? p.nameKh : p.nameEn) : '';
   const amenities = Array.isArray(r.amenities) ? r.amenities : [];
-  return `<article class="room-card"><div class="room-media"><button class="room-photo-button" type="button" data-room-details="${escapeHtml(r.id)}" aria-label="${escapeHtml(t('room.viewDetails'))}: ${escapeHtml(title)}"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="${escapeHtml(h?.emoji || r.icon || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"></button><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${h ? favoriteButton(h.id, true) : ''}</div><div class="room-body"><h3><button class="room-title-toggle" type="button" data-room-title-toggle aria-expanded="false" aria-label="${escapeHtml(title)}"><span>${escapeHtml(title)}</span></button></h3><p class="hotel-location">${escapeHtml(h?.name || '')}${provinceName ? ` · ${escapeHtml(provinceName)}` : ''}</p><div class="amenities">${amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div class="room-price"><div class="room-price-primary"><strong>${formatPrice(r.price)}</strong><span>${t('hotel.night')}</span></div></div><button class="btn btn-gold room-book-btn btn-sm" type="button" data-book="${escapeHtml(r.id)}">${t('hotel.bookNow')}</button></div></div></article>`;
+  return `<article class="room-card"><div class="room-media"><button class="room-photo-button" type="button" data-room-details="${escapeHtml(r.id)}" aria-label="${escapeHtml(t('room.viewDetails'))}: ${escapeHtml(title)}"><img src="${escapeHtml(roomPhotoUrl(r))}" alt="" loading="lazy" decoding="async" data-hotel-photo data-fallback-emoji="./images/icons/visual.svg" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'"></button><span class="room-type-badge">${escapeHtml(roomTypeLabel(r.type))}</span>${h ? favoriteButton(h.id, true) : ''}</div><div class="room-body"><h3><button class="room-title-toggle" type="button" data-room-title-toggle aria-expanded="false" aria-label="${escapeHtml(title)}"><span>${escapeHtml(title)}</span></button></h3><p class="hotel-location">${escapeHtml(h?.name || '')}${provinceName ? ` · ${escapeHtml(provinceName)}` : ''}</p><div class="amenities">${amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</div><div class="room-foot"><div class="room-price"><div class="room-price-primary"><strong>${formatPrice(r.price)}</strong><span>${t('hotel.night')}</span></div></div><button class="btn btn-gold room-book-btn btn-sm" type="button" data-book="${escapeHtml(r.id)}">${t('hotel.bookNow')}</button></div></div></article>`;
 }
 function roomAmenityIcon(amenity) {
   const label = escapeHtml(amenityLabel(amenity));
@@ -1483,10 +1607,20 @@ function renderHotelDetail(id, target) {
   const checkInTime = escapeHtml(h.checkInTime || '14:00');
   const checkOutTime = escapeHtml(h.checkOutTime || '12:00');
   const provinceLabel = escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn);
+  const candidateMapQuery = String(h.mapQuery || '').trim();
+  const isBareCoordinateQuery = /^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(candidateMapQuery);
+  const mapQuery = candidateMapQuery && !isBareCoordinateQuery
+    ? candidateMapQuery
+    : (DEFAULT_HOTEL_LOCATIONS[h.id] && h.address ? `${h.address}, ${p.nameEn}, Cambodia` : `${h.name}, ${p.nameEn}, Cambodia`);
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
+  const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const approximateLocationNote = DEFAULT_HOTEL_LOCATIONS[h.id]
+    ? `<p class="hotel-map-note">${state.lang === 'km' ? KHMER_APPROXIMATE_LOCATION_NOTE : t('hotel.locationApproximate')}</p>`
+    : '';
   detail.innerHTML = `
     <article class="hotel-detail">
       <div class="hotel-detail-hero">
-        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="${escapeHtml(h.emoji || '🏨')}" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
+        <img class="hotel-detail-photo" src="${photo}" alt="${escapeHtml(h.name)}" data-fallback-emoji="./images/icons/visual.svg" onload="handleImageQuality(this)" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
       </div>
       <div class="hotel-detail-content">
         <header class="hotel-detail-header">
@@ -1495,7 +1629,7 @@ function renderHotelDetail(id, target) {
             <h2 id="hotelDetailTitle">${escapeHtml(h.name)}</h2>
             <div class="star-row">${'★'.repeat(h.starRating)} <span class="rating-meta">${rating} · ${stats.count} ${t('hotel.reviews')}</span></div>
             <p>${escapeHtml(hotelDescription(h))}</p>
-            <p class="hotel-location">${escapeHtml(h.address)} · ${escapeHtml(h.phone)}</p>
+            <p class="hotel-location">${escapeHtml(h.phone)}</p>
           </div>
           <button class="btn btn-ghost hotel-detail-close" type="button" data-close-detail aria-label="${escapeHtml(t('hotel.close'))}">${t('hotel.close')}</button>
         </header>
@@ -1503,6 +1637,14 @@ function renderHotelDetail(id, target) {
           <div><span>${t('hotel.checkIn')}</span><strong>${checkInTime}</strong></div>
           <div><span>${t('hotel.checkOut')}</span><strong>${checkOutTime}</strong></div>
         </div>
+        <section class="hotel-map-card" aria-labelledby="hotelLocationTitle">
+          <div class="hotel-map-heading">
+            <div><h3 id="hotelLocationTitle">${t('hotel.location')}</h3><p class="hotel-map-address">${escapeHtml(h.address || `${p.nameEn}, Cambodia`)}</p>${h.landmarkDistance ? `<p class="hotel-map-distance">${escapeHtml(h.landmarkDistance)}</p>` : ''}</div>
+            <a class="btn btn-gold hotel-map-link" href="${escapeHtml(mapOpenUrl)}" target="_blank" rel="noopener noreferrer">${t('hotel.openGoogleMaps')}</a>
+          </div>
+          <iframe class="hotel-map-frame" src="${escapeHtml(mapEmbedUrl)}" title="${escapeHtml(`${h.name} location on Google Maps`)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          ${approximateLocationNote}
+        </section>
         <section class="hotel-detail-amenities">
           <h3>${t('hotel.amenities')}</h3>
           ${amenities.length ? `<ul>${amenities.map(a => `<li>${escapeHtml(amenityLabel(a))}</li>`).join('')}</ul>` : `<p>${t('hotel.noAmenities')}</p>`}
@@ -1600,9 +1742,57 @@ function populateRoomSelects() { const current = $('#bookingRoom').value, hotels
 function fillGuestOptions(select, max, keepValue) { const previous = Number(keepValue ?? select.value) || 1, limit = Math.max(1, max); select.innerHTML = Array.from({ length: limit }, (_, i) => `<option value="${i + 1}">${i + 1} ${state.lang === 'km' ? 'នាក់' : `guest${i ? 's' : ''}`}</option>`).join(''); select.value = Math.min(previous, limit) }
 function selectedRoom() { return roomById($('#bookingRoom').value) }
 function updateBookingProgress(success = false) { const steps = $$('#bookingProgress li'); const room = !!$('#bookingRoom').value, details = room && $('#bookingName').value.trim().length >= 3 && isEmail($('#bookingEmail').value) && isPhone($('#bookingPhone').value) && $('#bookingCheckIn').value && $('#bookingCheckOut').value; const current = success ? 4 : details ? 3 : room ? 2 : 1; steps.forEach((step, i) => { step.classList.toggle('is-current', i === current - 1); step.classList.toggle('is-complete', i < current - 1) }) }
+function bookingRoomInventory() {
+  const hotelId = state.bookingHotelId || selectedRoom()?.hotelId;
+  return publicPartnerRooms().filter(room => !hotelId || room.hotelId === hotelId);
+}
+function bookingRoomStatus(room, checkIn, checkOut) {
+  if (!checkIn || !checkOut || checkOut <= checkIn) return { known: false, available: false, nextDate: '' };
+  if (room.available === false) return { known: true, available: false, nextDate: '' };
+  const conflicts = state.bookings.filter(booking => booking.roomId === room.id && booking.status === 'confirmed' && booking.checkIn < checkOut && checkIn < booking.checkOut);
+  const nextDate = conflicts.reduce((latest, booking) => booking.checkOut > latest ? booking.checkOut : latest, '');
+  return { known: true, available: !conflicts.length, nextDate };
+}
+function renderBookingRoomCards() {
+  const container = $('#bookingRoomCards');
+  if (!container) return;
+  const rooms = bookingRoomInventory();
+  const filterContainer = $('#bookingRoomFilters');
+  const filterOptions = [
+    ['all', state.lang === 'km' ? 'ទាំងអស់' : 'All'],
+    ...['single', 'double', 'deluxe', 'suite', 'family'].map(type => [type, roomTypeLabel(type)])
+  ];
+  filterContainer.innerHTML = filterOptions.map(([value, label]) => `<button class="booking-room-filter${state.bookingRoomTypeFilter === value ? ' is-active' : ''}" type="button" data-booking-room-filter="${value}" aria-pressed="${state.bookingRoomTypeFilter === value}">${escapeHtml(label)}</button>`).join('');
+  const checkIn = $('#bookingCheckIn').value, checkOut = $('#bookingCheckOut').value;
+  const datesValid = !!checkIn && !!checkOut && checkOut > checkIn;
+  const selectedId = $('#bookingRoom').value;
+  const availableCount = rooms.filter(room => bookingRoomStatus(room, checkIn, checkOut).available).length;
+  $('#bookingRoomAvailability').textContent = datesValid
+    ? (availableCount ? t('booking.roomsAvailableForDates').replace('{available}', String(availableCount)).replace('{total}', String(rooms.length)) : t('booking.noRoomsForDates'))
+    : t('booking.chooseDatesToSeeAvailability');
+  $('#bookingRoomNotice').textContent = state.bookingRoomNotice;
+  $('#bookingRoomNotice').hidden = !state.bookingRoomNotice;
+  const visibleRooms = state.bookingRoomTypeFilter === 'all'
+    ? rooms
+    : rooms.filter(room => String(room.type || '').toLowerCase() === state.bookingRoomTypeFilter);
+  container.innerHTML = visibleRooms.length ? visibleRooms.map(room => {
+    const status = bookingRoomStatus(room, checkIn, checkOut);
+    const selected = room.id === selectedId;
+    const blocked = datesValid && !status.available;
+    const disabled = !datesValid || blocked;
+    const statusLabel = !datesValid ? t('booking.chooseDatesFirst') : status.available ? t('booking.available') : t('booking.booked');
+    const returnLine = status.nextDate ? `<small class="booking-room-return">${escapeHtml(t('booking.availableAgain').replace('{date}', formatDate(status.nextDate)))}</small>` : '';
+    return `<article class="booking-room-card${selected ? ' is-selected' : ''}${blocked ? ' is-unavailable' : ''}">
+      <div class="booking-room-info"><div class="booking-room-heading"><h4>${escapeHtml(room.name)}</h4><span class="booking-room-number">#${escapeHtml(room.roomNumber || '—')}</span></div>
+      <p class="booking-room-type">${escapeHtml(bilingualRoomType(room.type))}</p>
+      <div class="booking-room-meta"><span class="booking-room-capacity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm2 5a4 4 0 0 1 4 4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${room.capacity} ${escapeHtml(t(room.capacity === 1 ? 'guest.one' : 'guest.many'))}</span><span class="booking-room-status ${status.available && datesValid ? 'is-available' : blocked ? 'is-booked' : 'is-pending'}">${escapeHtml(statusLabel)}</span></div>${returnLine}</div>
+      <div class="booking-room-action"><strong class="booking-room-price">${escapeHtml(money(room.price))}<small>${escapeHtml(t('hotel.night'))}</small></strong><button class="booking-room-choice" type="button" data-booking-room="${escapeHtml(room.id)}" aria-pressed="${selected}" ${disabled ? 'disabled' : ''}>${selected ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${escapeHtml(t('booking.selectedRoom'))}` : escapeHtml(t('booking.selectRoom'))}</button></div>
+    </article>`;
+  }).join('') : `<p class="booking-room-filter-empty">${escapeHtml(t('hotel.noRooms'))}</p>`;
+}
 function renderSummary() {
   const r = selectedRoom();
-  const h = r ? hotelById(r.hotelId) : null;
+  const h = r ? hotelById(r.hotelId) : hotelById(state.bookingHotelId);
   const p = h ? provinceById(h.provinceId) : null;
   const a = $('#bookingCheckIn').value;
   const b = $('#bookingCheckOut').value;
@@ -1625,6 +1815,7 @@ function renderSummary() {
   if (r) fillGuestOptions($('#bookingGuests'), r.capacity, $('#bookingGuests').value);
   $('#guestHint').textContent = r ? (state.lang === 'km' ? `អាចមានភ្ញៀវរហូតដល់ ${r.capacity} នាក់ ក្នុង ${r.name}.` : `Up to ${r.capacity} ${t(r.capacity === 1 ? 'guest.one' : 'guest.many')} in ${r.name}.`) : t('guestHint');
   updatePaymentCheckout(r, nights);
+  renderBookingRoomCards();
 }
 function updatePaymentCheckout(r, nights) {
   const valid = !!r && nights > 0;
@@ -1660,7 +1851,7 @@ function updatePaymentCheckout(r, nights) {
     paymentTimerInterval = setInterval(renderTimer, 1000);
   }
 }
-function startBooking(roomId) { const r = roomById(roomId); if (!r) return; if ($('#roomDetailModal').classList.contains('is-open')) closeModal('#roomDetailModal'); if ($('#hotelDetailModal').classList.contains('is-open')) closeHotelDetail(); populateRoomSelects(); $('#bookingRoom').value = r.id; fillGuestOptions($('#bookingGuests'), r.capacity, state.search?.guests || 1); if (state.search) { $('#bookingCheckIn').value = state.search.checkIn; $('#bookingCheckOut').value = state.search.checkOut } renderSummary(); navigate('booking') }
+function startBooking(roomId) { const r = roomById(roomId); if (!r) return; state.bookingHotelId = r.hotelId; state.bookingRoomNotice = ''; if ($('#roomDetailModal').classList.contains('is-open')) closeModal('#roomDetailModal'); if ($('#hotelDetailModal').classList.contains('is-open')) closeHotelDetail(); populateRoomSelects(); $('#bookingRoom').value = r.id; fillGuestOptions($('#bookingGuests'), r.capacity, state.search?.guests || 1); if (state.search) { $('#bookingCheckIn').value = state.search.checkIn; $('#bookingCheckOut').value = state.search.checkOut; $('#bookingCheckOut').min = addDaysISO(state.search.checkIn, 1); if (!bookingRoomStatus(r, state.search.checkIn, state.search.checkOut).available) { $('#bookingRoom').value = ''; state.bookingRoomNotice = t('booking.roomBecameUnavailable') } } renderSummary(); navigate('booking') }
 function onRoomSelectChange() { renderSummary(); clearFieldErrors($('#bookingForm')) }
 async function onBookingSubmit(e) {
   e.preventDefault();
@@ -1829,7 +2020,7 @@ function openReceipt(id) {
   const status = b.status === 'cancelled' ? t('common.cancelled') : t('common.confirmed');
   const guestContact = [b.email ? `<span>${escapeHtml(b.email)}</span>` : '', b.phone ? `<span>${escapeHtml(b.phone)}</span>` : ''].join('');
   $('#receiptTitle').textContent = t('booking.receiptTitle');
-  $('#receiptBody').innerHTML = `<div class="receipt-header"><div><p class="receipt-kicker">HOME STAY</p><h3>${escapeHtml(b.hotelName)}</h3><p>${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))}</p></div><div class="receipt-status"><span class="badge badge-confirmed">${escapeHtml(status)}</span><small>${t('hotel.payAtHotel')}</small></div></div><div class="receipt-reference"><div><span>${t('booking.reference')}</span><strong>${escapeHtml(b.bookingCode || b.id)}</strong></div><div><span>${t('common.id')}</span><strong>${escapeHtml(b.id)}</strong></div><div><span>${t('booking.bookingDate')}</span><strong>${formatDate(String(b.createdAt || '').slice(0, 10))}</strong></div></div><section class="receipt-section"><h4>${t('booking.guestDetails')}</h4><div class="receipt-grid"><div><span>${t('common.name')}</span><strong>${escapeHtml(b.guestName)}</strong></div><div class="receipt-contact">${guestContact || '<span>—</span>'}</div></div></section><section class="receipt-section"><h4>${t('booking.stayDetails')}</h4><div class="receipt-grid"><div><span>${t('booking.checkIn')}</span><strong>${formatDate(b.checkIn)}</strong></div><div><span>${t('booking.checkOut')}</span><strong>${formatDate(b.checkOut)}</strong></div><div><span>${t('booking.nights')}</span><strong>${nights}</strong></div><div><span>${t('common.guests')}</span><strong>${b.guests}</strong></div><div><span>${t('common.room')}</span><strong>#${escapeHtml(b.roomNumber || '—')} · ${escapeHtml(b.roomName)}</strong></div><div><span>${t('booking.roomType')}</span><strong>${escapeHtml(roomTypeLabel(b.roomType))}</strong></div></div></section><section class="receipt-section"><h4>${t('booking.priceBreakdown')}</h4><div class="receipt-price-row"><span>${t('booking.nightlyRate')} × ${nights} ${t(nights === 1 ? 'booking.oneNight' : 'booking.manyNights')}</span><strong>${formatPrice(rate)} × ${nights}</strong></div><div class="receipt-price-row receipt-total"><span>${t('booking.totalDue')}</span><strong>${formatPrice(total)}</strong></div></section><div class="receipt-payment"><span>${t('booking.paymentMethod')}</span><strong>${t('hotel.payAtHotel')}</strong></div>${b.request ? `<div class="receipt-request"><span>${t('form.request')}</span><p>${escapeHtml(b.request)}</p></div>` : ''}`;
+  $('#receiptBody').innerHTML = `<div class="receipt-header"><div><p class="receipt-kicker">KHMERSTAY</p><h3>${escapeHtml(b.hotelName)}</h3><p>${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))}</p></div><div class="receipt-status"><span class="badge badge-confirmed">${escapeHtml(status)}</span><small>${t('hotel.payAtHotel')}</small></div></div><div class="receipt-reference"><div><span>${t('booking.reference')}</span><strong>${escapeHtml(b.bookingCode || b.id)}</strong></div><div><span>${t('common.id')}</span><strong>${escapeHtml(b.id)}</strong></div><div><span>${t('booking.bookingDate')}</span><strong>${formatDate(String(b.createdAt || '').slice(0, 10))}</strong></div></div><section class="receipt-section"><h4>${t('booking.guestDetails')}</h4><div class="receipt-grid"><div><span>${t('common.name')}</span><strong>${escapeHtml(b.guestName)}</strong></div><div class="receipt-contact">${guestContact || '<span>—</span>'}</div></div></section><section class="receipt-section"><h4>${t('booking.stayDetails')}</h4><div class="receipt-grid"><div><span>${t('booking.checkIn')}</span><strong>${formatDate(b.checkIn)}</strong></div><div><span>${t('booking.checkOut')}</span><strong>${formatDate(b.checkOut)}</strong></div><div><span>${t('booking.nights')}</span><strong>${nights}</strong></div><div><span>${t('common.guests')}</span><strong>${b.guests}</strong></div><div><span>${t('common.room')}</span><strong>#${escapeHtml(b.roomNumber || '—')} · ${escapeHtml(b.roomName)}</strong></div><div><span>${t('booking.roomType')}</span><strong>${escapeHtml(roomTypeLabel(b.roomType))}</strong></div></div></section><section class="receipt-section"><h4>${t('booking.priceBreakdown')}</h4><div class="receipt-price-row"><span>${t('booking.nightlyRate')} × ${nights} ${t(nights === 1 ? 'booking.oneNight' : 'booking.manyNights')}</span><strong>${formatPrice(rate)} × ${nights}</strong></div><div class="receipt-price-row receipt-total"><span>${t('booking.totalDue')}</span><strong>${formatPrice(total)}</strong></div></section><div class="receipt-payment"><span>${t('booking.paymentMethod')}</span><strong>${t('hotel.payAtHotel')}</strong></div>${b.request ? `<div class="receipt-request"><span>${t('form.request')}</span><p>${escapeHtml(b.request)}</p></div>` : ''}`;
   $('#receiptPrint').dataset.printReceipt = b.id;
   openModal('#receiptModal');
 }
@@ -2243,7 +2434,7 @@ async function onPartnerChangePasswordSubmit(e) {
       return;
     }
     if (!partner) {
-      partner = { id: `partner-${Date.now()}`, partnerName: partnerIdentityName(email), email, role: 'partner', hotelName: 'Demo Partner', provinceId: 'pp', address: '', rooms: 1, status: 'approved', demo: true };
+      partner = { id: `partner-${Date.now()}`, partnerName: partnerIdentityName(email), email, role: 'partner', hotelName: 'Sokha Chenda Hospitality', provinceId: 'pp', address: '', rooms: 1, status: 'approved', demo: true };
       state.partners.push(partner);
     }
     partner.password = newPassword;
@@ -2356,7 +2547,7 @@ function renderAdmin() {
   $('#adminRoomsEmpty').hidden = filteredRooms.length > 0;
   $('#adminRoomsEmpty').textContent = roomQuery || roomType !== 'all' ? t('dashboard.noMatchingResults') : t('dashboard.noRooms');
   $('#adminRoomsBody').innerHTML = filteredRooms.map(r => { const h = hotelById(r.hotelId); return `<tr><td>#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)}</td><td>${escapeHtml(h?.name || '—')}</td><td>${escapeHtml(roomTypeLabel(r.type))}</td><td>${money(r.price)}</td><td>${r.capacity}</td><td class="actions"><button class="btn btn-sm btn-ghost" type="button" data-edit-room="${r.id}"><img src="images/icons/edit.svg" alt="" aria-hidden="true">${t('common.edit')}</button><button class="btn btn-sm btn-danger" type="button" data-delete-room="${r.id}"><img src="images/icons/trash.svg" alt="" aria-hidden="true">${t('common.delete')}</button></td></tr>` }).join('');
-  $('#provinceBreakdown').innerHTML = state.provinces.map(p => { const hotelCount = state.hotels.filter(h => h.provinceId === p.id).length, bookingCount = state.bookings.filter(b => b.provinceId === p.id).length; if (!hotelCount && !bookingCount) return ''; return `<div class="breakdown-item"><strong><img src="images/icons/province.svg" alt="" aria-hidden="true"> ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</strong><span>${hotelCount} ${t('common.hotels')} · ${bookingCount} ${t('common.bookings')}</span></div>` }).join('')
+  $('#provinceBreakdown').innerHTML = state.provinces.map(p => { const hotelCount = state.hotels.filter(h => h.provinceId === p.id).length, bookingCount = state.bookings.filter(b => b.provinceId === p.id).length; if (!hotelCount && !bookingCount) return ''; return `<div class="breakdown-item"><strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg> ${escapeHtml(state.lang === 'km' ? p.nameKh : p.nameEn)}</strong><span>${hotelCount} ${t('common.hotels')} · ${bookingCount} ${t('common.bookings')}</span></div>` }).join('')
 }
 
 function updateSearchClearButtons() {
@@ -2543,9 +2734,41 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#filterMinPrice').addEventListener('input', e => { state.filters.minPrice = Math.min(state.filters.maxPrice, Number(e.target.value) || 0); e.target.value = state.filters.minPrice; updatePriceSlider(); renderHotels() });
   $('#filterClear').addEventListener('click', resetHotelFilters);
   $('#bookingRoom').addEventListener('change', () => { onRoomSelectChange(); updateBookingProgress() });
+  $('#bookingRoomFilters').addEventListener('click', event => {
+    const button = event.target.closest('[data-booking-room-filter]');
+    if (!button) return;
+    state.bookingRoomTypeFilter = button.dataset.bookingRoomFilter;
+    renderBookingRoomCards();
+  });
+  $('#bookingRoomCards').addEventListener('click', event => {
+    const button = event.target.closest('[data-booking-room]');
+    if (!button || button.disabled) return;
+    const room = roomById(button.dataset.bookingRoom);
+    if (!room) return;
+    state.bookingRoomNotice = '';
+    $('#bookingRoom').value = room.id;
+    onRoomSelectChange();
+    updateBookingProgress();
+  });
   $('#bookingForm').addEventListener('submit', onBookingSubmit);
   ['bookingName', 'bookingEmail', 'bookingPhone', 'bookingGuests'].forEach(id => ['input', 'change'].forEach(eventName => $('#' + id).addEventListener(eventName, updateBookingProgress)));
-  ['bookingCheckIn', 'bookingCheckOut'].forEach(id => { $('#' + id).addEventListener('input', updateBookingProgress); $('#' + id).addEventListener('change', () => { renderSummary(); updateBookingProgress() }) });
+  ['bookingCheckIn', 'bookingCheckOut'].forEach(id => {
+    $('#' + id).addEventListener('input', updateBookingProgress);
+    $('#' + id).addEventListener('change', () => {
+      const checkIn = $('#bookingCheckIn').value;
+      $('#bookingCheckOut').min = checkIn ? addDaysISO(checkIn, 1) : '';
+      const checkOut = $('#bookingCheckOut').value;
+      const selected = selectedRoom();
+      if (selected && checkIn && checkOut && checkOut > checkIn && !bookingRoomStatus(selected, checkIn, checkOut).available) {
+        $('#bookingRoom').value = '';
+        state.bookingRoomNotice = t('booking.roomBecameUnavailable');
+      } else if (selected && checkIn && checkOut && checkOut > checkIn) {
+        state.bookingRoomNotice = '';
+      }
+      renderSummary();
+      updateBookingProgress();
+    });
+  });
   $('#myBookingsForm').addEventListener('submit', e => { e.preventDefault(); const query = $('#myEmail').value.trim().toLowerCase(); if (isEmail(query)) safeSetEmail(query); renderMyBookings() });
   $('#editForm').addEventListener('submit', onEditSubmit); $('#roomForm').addEventListener('submit', onRoomSubmit);
   $('#partnerForm').addEventListener('submit', onPartnerSubmit);
