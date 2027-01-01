@@ -129,10 +129,17 @@
         <form class="card form-card" id="bookingForm" novalidate>
           <div class="form-error" id="bookingErrors" role="alert" hidden></div>
           <label class="field"><span data-i18n="form.hotel">Hotel</span><input type="text" id="bookingHotel" readonly></label>
-          <label class="field"><span data-i18n="form.room">Room</span><select id="bookingRoom"><option value="">â€” Choose a room â€”</option></select></label>
+          <div class="field-row booking-dates-row"><label class="field"><span data-i18n="form.checkin">Check-in</span><input type="date" id="bookingCheckIn"></label><label class="field"><span data-i18n="form.checkout">Check-out</span><input type="date" id="bookingCheckOut"></label></div>
+          <section class="booking-room-picker" aria-labelledby="bookingRoomLabel">
+            <h3 id="bookingRoomLabel" data-i18n="form.room">Room</h3>
+            <p class="booking-room-availability" id="bookingRoomAvailability" role="status" aria-live="polite"></p>
+            <p class="booking-room-notice" id="bookingRoomNotice" role="status" hidden></p>
+            <div class="booking-room-filters" id="bookingRoomFilters" role="group" aria-label="Filter rooms"></div>
+            <div class="booking-room-list-scroll"><div class="booking-room-cards" id="bookingRoomCards"></div></div>
+            <label class="field booking-room-native-field"><span data-i18n="form.room">Room</span><select id="bookingRoom" class="booking-room-native-select" tabindex="-1" aria-hidden="true"><option value="">Choose a room</option></select></label>
+          </section>
           <label class="field"><span data-i18n="form.fullName">Full name</span><input type="text" id="bookingName" autocomplete="name" placeholder="e.g. Sokha Chan" data-i18n-placeholder="placeholder.name"></label>
           <div class="field-row"><label class="field"><span data-i18n="form.email">Email</span><input type="email" id="bookingEmail" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="placeholder.email"></label><label class="field"><span data-i18n="form.phone">Phone</span><input type="tel" id="bookingPhone" autocomplete="tel" placeholder="+855 12 345 678" data-i18n-placeholder="placeholder.phone"></label></div>
-          <div class="field-row"><label class="field"><span data-i18n="form.checkin">Check-in</span><input type="date" id="bookingCheckIn"></label><label class="field"><span data-i18n="form.checkout">Check-out</span><input type="date" id="bookingCheckOut"></label></div>
           <label class="field"><span data-i18n="form.guests">Guests</span><select id="bookingGuests"></select><small class="hint" id="guestHint" data-i18n="guestHint">Guests cannot exceed the room capacity.</small></label>
           <label class="field"><span><span data-i18n="form.request">Special request</span> <small class="muted">(<span data-i18n="common.optional">optional</span>)</small></span><textarea id="bookingRequest" rows="3"></textarea></label>
           <section class="payment-checkout" id="bookingPaymentCheckout">
@@ -310,6 +317,6 @@
 
   
   <script src="js/api.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20270101-map-places"></script>
 </body>
 </html>

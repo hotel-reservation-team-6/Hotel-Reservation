@@ -6,7 +6,9 @@ exports.getAll = async (req, res) => {
     pool.query(`SELECT id, name_kh AS "nameKh", name_en AS "nameEn", region, description, emoji
                 FROM provinces ORDER BY seq`),
     pool.query(`SELECT id, province_id AS "provinceId", name, description, star_rating AS "starRating",
-                       price_from AS "priceFrom", emoji, address, phone, status
+                       price_from AS "priceFrom", emoji, address,
+                       landmark_distance AS "landmarkDistance", latitude, longitude,
+                       map_query AS "mapQuery", phone, status
                 FROM hotels WHERE status='approved' ORDER BY seq`),
     pool.query(`SELECT r.id, r.hotel_id AS "hotelId", r.province_id AS "provinceId", r.name, r.type, r.price,
                        r.capacity, r.icon, r.amenities, r.total_units AS "totalUnits",

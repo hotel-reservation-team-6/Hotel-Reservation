@@ -42,7 +42,7 @@ ON CONFLICT (email) DO NOTHING;
 
 -- Hotels
 INSERT INTO hotels (id, province_id, name, description, star_rating, price_from, emoji, address, phone, status) VALUES
-  ('h1', 'pp', 'Mekong Crown Riverside Hotel', 'An elegant riverside address with considered service and sweeping Tonle Sap views.', 5, 58, '🌆', '12 Riverside Avenue, Phnom Penh', '+855 23 000 001', 'approved'),
+  ('h1', 'pp', 'Aurea Central Hotel', 'An elegant riverside address with considered service and sweeping Tonle Sap views.', 5, 58, '🌆', '132 Preah Monivong Boulevard (93), Phnom Penh, Cambodia', '+855 23 000 001', 'approved'),
   ('h2', 'pp', 'Norodom Grand Hotel', 'Contemporary rooms, thoughtful Khmer dining and a central Phnom Penh address.', 4, 72, '🏨', 'Norodom Boulevard, Phnom Penh', '+855 23 000 002', 'approved'),
   ('h3', 'si', 'Angkor Serey Garden Retreat', 'A tranquil garden retreat with convenient access to Angkor and Siem Reap old market.', 5, 85, '🛕', 'Wat Bo Road, Siem Reap', '+855 63 000 003', 'approved'),
   ('h4', 'si', 'Sokha Angkor Boutique Hotel', 'Warm boutique hospitality in a convenient location near Siem Reap night market.', 3, 48, '🌺', 'Pokambor Avenue, Siem Reap', '+855 63 000 004', 'approved'),
@@ -61,8 +61,8 @@ INSERT INTO hotels (id, province_id, name, description, star_rating, price_from,
   ('h13', 'sr', 'Mekong Veranda Riverside Lodge', 'A riverside base for exploring Stung Treng river islands and waterfalls.', 3, 43, '🏞️', 'Riverside Road, Stung Treng', '+855 74 000 013', 'approved'),
   ('h14', 'rk', 'Yeak Laom Highlands Resort', 'A nature-led highland escape within reach of Yeak Laom Lake and Banlung.', 4, 58, '🌋', 'Yeak Laom Road, Banlung', '+855 75 000 014', 'approved'),
   ('h15', 'mk', 'Mondulkiri Highland Lodge', 'A cool-climate retreat with forested hill views near Sen Monorom.', 4, 62, '🐘', 'Sen Monorom Hill Road', '+855 76 000 015', 'approved'),
-  ('h16', 'kr', 'Kratie Mekong Dolphin Lodge', 'A relaxed riverside lodge for exploring the Mekong and its dolphin habitat.', 3, 49, '🐬', 'Mekong Road, Kratie', '+855 72 000 016', 'approved'),
-  ('h17', 'kp', 'Sambor Prei Kuk Heritage Lodge', 'A gracious countryside stay near Sambor Prei Kuk historic temple complex.', 3, 39, '🏛️', 'National Road 6, Kampong Thom', '+855 62 000 017', 'approved'),
+  ('h16', 'kr', 'Mekong Dolphin Hotel', 'A relaxed riverside lodge for exploring the Mekong and its dolphin habitat.', 3, 49, '🐬', 'Preah Soramarith Street, Kratie City, Cambodia', '+855 72 000 016', 'approved'),
+  ('h17', 'kp', 'Glorious Hotel & Spa', 'A gracious countryside stay near Sambor Prei Kuk historic temple complex.', 3, 39, '🏛️', 'National Road #6, Phum Balang Khang Lech, Sangkat Damrei Choan Khla, Krong Steung Saen, Kampong Thom, Cambodia', '+855 62 000 017', 'approved'),
   ('h18', 'kc', 'Koh Pen Riverside Retreat', 'A leafy riverside retreat near Kampong Cham orchards and Koh Pen island.', 3, 41, '🌿', 'Mekong Road, Kampong Cham', '+855 42 000 018', 'approved'),
   ('h19', 'ks', 'Kampong Speu Mountain Resort', 'A relaxed mountain escape with convenient access to local trails and countryside.', 4, 48, '⛰️', 'National Road 4, Chbar Mon', '+855 25 000 019', 'approved'),
   ('h20', 'kk', 'Bassac Garden Riverside Hotel', 'A polished riverside base in Takhmao, close to Phnom Penh and the Bassac River.', 3, 44, '🌊', 'National Road 21, Takhmao', '+855 23 000 020', 'approved'),
@@ -77,7 +77,7 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Keep the seed catalogue polished on both fresh and existing databases.
 UPDATE hotels SET name = CASE id
-  WHEN 'h1' THEN 'Mekong Crown Riverside Hotel'
+  WHEN 'h1' THEN 'Aurea Central Hotel'
   WHEN 'h2' THEN 'Norodom Grand Hotel'
   WHEN 'h3' THEN 'Angkor Serey Garden Retreat'
   WHEN 'h4' THEN 'Sokha Angkor Boutique Hotel'
@@ -92,8 +92,8 @@ UPDATE hotels SET name = CASE id
   WHEN 'h13' THEN 'Mekong Veranda Riverside Lodge'
   WHEN 'h14' THEN 'Yeak Laom Highlands Resort'
   WHEN 'h15' THEN 'Mondulkiri Highland Lodge'
-  WHEN 'h16' THEN 'Kratie Mekong Dolphin Lodge'
-  WHEN 'h17' THEN 'Sambor Prei Kuk Heritage Lodge'
+  WHEN 'h16' THEN 'Mekong Dolphin Hotel'
+  WHEN 'h17' THEN 'Glorious Hotel & Spa'
   WHEN 'h18' THEN 'Koh Pen Riverside Retreat'
   WHEN 'h19' THEN 'Kampong Speu Mountain Resort'
   WHEN 'h20' THEN 'Bassac Garden Riverside Hotel'
@@ -375,6 +375,73 @@ UPDATE bookings b
 SET room_number = r.room_number
 FROM rooms r
 WHERE b.room_id = r.id AND b.room_number = '';
+
+-- Demo hotel locations use documented town/area coordinates, not verified hotel entrances.
+UPDATE hotels AS h
+SET address = v.address,
+    landmark_distance = v.landmark_distance,
+    latitude = v.latitude,
+    longitude = v.longitude,
+    map_query = CASE h.id
+      WHEN 'h1' THEN 'Aurea Central Hotel, Phnom Penh, Cambodia'
+      WHEN 'h2' THEN 'Somerset Norodom Phnom Penh, Cambodia'
+      WHEN 'h3' THEN 'Serey Garden Retreat, Siem Reap, Cambodia'
+      WHEN 'h4' THEN 'Sokha Angkor Resort, Siem Reap, Cambodia'
+      WHEN 'h5' THEN 'Kampot Riverfront Boutique, Kampot, Cambodia'
+      WHEN 'h6' THEN 'Kep Bay Hotel & Resort, Kep, Cambodia'
+      WHEN 'h7' THEN 'Ream YoHo Resort, Sihanoukville, Cambodia'
+      WHEN 'h8' THEN 'The Sanctuary Villa Battambang, Cambodia'
+      WHEN 'h9' THEN 'Memoria Palace & Resort, Pailin, Cambodia'
+      WHEN 'h10' THEN 'Pyramid Hotel & Spa, Serei Saophoan, Cambodia'
+      WHEN 'h11' THEN 'Choranay Inn, Samraong, Oddar Meanchey, Cambodia'
+      WHEN 'h12' THEN 'Sokha Home Guesthouse, Krong Preah Vihear, Cambodia'
+      WHEN 'h13' THEN 'Stung Treng Resort, Stung Treng, Cambodia'
+      WHEN 'h14' THEN 'Yeak Loam Hotel, Banlung, Ratanakiri, Cambodia'
+      WHEN 'h15' THEN 'Pidoma Resort by EHM, Senmonorom, Mondulkiri, Cambodia'
+      WHEN 'h16' THEN 'Mekong Dolphin Hotel, Kratie, Cambodia'
+      WHEN 'h17' THEN 'Glorious Hotel & Spa, Kampong Thom, Cambodia'
+      WHEN 'h18' THEN 'LBN Asian Hotel, Kampong Cham, Cambodia'
+      WHEN 'h19' THEN 'Palm River Hotel, Chbar Mon, Kampong Speu, Cambodia'
+      WHEN 'h20' THEN 'Villa Minou Ta Khmau, Kandal, Cambodia'
+      WHEN 'h21' THEN 'Suong Town, Tboung Khmum, Cambodia'
+      WHEN 'h22' THEN 'Waikor Hotel, Svay Rieng, Cambodia'
+      WHEN 'h23' THEN 'Daily Prey Veng Guest House, Prey Veng, Cambodia'
+      WHEN 'h24' THEN 'Alice Villa Hotel, Doun Kaev, Takeo, Cambodia'
+      WHEN 'h25' THEN 'Koh Kong Resort, Koh Kong, Cambodia'
+      WHEN 'h26' THEN 'Sovannaphum Hotel, Kampong Chhnang, Cambodia'
+      WHEN 'h27' THEN 'Pursat Riverside Hotel & Spa, Pursat, Cambodia'
+      ELSE v.address
+    END
+FROM (VALUES
+  ('h1', '132 Preah Monivong Boulevard (93), Phnom Penh, Cambodia', 'Approx. 270 m from Central Market', 11.56979, 104.91865),
+  ('h2', 'Norodom Boulevard, Phnom Penh, Cambodia', 'Approx. 0.8 km from Independence Monument', 11.5565, 104.9275),
+  ('h3', 'Wat Bo Road, Siem Reap, Cambodia', 'Approx. 1.2 km from Old Market', 13.356, 103.862),
+  ('h4', 'Sivatha Boulevard, Siem Reap, Cambodia', 'Approx. 0.5 km from Pub Street', 13.357, 103.856),
+  ('h5', 'Riverside Road, Kampot, Cambodia', 'Approx. 0.3 km from Kampot Riverside', 10.61028, 104.18139),
+  ('h6', 'Crab Market Road, Kep, Cambodia', 'Approx. 0.2 km from Kep Crab Market', 10.48278, 104.31667),
+  ('h7', 'Ochheuteal Street, Sihanoukville, Cambodia', 'Approx. 1 km from Ochheuteal Beach', 10.63583, 103.50167),
+  ('h8', 'Street 1, Battambang, Cambodia', 'Approx. 0.6 km from Battambang Central Market', 13.10278, 103.19833),
+  ('h9', 'Phnom Yat Road, Pailin, Cambodia', 'Approx. 0.7 km from Pailin town center', 12.84889, 102.60917),
+  ('h10', 'National Road 5, Serei Saophoan, Cambodia', 'Approx. 0.4 km from Serei Saophoan Market', 13.58583, 102.97361),
+  ('h11', 'National Road 68, Samraong, Cambodia', 'Approx. 0.8 km from Samraong town center', 14.18167, 103.5175),
+  ('h12', 'National Road 62, Tbaeng Meanchey, Cambodia', 'Approx. 0.8 km from Tbaeng Meanchey Market', 13.80722, 104.98056),
+  ('h13', 'Riverside Road, Stung Treng, Cambodia', 'Approx. 0.5 km from Stung Treng Riverside', 13.52583, 105.96833),
+  ('h14', 'Yeak Laom Road, Banlung, Cambodia', 'Approx. 5 km from Yeak Laom Lake', 13.73944, 106.98722),
+  ('h15', 'Sen Monorom town center, Cambodia', 'Approx. 1 km from Sen Monorom Market', 12.45583, 107.18806),
+  ('h16', 'Preah Soramarith Street, Kratie City, Cambodia', 'Near the Mekong Riverside', 12.4914, 106.0159),
+  ('h17', 'National Road #6, Phum Balang Khang Lech, Sangkat Damrei Choan Khla, Krong Steung Saen, Kampong Thom, Cambodia', 'Approx. 33 km from Sambor Prei Kuk', 12.687939, 104.899191),
+  ('h18', 'Mekong Road, Kampong Cham, Cambodia', 'Approx. 1 km from Koh Pen ferry', 11.99333, 105.464),
+  ('h19', 'National Road 4, Chbar Mon, Cambodia', 'Approx. 0.5 km from Chbar Mon Market', 11.45333, 104.52083),
+  ('h20', 'National Road 21, Ta Khmau, Cambodia', 'Approx. 1 km from Ta Khmau Riverside', 11.48333, 104.95),
+  ('h21', 'National Road 7, Suong, Cambodia', 'Approx. 0.5 km from Suong Market', 11.91167, 105.65833),
+  ('h22', 'National Road 1, Svay Rieng, Cambodia', 'Approx. 0.6 km from Svay Rieng Market', 11.08778, 105.79944),
+  ('h23', 'National Road 11, Prey Veng, Cambodia', 'Approx. 0.5 km from Prey Veng Market', 11.48694, 105.32528),
+  ('h24', 'National Road 2, Doun Kaev, Takeo, Cambodia', 'Approx. 0.8 km from Doun Kaev Market', 10.99083, 104.785),
+  ('h25', 'National Road 48, Koh Kong, Cambodia', 'Approx. 1 km from Koh Kong Riverside', 11.61528, 102.98389),
+  ('h26', 'National Road 5, Kampong Chhnang, Cambodia', 'Approx. 1 km from Kampong Chhnang Market', 12.25, 104.66667),
+  ('h27', 'National Road 5, Pursat, Cambodia', 'Approx. 0.5 km from Pursat Riverside', 12.53889, 103.91917)
+) AS v(id, address, landmark_distance, latitude, longitude)
+WHERE h.id = v.id;
 
 -- Reviews
 INSERT INTO reviews (id, hotel_id, name, text, rating, breakdown, created_at) VALUES
