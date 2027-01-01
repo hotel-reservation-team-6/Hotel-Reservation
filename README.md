@@ -27,6 +27,30 @@ Hotel-Booking/
 
 ## Run it
 
+### With Docker
+
+Build and start the complete application (PostgreSQL + API + Front-end):
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3001**. The database is initialized automatically and stored in a Docker volume.
+
+Stop the containers:
+
+```bash
+docker compose down
+```
+
+To remove the database data as well:
+
+```bash
+docker compose down -v
+```
+
+### With Node.js and PostgreSQL
+
 1. Install Node.js and PostgreSQL.
 2. Create an empty database:
    ```
