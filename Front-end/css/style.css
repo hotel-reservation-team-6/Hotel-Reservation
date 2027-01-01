@@ -738,7 +738,9 @@ textarea {
     opacity: 1;
     transform: none
   }
+}
 
+@media(max-width:900px) {
   .partner-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr))
   }
@@ -4406,7 +4408,8 @@ td.actions {
   margin: 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2
+  -webkit-line-clamp: 2;
+  line-clamp: 2
 }
 
 .hotel-foot {
@@ -4775,17 +4778,17 @@ td.actions {
 
 .hotel-detail-hero {
   position: relative;
-  height: clamp(180px, 30vw, 340px);
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--navy), var(--navy2))
+  background: #f4f6f8
 }
 
 .hotel-detail-photo {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 16 / 7;
-  object-fit: cover
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px
 }
 
 .hotel-detail-content {
@@ -4943,10 +4946,6 @@ td.actions {
     padding: 1rem
   }
 
-  .hotel-detail-hero {
-    height: 190px
-  }
-
   .hotel-detail-header {
     flex-direction: column
   }
@@ -4993,16 +4992,11 @@ td.actions {
 .province-card .province-img,
 .hotel-banner img,
 .room-media img,
-.hotel-detail-photo,
 .booking-qr img,
 .booking-card-qr img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover
-}
-
-.hotel-detail-photo {
-  aspect-ratio: 16 / 7
 }
 
 .booking-qr img,
