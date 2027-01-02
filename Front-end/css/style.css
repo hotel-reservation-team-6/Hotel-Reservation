@@ -3178,8 +3178,57 @@ td.actions {
   font-weight: 700
 }
 
+.booking-success-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 1.5rem
+}
+
+.booking-success-copy {
+  min-width: 0
+}
+
+.booking-success-copy h3 {
+  margin: 0 0 .45rem
+}
+
+.booking-success-copy p {
+  margin: .45rem 0
+}
+
+.booking-success-layout .booking-qr {
+  flex-direction: column;
+  justify-self: center;
+  gap: .35rem;
+  margin: 0;
+  text-align: center
+}
+
+.booking-success-layout .booking-qr img {
+  width: 120px;
+  height: 120px;
+  flex: none;
+  aspect-ratio: 1;
+  object-fit: contain
+}
+
+.booking-success-copy .receipt-actions {
+  margin-top: .65rem
+}
+
 .booking-actions {
   flex-wrap: wrap
+}
+
+@media (max-width: 560px) {
+  .booking-success-layout {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .booking-success-layout .booking-qr {
+    justify-self: center
+  }
 }
 
 .sr-only {

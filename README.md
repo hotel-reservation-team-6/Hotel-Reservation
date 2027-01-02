@@ -67,7 +67,7 @@ docker compose down -v
    ```
 4. Open **http://localhost:3001** (or the port set in `Back-end/.env`).
 
-You can also open `Front-end/index.html` with VS Code Live Server (port 5501); it will call the API on port 3001. Bookings are only confirmed after the API stores them in PostgreSQL. Start the back-end and database before submitting a booking.
+You can also open `Front-end/index.html` with VS Code Live Server (port 5501) or directly as a file; both connect to the API on port 3001. Bookings are only confirmed after the API stores them in PostgreSQL. Start the back-end and database before submitting a booking.
 
 ## Demo accounts (front-end demo login)
 

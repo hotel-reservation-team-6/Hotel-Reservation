@@ -180,6 +180,14 @@
           </section>
           <div class="booking-step-actions"><button class="btn btn-ghost" id="bookingBackToDetails" type="button" data-i18n="booking.back">Back</button><button class="btn btn-navy" id="bookingSubmit" type="submit"><span data-i18n="booking.confirmBooking">Confirm Booking</span><span class="button-spinner" id="bookingSpinner" aria-hidden="true" hidden></span></button></div>
           </section>
+          <section class="booking-wizard-panel" data-booking-step="4" aria-labelledby="bookingConfirmationHeading" hidden>
+            <h3 class="booking-step-heading" id="bookingConfirmationHeading" data-i18n="progress.success">Confirmation</h3>
+            <div class="success-banner booking-confirmation" id="bookingConfirmation" role="status" aria-live="polite"></div>
+            <div class="booking-step-actions">
+              <a class="btn btn-ghost" href="#my" data-page="my" data-i18n="nav.bookings">My Bookings</a>
+              <a class="btn btn-navy" href="#home" data-page="home" data-i18n="nav.home">Home</a>
+            </div>
+          </section>
         </form>
         <aside class="card summary-card"><h3 data-i18n="booking.yourStay">Your stay</h3><div class="summary-room" id="summaryRoom">No room selected</div><dl class="summary-list"><div><dt data-i18n="common.hotel">Hotel</dt><dd id="summaryHotel">â€”</dd></div><div><dt data-i18n="common.province">Province</dt><dd id="summaryProvince">â€”</dd></div><div><dt data-i18n="booking.dates">Dates</dt><dd id="summaryDates">Choose your dates</dd></div><div><dt data-i18n="booking.rate">Rate</dt><dd id="summaryRate">â€”</dd></div><div><dt data-i18n="booking.nights">Nights</dt><dd id="summaryNights">â€”</dd></div><div class="summary-calculation"><dt class="sr-only" data-i18n="booking.calculationLabel">Price calculation</dt><dd id="summaryCalculation" aria-live="polite"></dd></div><div class="summary-total"><dt data-i18n="booking.total">Total</dt><dd id="summaryTotal">â€”</dd></div></dl></aside>
       </div>
