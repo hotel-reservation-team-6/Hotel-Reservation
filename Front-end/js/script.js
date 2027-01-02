@@ -1613,7 +1613,7 @@ function renderHotelDetail(id, target) {
     ? candidateMapQuery
     : (DEFAULT_HOTEL_LOCATIONS[h.id] && h.address ? `${h.address}, ${p.nameEn}, Cambodia` : `${h.name}, ${p.nameEn}, Cambodia`);
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
-  const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapOpenUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`;
   const approximateLocationNote = DEFAULT_HOTEL_LOCATIONS[h.id]
     ? `<p class="hotel-map-note">${state.lang === 'km' ? KHMER_APPROXIMATE_LOCATION_NOTE : t('hotel.locationApproximate')}</p>`
     : '';
@@ -1642,7 +1642,13 @@ function renderHotelDetail(id, target) {
             <div><h3 id="hotelLocationTitle">${t('hotel.location')}</h3><p class="hotel-map-address">${escapeHtml(h.address || `${p.nameEn}, Cambodia`)}</p>${h.landmarkDistance ? `<p class="hotel-map-distance">${escapeHtml(h.landmarkDistance)}</p>` : ''}</div>
             <a class="btn btn-gold hotel-map-link" href="${escapeHtml(mapOpenUrl)}" target="_blank" rel="noopener noreferrer">${t('hotel.openGoogleMaps')}</a>
           </div>
-          <iframe class="hotel-map-frame" src="${escapeHtml(mapEmbedUrl)}" title="${escapeHtml(`${h.name} location on Google Maps`)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="hotel-map-body">
+            <a class="hotel-map-photo-link" href="${escapeHtml(mapOpenUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('hotel.openGoogleMaps'))}: ${escapeHtml(h.name)}">
+              <img src="${photo}" alt="${escapeHtml(h.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./images/koh-kong-rainforest-bay-resort.png'">
+              <span class="hotel-map-photo-caption"><strong>${escapeHtml(h.name)}</strong><span>${t('hotel.openGoogleMaps')}</span></span>
+            </a>
+            <iframe class="hotel-map-frame" src="${escapeHtml(mapEmbedUrl)}" title="${escapeHtml(`${h.name} location on Google Maps`)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
           ${approximateLocationNote}
         </section>
         <section class="hotel-detail-amenities">
