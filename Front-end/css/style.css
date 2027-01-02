@@ -90,6 +90,9 @@ html[lang="km"] {
   letter-spacing: .08em
 }
 
+.payment-badges { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-bottom: .35rem }
+.payment-demo-badge { display: inline-flex; align-items: center; min-height: 24px; padding: .2rem .55rem; border: 1px solid #eadba9; border-radius: 999px; background: #fbf6e8; color: #705a1a; font-size: .68rem; font-weight: 650 }
+
 .payment-status {
   display: inline-flex;
   align-items: center;
@@ -112,8 +115,9 @@ html[lang="km"] {
 
 .payment-checkout-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .85fr);
+  align-items: start;
+  gap: 1rem;
   padding: 1.2rem
 }
 
@@ -140,6 +144,9 @@ html[lang="km"] {
 .payment-merchant strong {
   font-size: .9rem
 }
+
+.payment-merchant-name { display: grid; gap: .12rem; text-align: right }
+.payment-merchant-name small { color: var(--muted); font-family: var(--font-kh); font-size: .82rem; font-weight: 500 }
 
 .payment-amount strong {
   color: var(--navy);
@@ -226,13 +233,13 @@ html[lang="km"] {
   font-size: .72rem
 }
 
-@media(max-width:900px) {
+@media(max-width:700px) {
   .payment-checkout-body {
     grid-template-columns: 1fr
   }
 
   .payment-qr-panel {
-    order: -1
+    order: 0
   }
 }
 
@@ -4341,6 +4348,33 @@ td.actions {
 
 .booking-layout > * {
   min-width: 0
+}
+
+.booking-wizard-panel[hidden] { display: none !important }
+.booking-wizard-panel { min-width: 0 }
+.selected-room-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1.25rem; padding: .9rem 1rem; border: 1px solid #e4e9f1; border-left: 3px solid var(--gold); border-radius: 12px; background: #f7f9fc }
+.selected-room-banner > div { display: grid; gap: .18rem; min-width: 0 }
+.selected-room-banner small { color: var(--muted); font-size: .76rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em }
+.selected-room-banner strong { color: var(--navy); overflow-wrap: anywhere }
+.selected-room-banner span { color: var(--muted); font-size: .86rem }
+.booking-change-room { padding: .35rem 0; border: 0; background: transparent; color: var(--navy); font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap }
+.booking-step-heading { margin: 0 0 1rem; color: var(--navy); font-family: var(--font-display); font-size: 1.2rem }
+.booking-step-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.25rem }
+.booking-step-actions .btn { min-height: 44px }
+.booking-summary-inline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0 0 1.1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #f8f9fb }
+.booking-summary-inline > div { display: grid; gap: .2rem; min-width: 0 }
+.booking-summary-inline span { color: var(--muted); font-size: .78rem }
+.booking-summary-inline strong { color: var(--navy); overflow-wrap: anywhere }
+.booking-progress li.is-current { color: var(--navy); font-weight: 750 }
+.booking-progress li.is-complete { color: var(--navy); border-color: var(--navy) }
+.booking-progress li.is-complete > span:first-child { background: var(--navy); color: #fff }
+.booking-progress li.is-current { border-color: var(--gold) }
+
+@media (max-width: 560px) {
+  .selected-room-banner { align-items: flex-start; flex-direction: column; gap: .55rem }
+  .booking-step-actions { align-items: stretch }
+  .booking-step-actions .btn { flex: 1; padding-inline: .6rem }
+  .booking-summary-inline { grid-template-columns: 1fr }
 }
 
 .booking-layout .field-row {

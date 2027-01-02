@@ -124,11 +124,12 @@
     <section id="page-favorites" class="page"><div class="container section-pad"><header class="section-head"><div><p class="eyebrow navy" data-i18n="favorites.eyebrow">Your saved stays</p><h2 data-i18n="favorites.title">My Favorites</h2></div></header><div class="guest-empty-state favorites-guest-state" id="favoritesGuestGate" hidden><p data-i18n="favorites.guestHint">Sign in as a guest to save your favorite hotels.</p><button class="btn btn-navy" type="button" data-open-login data-i18n="favorites.guestButton">Login</button></div><div class="hotel-grid" id="favoritesGrid"></div><p class="empty-state" id="favoritesEmpty" hidden data-i18n="favorites.empty">You haven't saved any hotels yet.</p></div></section>
     <section id="page-booking" class="page"><div class="container section-pad">
       <header class="section-head"><div><p class="eyebrow navy" data-i18n="pages.bookingEyebrow">Reservation</p><h2 data-i18n="pages.bookingTitle">Complete your booking</h2></div></header>
-      <ol class="booking-progress" id="bookingProgress" aria-label="Booking progress" data-i18n-aria="progress.label"><li class="is-current"><span>1</span><span data-i18n="progress.room">Choose room</span></li><li><span>2</span><span data-i18n="progress.details">Your details</span></li><li><span>3</span><span data-i18n="progress.confirm">Confirm</span></li><li><span>4</span><span data-i18n="progress.success">Success</span></li></ol>
+      <ol class="booking-progress" id="bookingProgress" aria-label="Booking progress" data-i18n-aria="progress.label"><li class="is-current"><span>1</span><span data-i18n="progress.room">Dates &amp; room</span></li><li><span>2</span><span data-i18n="progress.details">Guest details</span></li><li><span>3</span><span data-i18n="progress.confirm">Payment</span></li><li><span>4</span><span data-i18n="progress.success">Confirmation</span></li></ol>
       <div class="booking-layout">
         <form class="card form-card" id="bookingForm" novalidate>
           <div class="form-error" id="bookingErrors" role="alert" hidden></div>
-          <label class="field"><span data-i18n="form.hotel">Hotel</span><input type="text" id="bookingHotel" readonly></label>
+          <input type="hidden" id="bookingHotel">
+          <section class="booking-wizard-panel is-active" data-booking-step="1">
           <div class="field-row booking-dates-row"><label class="field"><span data-i18n="form.checkin">Check-in</span><input type="date" id="bookingCheckIn"></label><label class="field"><span data-i18n="form.checkout">Check-out</span><input type="date" id="bookingCheckOut"></label></div>
           <section class="booking-room-picker" aria-labelledby="bookingRoomLabel">
             <h3 id="bookingRoomLabel" data-i18n="form.room">Room</h3>
@@ -138,26 +139,35 @@
             <div class="booking-room-list-scroll"><div class="booking-room-cards" id="bookingRoomCards"></div></div>
             <label class="field booking-room-native-field"><span data-i18n="form.room">Room</span><select id="bookingRoom" class="booking-room-native-select" tabindex="-1" aria-hidden="true"><option value="">Choose a room</option></select></label>
           </section>
+          </section>
+          <section class="booking-wizard-panel" data-booking-step="2" aria-labelledby="bookingGuestHeading" hidden>
+          <div class="selected-room-banner"><div><small data-i18n="booking.selectedRoomLabel">Selected room</small><strong id="bookingSelectedRoomName"></strong><span id="bookingSelectedRoomMeta"></span></div><button class="booking-change-room" id="bookingChangeRoom" type="button" data-i18n="booking.changeRoom">Change room</button></div>
+          <h3 class="booking-step-heading" id="bookingGuestHeading" data-i18n="progress.details">Guest details</h3>
           <label class="field"><span data-i18n="form.fullName">Full name</span><input type="text" id="bookingName" autocomplete="name" placeholder="e.g. Sokha Chan" data-i18n-placeholder="placeholder.name"></label>
           <div class="field-row"><label class="field"><span data-i18n="form.email">Email</span><input type="email" id="bookingEmail" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="placeholder.email"></label><label class="field"><span data-i18n="form.phone">Phone</span><input type="tel" id="bookingPhone" autocomplete="tel" placeholder="+855 12 345 678" data-i18n-placeholder="placeholder.phone"></label></div>
           <label class="field"><span data-i18n="form.guests">Guests</span><select id="bookingGuests"></select><small class="hint" id="guestHint" data-i18n="guestHint">Guests cannot exceed the room capacity.</small></label>
           <label class="field"><span><span data-i18n="form.request">Special request</span> <small class="muted">(<span data-i18n="common.optional">optional</span>)</small></span><textarea id="bookingRequest" rows="3"></textarea></label>
+          <div class="booking-step-actions"><button class="btn btn-ghost" id="bookingBackToRoom" type="button" data-i18n="booking.back">Back</button><button class="btn btn-navy" id="bookingContinuePayment" type="button" data-i18n="booking.continuePayment">Continue to Payment</button></div>
+          </section>
+          <section class="booking-wizard-panel" data-booking-step="3" aria-labelledby="bookingPaymentHeading" hidden>
+          <h3 class="booking-step-heading" id="bookingPaymentHeading" data-i18n="progress.confirm">Confirm &amp; Payment</h3>
+          <div class="booking-summary-inline" id="bookingSummaryInline"></div>
           <section class="payment-checkout" id="bookingPaymentCheckout">
             <header class="payment-checkout-head">
-              <div><span class="payment-khqr-badge">KHQR</span><h3 data-i18n="payment.checkoutTitle">Secure payment checkout</h3><p data-i18n="payment.checkoutHint">Scan the ACLEDA KHQR with your banking app to pay this booking.</p></div>
+              <div><div class="payment-badges"><span class="payment-khqr-badge">KHQR</span><span class="payment-demo-badge" data-i18n="payment.demoBadge">Demo Payment / ការបង់ប្រាក់សាកល្បង</span></div><h3 data-i18n="payment.checkoutTitle">Secure payment checkout</h3><p data-i18n="payment.checkoutHint">Scan the ACLEDA KHQR with your banking app to pay this booking.</p></div>
               <div class="payment-status"><span class="payment-status-dot"></span><strong id="bookingPaymentStatus" data-i18n="payment.waiting">Waiting for payment</strong></div>
             </header>
             <div class="payment-checkout-body">
               <div class="payment-checkout-details">
-                <div class="payment-merchant"><span data-i18n="payment.merchant">Merchant</span><strong>Home Stay Cambodia</strong></div>
+                <div class="payment-merchant"><span data-i18n="payment.merchant">Merchant / អ្នកទទួលប្រាក់</span><div class="payment-merchant-name"><strong>KhmerStay (Home Stay Cambodia)</strong><small lang="km">ផ្ទះស្នាក់នៅកម្ពុជា</small></div></div>
                 <div class="payment-amount"><span data-i18n="payment.amountDue">Amount due</span><strong id="bookingPaymentAmount">â€”</strong></div>
                 <dl class="payment-meta">
                   <div><dt data-i18n="payment.reference">Booking reference</dt><dd id="bookingPaymentReference">â€”</dd></div>
                   <div><dt data-i18n="payment.timer">Payment expires in</dt><dd id="bookingPaymentTimer">--:--</dd></div>
                 </dl>
                 <div class="payment-instructions">
-                  <strong data-i18n="payment.scanTitle">How to pay</strong>
-                  <ol><li data-i18n="payment.step1">Open your bank or ABA Mobile app.</li><li data-i18n="payment.step2">Choose Scan / KHQR and scan the code.</li><li data-i18n="payment.step3">Review the amount and confirm payment.</li></ol>
+                  <strong data-i18n="payment.scanTitle">Pay with KHQR / បង់ប្រាក់តាម KHQR</strong>
+                  <ol><li data-i18n="payment.step1">Open your banking app and scan this QR code. / បើកកម្មវិធីធនាគារ ហើយស្កេនកូដ QR នេះ។</li><li data-i18n="payment.step2">Check the merchant name and amount before confirming. / ពិនិត្យឈ្មោះម្ចាស់គណនី និងចំនួនទឹកប្រាក់មុនពេលបញ្ជាក់។</li></ol>
                 </div>
               </div>
               <div class="payment-qr-panel">
@@ -168,7 +178,8 @@
             </div>
             <footer class="payment-checkout-footer"><span data-i18n="payment.demoNotice">Demo payment QR â€” confirm your payment with the hotel before travel.</span><span data-i18n="payment.noLiveCharge">No live charge is made by this demo.</span></footer>
           </section>
-          <button class="btn btn-navy btn-block" id="bookingSubmit" type="submit"><span data-i18n="form.submit">Confirm reservation</span><span class="button-spinner" id="bookingSpinner" aria-hidden="true" hidden></span></button>
+          <div class="booking-step-actions"><button class="btn btn-ghost" id="bookingBackToDetails" type="button" data-i18n="booking.back">Back</button><button class="btn btn-navy" id="bookingSubmit" type="submit"><span data-i18n="booking.confirmBooking">Confirm Booking</span><span class="button-spinner" id="bookingSpinner" aria-hidden="true" hidden></span></button></div>
+          </section>
         </form>
         <aside class="card summary-card"><h3 data-i18n="booking.yourStay">Your stay</h3><div class="summary-room" id="summaryRoom">No room selected</div><dl class="summary-list"><div><dt data-i18n="common.hotel">Hotel</dt><dd id="summaryHotel">â€”</dd></div><div><dt data-i18n="common.province">Province</dt><dd id="summaryProvince">â€”</dd></div><div><dt data-i18n="booking.dates">Dates</dt><dd id="summaryDates">Choose your dates</dd></div><div><dt data-i18n="booking.rate">Rate</dt><dd id="summaryRate">â€”</dd></div><div><dt data-i18n="booking.nights">Nights</dt><dd id="summaryNights">â€”</dd></div><div class="summary-calculation"><dt class="sr-only" data-i18n="booking.calculationLabel">Price calculation</dt><dd id="summaryCalculation" aria-live="polite"></dd></div><div class="summary-total"><dt data-i18n="booking.total">Total</dt><dd id="summaryTotal">â€”</dd></div></dl></aside>
       </div>
