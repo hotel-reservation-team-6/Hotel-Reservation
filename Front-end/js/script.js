@@ -1749,7 +1749,7 @@ function onSearchSubmit(e) {
 function populateRoomSelects() { const current = $('#bookingRoom').value, hotels = publicPartnerHotels(), rooms = publicPartnerRooms(); let html = `<option value="">${t('booking.chooseRoom')}</option>`; hotels.forEach(h => { const hotelRooms = rooms.filter(r => r.hotelId === h.id); if (!hotelRooms.length) return; const p = provinceById(h.provinceId); html += `<optgroup label="${escapeHtml(`${h.name} — ${p?.nameKh || ''} — ${p?.nameEn || ''}`)}">${hotelRooms.map(r => `<option value="${r.id}">#${escapeHtml(r.roomNumber || '—')} · ${escapeHtml(r.name)} · ${escapeHtml(bilingualRoomType(r.type))} · ${money(r.price)}/${state.lang === 'km' ? 'យប់' : 'night'} (${t('booking.sleeps')} ${r.capacity})</option>`).join('')}</optgroup>` }); $('#bookingRoom').innerHTML = html; if (rooms.some(r => r.id === current)) $('#bookingRoom').value = current }
 function fillGuestOptions(select, max, keepValue) { const previous = Number(keepValue ?? select.value) || 1, limit = Math.max(1, max); select.innerHTML = Array.from({ length: limit }, (_, i) => `<option value="${i + 1}">${i + 1} ${state.lang === 'km' ? 'នាក់' : `guest${i ? 's' : ''}`}</option>`).join(''); select.value = Math.min(previous, limit) }
 function selectedRoom() { return roomById($('#bookingRoom').value) }
-function updateBookingProgress(success = false) { const current = success ? 4 : state.bookingStep; const steps = $$('#bookingProgress li'); steps.forEach((step, i) => { step.classList.toggle('is-current', i === current - 1); step.classList.toggle('is-complete', i < current - 1) }); $$('.booking-wizard-panel').forEach(panel => { const active = Number(panel.dataset.bookingStep) === current; panel.hidden = !active; panel.classList.toggle('is-active', active) }) }
+function updateBookingProgress() { const current = state.bookingStep; const steps = $$('#bookingProgress li'); steps.forEach((step, i) => { step.classList.toggle('is-current', i === current - 1); step.classList.toggle('is-complete', i < current - 1) }); $$('.booking-wizard-panel').forEach(panel => { const active = Number(panel.dataset.bookingStep) === current; panel.hidden = !active; panel.classList.toggle('is-active', active) }) }
 function setBookingStep(step) { state.bookingStep = Math.max(1, Math.min(3, step)); updateBookingProgress(); renderSummary(); if (step > 1) $('#page-booking .booking-layout').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function bookingRoomInventory() {
   const hotelId = state.bookingHotelId || selectedRoom()?.hotelId;
@@ -1900,11 +1900,6 @@ async function onBookingSubmit(e) {
     $('#demoModeBadge').hidden = API.isOnline();
     safeSetEmail(booking.email);
     $('#myEmail').value = booking.email;
-    $('#bookingForm').reset();
-    $('#bookingCheckIn').value = '';
-    $('#bookingCheckOut').value = '';
-    fillGuestOptions($('#bookingGuests'), 6, 2);
-    renderSummary();
     state.paymentReference = null;
     if (paymentTimerInterval) clearInterval(paymentTimerInterval);
     paymentTimerInterval = null;
@@ -1912,8 +1907,6 @@ async function onBookingSubmit(e) {
     renderMyBookings();
     renderAdmin();
     renderHotels();
-    navigate('my');
-    openReceipt(booking.id);
     toast(booking.demo ? t('toast.bookingDemo') : t('toast.bookingSubmitted'), 'success');
   } catch (error) {
     state.bookings = state.bookings.filter(item => item.id !== booking.id);
@@ -1945,8 +1938,21 @@ function showBookingSuccess(b, isDemo = false) {
   } catch (error) { console.warn('Booking QR code could not be generated.', error) }
   const heading = isDemo ? t('demo.bookingTitle') : (state.lang === 'km' ? `សូមអរគុណ ${escapeHtml(b.guestName.split(' ')[0])}!` : `Thank you, ${escapeHtml(b.guestName.split(' ')[0])}!`);
   const notice = isDemo ? `<p class="demo-booking-note">${t('demo.bookingText')}</p>` : `<p>${t('booking.confirmationNotice')}</p>`;
-  el.innerHTML = `<h3>${heading}</h3>${notice}<p>${escapeHtml(b.hotelName)} · ${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))} · #${escapeHtml(b.roomNumber || '—')} ${escapeHtml(b.roomName)}</p><p>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${money(b.total)}</p><span class="booking-code">${escapeHtml(b.bookingCode)}</span><div class="receipt-actions"><button class="btn btn-sm btn-ghost" type="button" data-copy-code="${escapeHtml(b.bookingCode)}">${t('booking.copyCode')}</button><button class="btn btn-sm btn-navy" type="button" data-print-receipt="${escapeHtml(b.id)}">${t('booking.printReceipt')}</button></div>${qrMarkup}`;
-  updateBookingProgress(true)
+  const confirmation = `<div class="booking-success-layout">
+    <div class="booking-success-copy">
+      <h3>${heading}</h3>
+      ${notice}
+      <p>${escapeHtml(b.hotelName)} · ${escapeHtml(provinceNameFor(b.provinceId, b.provinceName))} · #${escapeHtml(b.roomNumber || '—')} ${escapeHtml(b.roomName)}</p>
+      <p>${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} · ${b.nights} ${state.lang === 'km' ? 'យប់' : `night${b.nights > 1 ? 's' : ''}`} · ${money(b.total)}</p>
+      <span class="booking-code">${escapeHtml(b.bookingCode)}</span>
+      <div class="receipt-actions"><button class="btn btn-sm btn-ghost" type="button" data-copy-code="${escapeHtml(b.bookingCode)}">${t('booking.copyCode')}</button><button class="btn btn-sm btn-navy" type="button" data-print-receipt="${escapeHtml(b.id)}">${t('booking.printReceipt')}</button></div>
+    </div>
+    ${qrMarkup}
+  </div>`;
+  el.innerHTML = confirmation;
+  $('#bookingConfirmation').innerHTML = confirmation;
+  state.bookingStep = 4;
+  updateBookingProgress();
 }
 
 async function copyBookingCode(code) {

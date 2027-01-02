@@ -14,9 +14,10 @@
 'use strict';
 
 const API = (() => {
-  // Live Server (e.g. :5501) -> talk to Express on :3001
+  // Live Server, file://, or another local dev port -> talk to Express on :3001
   // Served by Express / nginx -> use the same origin
-  const isLocalDev = ['localhost', '127.0.0.1'].includes(location.hostname) && !['3000', '3001'].includes(location.port);
+  const isLocalDev = location.protocol === 'file:' ||
+    (['localhost', '127.0.0.1'].includes(location.hostname) && !['3000', '3001'].includes(location.port));
   const BASE = isLocalDev ? 'http://localhost:3001/api' : '/api';
 
   let online = false;
